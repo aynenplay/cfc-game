@@ -9449,3 +9449,18 @@ window.I18N_PATTERNS.ru.unshift(
   S["Antrenman, mevki ve yetenek çalışmasıyla aynı anda çalışabilirsin, enerji harcamaz."] = "Можно совмещать с тренировкой, позицией и особым навыком, энергия не тратится.";
   S["Ana ayağın değişmez."] = "Твоя основная нога не меняется.";
 })();
+
+/* 1143 — Kaptan Ol (Luna takım önerisi) */
+(function () { var S = window.I18N && window.I18N.ru; if (!S) return;
+  S["Şampiyon, artık oyunu çok iyi biliyorsun. Sıra kendi takımında! Kadroyu sen kur, taktiği sen ver."] = "Чемпион, ты уже отлично знаешь игру. Пора завести свою команду! Ты собираешь состав, ты задаёшь тактику.";
+  S["Kaptan Ol"] = "Стать капитаном";
+  S["KAPTAN OL"] = "СТАТЬ КАПИТАНОМ";
+  S["Kadro & taktik"] = "Состав и тактика";
+  S["gerçek oyuncu"] = "реальных игроков";
+  S["Tüm takımlar ›"] = "Все команды ›";
+  S["Senin için en uygun takımları seçtim. Almak istediğin diğer tüm takımları listeden inceleyebilirsin."] = "Я подобрала для тебя самые подходящие команды. Все остальные команды, которые ты хочешь купить, можно посмотреть в списке.";
+  S["KENDİ TAKIMIN OLSUN, ŞAMPİYON!"] = "СВОЯ КОМАНДА, ЧЕМПИОН!";
+  S["SATIN AL"] = "КУПИТЬ";
+  S["Ayrılırsın"] = "Ты уходишь";
+  S["Uygun takım şu an yok."] = "Сейчас подходящих команд нет.";
+})();

@@ -9476,3 +9476,18 @@ window.I18N_PATTERNS.fr.unshift(
   S["Antrenman, mevki ve yetenek çalışmasıyla aynı anda çalışabilirsin, enerji harcamaz."] = "Tu peux le faire en même temps que l’entraînement, le travail de poste et le talent spécial ; ça ne coûte pas d’énergie.";
   S["Ana ayağın değişmez."] = "Ton pied principal ne change pas.";
 })();
+
+/* 1143 — Kaptan Ol (Luna takım önerisi) */
+(function () { var S = window.I18N && window.I18N.fr; if (!S) return;
+  S["Şampiyon, artık oyunu çok iyi biliyorsun. Sıra kendi takımında! Kadroyu sen kur, taktiği sen ver."] = "Champion, tu connais maintenant très bien le jeu. Place à ta propre équipe ! C'est toi qui composes l'effectif et qui choisis la tactique.";
+  S["Kaptan Ol"] = "Devenir capitaine";
+  S["KAPTAN OL"] = "DEVENIR CAPITAINE";
+  S["Kadro & taktik"] = "Effectif et tactique";
+  S["gerçek oyuncu"] = "vrais joueurs";
+  S["Tüm takımlar ›"] = "Toutes les équipes ›";
+  S["Senin için en uygun takımları seçtim. Almak istediğin diğer tüm takımları listeden inceleyebilirsin."] = "J'ai choisi les meilleures équipes pour toi. Tu peux voir dans la liste toutes les autres équipes que tu voudrais acheter.";
+  S["KENDİ TAKIMIN OLSUN, ŞAMPİYON!"] = "AIE TA PROPRE ÉQUIPE, CHAMPION !";
+  S["SATIN AL"] = "ACHETER";
+  S["Ayrılırsın"] = "Tu le quittes";
+  S["Uygun takım şu an yok."] = "Aucune équipe adaptée pour le moment.";
+})();

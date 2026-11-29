@@ -9844,3 +9844,18 @@ window.I18N_PATTERNS.en.unshift(
   S["Antrenman, mevki ve yetenek çalışmasıyla aynı anda çalışabilirsin, enerji harcamaz."] = "You can train it alongside Training, Position Training and Special Ability; it uses no energy.";
   S["Ana ayağın değişmez."] = "Your main foot doesn't change.";
 })();
+
+/* 1143 — Kaptan Ol (Luna takım önerisi) */
+(function () { var S = window.I18N && window.I18N.en; if (!S) return;
+  S["Şampiyon, artık oyunu çok iyi biliyorsun. Sıra kendi takımında! Kadroyu sen kur, taktiği sen ver."] = "Champ, you know the game really well now. It's time for your own team! You build the squad, you set the tactics.";
+  S["Kaptan Ol"] = "Become Captain";
+  S["KAPTAN OL"] = "BECOME CAPTAIN";
+  S["Kadro & taktik"] = "Squad & tactics";
+  S["gerçek oyuncu"] = "real players";
+  S["Tüm takımlar ›"] = "All teams ›";
+  S["Senin için en uygun takımları seçtim. Almak istediğin diğer tüm takımları listeden inceleyebilirsin."] = "I picked the best teams for you. You can browse all the other teams you'd like to buy in the list.";
+  S["KENDİ TAKIMIN OLSUN, ŞAMPİYON!"] = "GET YOUR OWN TEAM, CHAMP!";
+  S["SATIN AL"] = "BUY";
+  S["Ayrılırsın"] = "You leave";
+  S["Uygun takım şu an yok."] = "No suitable team right now.";
+})();

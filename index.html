@@ -133,7 +133,7 @@ window._cftDilBelirle = function(){
 //  görmez. Sözlük inmezse oyun Türkçe açılır — asla boş ekran kalmaz.
 // ═══════════════════════════════════════════════════════════════════
 window._i18nSozlukVar = {};
-window._i18nSozlukSurum = '1134';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
+window._i18nSozlukSurum = '1143';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
 
 window._i18nPerdeAc = function(){
   try {
@@ -26764,8 +26764,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.d11fb94c.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.d11fb94c.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.9ca07e78.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.9ca07e78.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -35071,13 +35071,13 @@ function _mgTakimFiltreYansit(kutu) {
   kutu.querySelector('[data-mg="butceBtn"]').classList.toggle('on', _mgT.butce);
   kutu.querySelector('[data-mg="butce"]').textContent = '💎 ' + _mgElmas().toLocaleString('tr');
   const uy = kutu.querySelector('[data-mg="uyari"]');
-  const kilit = userHasTeam();
+  const kilit = userHasTeam() && !_ayTakimAlabilir();   // 1143
   uy.style.display = kilit ? 'flex' : 'none';
   if (kilit) kutu.querySelector('[data-mg="uyariMetin"]').textContent = `Zaten bir takımdasın (${_userTeam.teamName}). Takım satın almak için önce takımından ayrılmalısın — listeyi inceleyebilirsin.`;
 }
 
 function _mgTakimSatir(x, i, alt) {
-  const ilan = alt === 'teams', kilit = !x.benim && userHasTeam();
+  const ilan = alt === 'teams', kilit = !x.benim && userHasTeam() && !_ayTakimAlabilir();   // 1143
   const o = _mgOzet[x.cc + ':' + x.ad];
   const ind = !ilan && x.eski > x.fiyat, es = ind ? `<s>${x.eski.toLocaleString('tr')}</s>` : '';
   const fiyat = kilit ? `<button class="mg-fiyat kilit${ind ? ' kmp' : ''}">${es}${ind ? '<span>' : ''}${_mgKilitSvg}${x.fiyat.toLocaleString('tr')}${ind ? '</span>' : ''}</button>`
@@ -35132,6 +35132,10 @@ function takimlarTab(alt) {
   _mgSay('teams', tmGetListings().length);
   kmpSekmeler();
   kmpYukle().then(d => { if (d && _mgSonAlt.takimlar === alt) takimlarTab(alt); });
+  // 1143 — alt yapı / rezerv bilgisi yüklenince kilitler kalkar · Luna kartı
+  if (userHasTeam() && typeof window._ayYuklu === 'function' && !window._ayYuklu() && typeof window.ayYukle === 'function')
+    Promise.resolve(window.ayYukle()).then(() => { if (_mgSonAlt.takimlar === alt && window._ayYuklu() && _ayTakimAlabilir()) takimlarTab(alt); }).catch(() => {});
+  if (typeof window.lukKart === 'function') window.lukKart();
 }
 function mgKampanyaTakimlar() {   // 809 — Kampanyada: indirimli sistem takımları
   const kutu = _mgTakimKabuk('takim-kampanya'); if (!kutu) return;
@@ -35159,7 +35163,7 @@ async function mgTakimDetay(alt, i) {
   if (ilan && x.benim) { tmOpenListingModal(); return; }
   await _mgOzetYukle([x]);
   const o = _mgOzet[x.cc + ':' + x.ad] || { k: 0, b: 0, t: {}, e: 0 };
-  const kilit = userHasTeam();
+  const kilit = userHasTeam() && !_ayTakimAlabilir();   // 1143
   const eksik = x.fiyat - _mgElmas();
   const tes = _mgTesisOrt(o);
   const nuf = x.nufus >= 1e6 ? (x.nufus / 1e6).toFixed(1).replace('.', ',') + 'M' : _mgKisa(x.nufus);
@@ -46643,6 +46647,9 @@ window.rosterRezervGonder = function (num) {
 };
 window._ayBenRz = () => !!AY.benRz;
 window._ayBen = () => ({ ay: !!AY.ben, rz: !!AY.benRz, tk: AY.tk });   // 1115 — Luna: A takıma yükseldi
+window._ayYuklu = () => !!AY.tk && AY.tk === takimAnahtar();   // 1143
+window._ayAlabilir = () => !!(AY.tk && AY.tk === takimAnahtar() && (AY.ben || AY.benRz)   // 1143 — alt yapı / rezerv takım satın alabilir (kiradan dönen değil)
+  && !(AY.K || []).some(x => x && x.uid && typeof authUser !== 'undefined' && authUser && x.uid === authUser.id));
 window.ayMesaj = function (i) {
   const x = liste()[i]; if (!x || !x.uid) return;
   kartKapat();
@@ -49702,7 +49709,8 @@ const S = {
   lig_bas: ['Lig başlıyor, şampiyon! Yeni sezonda her maç önemli. Takımının yanında ol, antrenmanı aksatma!', 'Ligime bak', 'Sonra'],
   enc: ['Millî takımlar turnuvası başlıyor! Ülkeler kupa için sahaya çıkıyor. Ülkeni desteklemeyi unutma, şampiyon!', 'Millî takıma bak', 'Sonra'],
   trn_kat: ['Takımın bu sezon bir kupaya katıldı! En güçlü takımlarla karşılaşacaksın. Kendini göstermenin tam zamanı!', 'Turnuvaya bak', 'Sonra'],
-  nt: ['Hayallerini gerçekleştirdin, şampiyon! Millî takıma seçildin. Ülkenin formasını gururla giy!', 'Millî takıma git', 'Teşekkürler Luna!']
+  nt: ['Hayallerini gerçekleştirdin, şampiyon! Millî takıma seçildin. Ülkenin formasını gururla giy!', 'Millî takıma git', 'Teşekkürler Luna!'],
+  takim_al: ['Şampiyon, artık oyunu çok iyi biliyorsun. Sıra kendi takımında! Kadroyu sen kur, taktiği sen ver.', 'Kaptan Ol', 'Sonra']   // 1143
 };
 const UI = { gec: 'Geç', ucretsiz: 'ÜCRETSİZ', seviye: 'SEVİYE ATLADIN!', imza: 'Ben sana inanıyorum, şimdi sıra sende!', odul: 'Başlangıç ödülü', dokun: 'Devam etmek için dokun' };
 
@@ -49852,6 +49860,7 @@ function dugmeleriAc() {
   if (!L.an && A[L.n].son) $o('.lu-imza').classList.add('var');
   if (m[1]) $o('.lu-dug').classList.add('var');
   if (m[2]) $o('.lu-dug2').classList.add('var');
+  { const tk = $o('.luk-tk'); if (tk && L.an) tk.classList.add('var'); }   // 1143
   ilrTazele();
   setTimeout(() => { if (L.rehber || L.an) hedefle(false); }, 30);
 }
@@ -50139,9 +50148,10 @@ const AN = {
   lig_bas: { metin: 'lig_bas', i: 'heyecan', d1: () => { try { hmGoToMyLeague(); } catch (e) {} } },
   enc: { metin: 'enc', i: 'heyecan', d1: () => git('national') },
   trn_kat: { metin: 'trn_kat', i: 'kutlama', d1: () => git('tournaments') },
-  nt: { metin: 'nt', i: 'kutlama', konfeti: 1, bayrak: 1, d1: () => git('national') }
+  nt: { metin: 'nt', i: 'kutlama', konfeti: 1, bayrak: 1, d1: () => git('national') },
+  takim_al: { metin: 'takim_al', i: 'heyecan', kart: 1, d1: () => { try { if (typeof window.lukAc === 'function') window.lukAc(); } catch (e) {} } }   // 1143
 };
-const ONCELIK = ['nt', 'yuksel', 'teklif', 'maas', 'trn_kat', 'lig_bas', 'enc', 'transfer', 'kamp', 'enerji_yeni', 'enerji'];
+const ONCELIK = ['nt', 'yuksel', 'teklif', 'maas', 'trn_kat', 'lig_bas', 'enc', 'transfer', 'kamp', 'takim_al', 'enerji_yeni', 'enerji'];
 function anIste(tur, anahtar, v) {
   if (misafir() || !L.yuk || L.gorulen.has(anahtar) || L.anKuyruk.some(x => x.anahtar === anahtar) || (L.an && L.an.anahtar === anahtar)) return;
   L.anKuyruk.push({ tur, anahtar, v: v || {}, t: Date.now() });
@@ -50175,6 +50185,11 @@ function anGoster(b) {
     if (f) { const d = document.createElement('div'); d.className = 'lu-bay'; d.innerHTML = `<div class="isin"></div><div class="bf">${E(f)}</div>${ad ? `<b>${E(ad)}</b>` : ''}`; ov.appendChild(d); requestAnimationFrame(() => d.classList.add('var')); }
   }
   balonAc(t.metin, { i: t.i });
+  { const eski = ov.querySelector('.luk-tk'); if (eski) eski.remove(); }
+  if (t.kart && b.v && b.v.t && typeof window.lukTakimKart === 'function') {   // 1143 — balonda önerilen takım
+    const k = document.createElement('div'); k.className = 'luk-tk'; k.innerHTML = window.lukTakimKart(b.v.t);
+    const D = ov.querySelector('.lu-dug'); D.parentNode.insertBefore(k, D);
+  }
   if (t.konfeti) setTimeout(konfeti, 300);
   setTimeout(() => { if (L.an) hedefle(true); }, 420);
 }
@@ -50224,7 +50239,18 @@ function anTara() {
   // sunucu: kamp ve alt yapı (oturum başında ve 10 dk'da bir, gerekirse)
   if (simdi - _uzakT > 600000 && simdi - L.girisT > 45000) { _uzakT = simdi; uzakTara(); }
 }
+// 1143 — serbest / alt yapı / rezerv oyuncusunu kendi takımını almaya yönlendirir: seviye 5+, hesap 3 günlük, bir kez
+async function takimAlTara() {
+  if (L.gorulen.has('takim_al') || typeof window.lukUygun !== 'function' || typeof window.lukOner !== 'function') return;
+  if (seviye() < 5) return;
+  const kayit = L.d && L.d.kayit ? Date.parse(L.d.kayit) : 0;
+  if (kayit && Date.now() - kayit < 3 * 864e5) return;
+  if (!(await window.lukUygun())) return;
+  const o = await window.lukOner(1);
+  if (o && o[0]) anIste('takim_al', 'takim_al', { t: { cc: o[0].cc, ad: o[0].ad, tier: o[0].tier, fiyat: o[0].fiyat, lig: o[0].lig, ulke: o[0].ulke } });
+}
 async function uzakTara() {
+  try { await takimAlTara(); } catch (e) {}
   if (typeof _userTeam === 'undefined' || !_userTeam || !_userTeam.teamName) return;
   try {
     if (!L.gorulen.has('yuksel') && typeof window._ayBen === 'function' && typeof ayYukle === 'function') {
@@ -50278,6 +50304,198 @@ setTimeout(function yedek() { if (_bas) return; const u = (typeof authUser !== '
 setInterval(() => { try { if (!document.hidden) { anTara(); anDene(); } } catch (e) {} }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => { try { anTara(); anDene(); } catch (e) {} }, 3000); });
 addEventListener('resize', () => { yerlestir(); if (L.rehber || L.an) hedefle(false); });
+})();
+</script>
+<style>
+/* ═══ 1143 — KAPTAN OL (Luna) ═══ */
+.luk-tk{display:none;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid rgba(11,31,58,.12)}
+.luk-tk.var{display:flex;animation:luGir .3s ease-out}
+.luk-lg{width:38px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font:900 12px/1 'Barlow Condensed',sans-serif}
+.luk-lg.crest-has-logo{background:none!important;border-radius:0}
+.luk-lg img{width:100%;height:100%;object-fit:contain}
+.luk-tk .luk-ad{min-width:0}
+.luk-tk .luk-ad b{display:block;font:800 17px/1 'Barlow Condensed',sans-serif;color:#0b1f3a;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luk-tk .luk-ad small{display:block;font:600 11.5px/1.2 Outfit,sans-serif;color:#4a6178;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luk-fy{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;font:800 18px/1 'Barlow Condensed',sans-serif}
+.luk-fy svg{width:17px;height:15px}
+.luk-tk .luk-fy{color:#0b1f3a}
+.luk-ov{position:fixed;inset:0;z-index:100030;background:rgba(4,8,16,.7);opacity:0;pointer-events:none;transition:opacity .25s}
+.luk-ov.acik{opacity:1;pointer-events:auto}
+.luk-sh{position:absolute;left:50%;bottom:0;width:min(100%,480px);transform:translate(-50%,104%);transition:transform .38s cubic-bezier(.2,.9,.3,1.08);
+  background:#111318;border-radius:22px 22px 0 0;border-top:1px solid #2a2f3a;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));color:#e8eaf0;font-family:Outfit,sans-serif}
+.luk-ov.acik .luk-sh{transform:translate(-50%,0)}
+.luk-luna{position:absolute;right:4px;bottom:100%;height:168px;overflow:hidden;pointer-events:none}
+.luk-luna img{height:300px;display:block;filter:drop-shadow(0 0 2px rgba(255,255,255,.65)) drop-shadow(0 0 12px rgba(255,255,255,.28));user-select:none;-webkit-user-select:none}
+.luk-balon{position:absolute;left:14px;bottom:calc(100% + 44px);width:min(214px,calc(100% - 168px));padding:20px 13px 11px;border-radius:16px;color:#0b1f3a;
+  background:linear-gradient(180deg,rgba(244,250,255,.98),rgba(213,233,250,.96));border:2px solid rgba(120,232,255,.95);box-shadow:0 0 16px rgba(34,211,238,.55),0 10px 30px rgba(0,0,0,.45)}
+.luk-balon::after{content:"";position:absolute;right:-11px;bottom:26px;width:18px;height:18px;transform:rotate(45deg);background:rgba(224,238,251,.98);border-right:2px solid rgba(120,232,255,.95);border-top:2px solid rgba(120,232,255,.95)}
+.luk-yazi{font:600 13.6px/1.42 Outfit,sans-serif}
+.luk-tut{width:40px;height:4px;border-radius:2px;background:#252830;margin:0 auto 12px}
+.luk-bas{font:900 30px/1 'Barlow Condensed',sans-serif;letter-spacing:.8px;color:#fff;text-align:center}
+.luk-fay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.luk-fay div{background:#161920;border:1px solid #252830;border-radius:12px;padding:10px 6px;text-align:center}
+.luk-fay svg{width:24px;height:24px;stroke:#00e676;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.luk-fay span{display:block;font:700 12px/1.2 Outfit,sans-serif;color:#e8eaf0;margin-top:5px}
+.luk-lst{max-height:calc(100vh - 470px);min-height:60px;overflow-y:auto}
+.luk-sat{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#161920;border:1px solid #252830;border-radius:13px;padding:9px 10px;margin-bottom:8px;color:#e8eaf0;cursor:pointer}
+.luk-sat.sec{border-color:#00e676;box-shadow:0 0 0 1px #00e676 inset,0 0 14px rgba(0,230,118,.18)}
+.luk-sat .luk-lg{width:40px;height:42px}
+.luk-sat .luk-ad{min-width:0}
+.luk-sat .luk-ad b{display:block;font:800 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luk-sat .luk-ad small{display:block;font:600 11.5px/1.25 Outfit,sans-serif;color:#8b90a0;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luk-sat .luk-fy{color:#fff}
+.luk-bos{padding:18px 4px;text-align:center;font:600 13px Outfit,sans-serif;color:#8b90a0}
+.luk-al{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;border:0;border-radius:13px;background:#00e676;color:#04140b;font:900 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.8px;margin-top:6px;box-shadow:0 4px 0 #00a152;cursor:pointer}
+.luk-al svg{width:18px;height:16px}
+.luk-al:active{transform:translateY(2px);box-shadow:0 2px 0 #00a152}
+.luk-tum{display:block;margin:12px auto 0;background:none;border:0;color:#8b90a0;font:700 13px Outfit,sans-serif;cursor:pointer}
+@media (max-height:700px){.luk-bas{font-size:26px}.luk-fay{margin:10px 0}.luk-fay div{padding:7px 4px}.luk-fay svg{width:20px;height:20px}.luk-sat{padding:7px 10px}.luk-lst{max-height:calc(100vh - 440px)}.luk-tum{margin-top:9px}}
+.luk-kart{position:relative;margin:0 0 12px;height:156px;border-radius:16px;overflow:hidden;cursor:pointer;
+  background:radial-gradient(160px 140px at 70px 90%,rgba(34,211,238,.28),transparent 70%),linear-gradient(120deg,#0e2a44,#0b1626 60%,#0d1b2c);border:1.5px solid rgba(120,232,255,.55);box-shadow:0 0 18px rgba(34,211,238,.18)}
+.luk-kart .luk-kl{position:absolute;left:-10px;bottom:-62px;height:220px;pointer-events:none}
+.luk-kart .luk-kl img{height:100%;display:block;filter:drop-shadow(0 0 2px rgba(255,255,255,.6)) drop-shadow(0 0 10px rgba(255,255,255,.25))}
+.luk-kart .luk-ks{position:absolute;left:138px;right:12px;top:14px;bottom:12px;display:flex;flex-direction:column}
+.luk-kart .luk-k1{font:900 23px/1.02 'Barlow Condensed',sans-serif;letter-spacing:.4px;color:#fff}
+.luk-kart .luk-k2{display:flex;align-items:center;gap:8px;margin-top:9px;font:600 12px Outfit,sans-serif;color:#bfefff;min-width:0}
+.luk-kart .luk-k2 .luk-lg{width:24px;height:25px}
+.luk-kart .luk-k2 b{font:800 15px 'Barlow Condensed',sans-serif;color:#fff;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.luk-kart .luk-k2 span{white-space:nowrap}
+.luk-kart .luk-k2 .luk-fy{color:#fff;font-size:17px}
+.luk-kart .luk-kd{margin-top:auto;width:100%;min-height:38px;border:0;border-radius:12px;background:linear-gradient(180deg,#67e8f9,#14b8a6);color:#04222c;font:800 15.5px/38px 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 4px 0 #0e7f74,0 6px 14px rgba(20,184,166,.45);cursor:pointer}
+.luk-kart .luk-kd:active{transform:translateY(2px);box-shadow:0 2px 0 #0e7f74}
+</style>
+<script>
+/* ═══ 1143 — KAPTAN OL: Luna takım satın almaya yönlendirir (yalnız serbest · alt yapı · rezerv oyuncusu) ═══
+   A: Luna anı (bir kez, seviye 5+ ve hesap 3 günlük) · B: Kaptan Ol penceresi (Luna 3 takım önerir: kendi ülkesi,
+   içinde gerçek oyuncu olan ve en ucuz önce) · C: Takımlar sayfasının üstünde kart. Satın alma tbmShowBuyConfirm'den. */
+(function () {
+'use strict';
+const IMG = 'medya/g1115/luna.dc19146f.webp';
+const _T = s => { try { if (typeof i18nAktif === 'function' && i18nAktif()) { const d = window.I18N && window.I18N[i18nLang()]; if (d && Object.prototype.hasOwnProperty.call(d, s)) return d[s]; } return (typeof T === 'function') ? T(s) : s; } catch (e) { return s; } };
+const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ELMAS = '<svg viewBox="0 0 64 56"><use href="#ic-elmas-tas"/></svg>';
+const TOP = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path fill="#0b1d38" d="M12 7.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/></svg>';
+const misafir = () => !!(window._MSF || (typeof _msfFiltre !== 'undefined' && _msfFiltre));
+const ben = () => (typeof authUser !== 'undefined' && authUser) || window.authUser || null;
+const trMi = () => !(typeof i18nAktif === 'function' && i18nAktif());
+const sayi = n => (Number(n) || 0).toLocaleString('tr');
+
+// Uygunluk: takımsız · alt yapı · rezerv (kaptan, A takım ve kiradan dönen değil)
+function uygunHizli() {
+  if (misafir() || !ben() || typeof userHasTeam !== 'function') return false;
+  if (!userHasTeam()) return true;
+  return typeof _ayTakimAlabilir === 'function' && _ayTakimAlabilir();
+}
+async function uygun() {
+  if (misafir() || !ben() || !window.sb || typeof userHasTeam !== 'function') return false;
+  if (!userHasTeam()) return true;
+  if (_userTeam.role === 'captain') return false;
+  if (typeof window._ayYuklu === 'function' && !window._ayYuklu() && typeof window.ayYukle === 'function') { try { await window.ayYukle(); } catch (e) {} }
+  return uygunHizli();
+}
+
+// Öneri: kaptanı bot olan takımlar · kendi ülkesi önce · içinde gerçek oyuncu olan önce · ucuz önce · güçlü önce
+let _onb = null;
+async function oner(n) {
+  if (_onb && Date.now() - _onb.t < 60000) return _onb.liste.slice(0, n);
+  await _mgSahipliYukle();
+  const ulke = String((ben() || {}).nationality || '').toUpperCase();
+  const yer = x => String(x.cc).toUpperCase() === ulke ? 0 : 1;
+  const aday = _mgSistemListe().sort((a, b) => yer(a) - yer(b) || a.fiyat - b.fiyat || b.guc - a.guc).slice(0, 12);
+  try { await _mgOzetYukle(aday); } catch (e) {}
+  aday.forEach(x => { const o = _mgOzet[x.cc + ':' + x.ad]; x.gercek = o ? Math.max(0, o.k - o.b) : 0; });
+  aday.sort((a, b) => yer(a) - yer(b) || (b.gercek > 0) - (a.gercek > 0) || a.fiyat - b.fiyat || b.guc - a.guc);
+  _onb = { t: Date.now(), liste: aday.slice(0, 3) };
+  return _onb.liste.slice(0, n);
+}
+const logo = t => (typeof inlineBadge === 'function') ? inlineBadge({ tag: 'div', cls: 'luk-lg', name: t.ad, cc: t.cc }) : '<div class="luk-lg"></div>';
+// Türkçe belirtme hâli: Bilecik'i · Sinop'u · Bartın'ı · Ordu'yu
+function belirtme(ad) {
+  const s = String(ad || '').trim(), k = s.toLocaleLowerCase('tr'), son = k.slice(-1), m = k.match(/[aeıioöuü](?=[^aeıioöuü]*$)/);
+  if (!m || !/[a-zçğıöşü]/.test(son)) return '';
+  const v = m[0], ek = /[aı]/.test(v) ? 'ı' : /[ei]/.test(v) ? 'i' : /[ou]/.test(v) ? 'u' : 'ü';
+  return s + "'" + (/[aeıioöuü]/.test(son) ? 'y' : '') + ek;
+}
+
+// A — Luna balonundaki takım kartı
+window.lukTakimKart = t => `${logo(t)}<div class="luk-ad"><b>${E(t.ad)}</b><small>${E(_T(t.lig || ''))} · ${E(_T(t.ulke || ''))}</small></div><div class="luk-fy">${sayi(t.fiyat)}${ELMAS}</div>`;
+window.lukUygun = uygun;
+window.lukOner = oner;
+
+// B — Kaptan Ol penceresi
+let _lst = [], _sec = 0;
+function kur() {
+  let ov = document.getElementById('lukOv'); if (ov) return ov;
+  ov = document.createElement('div'); ov.id = 'lukOv'; ov.className = 'luk-ov'; ov.setAttribute('data-noi18n', '');
+  ov.innerHTML = `<div class="luk-sh">
+    <div class="luk-luna"><img src="${IMG}" alt="" draggable="false"></div>
+    <div class="luk-balon"><div class="lu-etk">${TOP}<b>Luna</b></div><div class="luk-yazi"></div></div>
+    <div class="luk-tut"></div><div class="luk-bas"></div>
+    <div class="luk-fay">
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="12" cy="15" r="1.4"/></svg><span></span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 7V5a4 4 0 0 1 8 0v2"/></svg><span></span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span></span></div>
+    </div>
+    <div class="luk-lst"></div>
+    <button type="button" class="luk-al"></button>
+    <button type="button" class="luk-tum"></button>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', ev => { if (ev.target === ov) kapat(); });
+  ov.querySelector('.luk-al').onclick = () => {
+    const x = _lst[_sec]; if (!x) return;
+    kapat();
+    setTimeout(() => { try { tbmShowBuyConfirm(x.cc, x.tier, x.ad); } catch (e) {} }, 260);
+  };
+  ov.querySelector('.luk-tum').onclick = () => {
+    kapat();
+    try { _mgSonAlt.takimlar = 'takim-sistem'; showPage('takimlar', null); } catch (e) {}
+  };
+  return ov;
+}
+function kapat() { const ov = document.getElementById('lukOv'); if (ov) ov.classList.remove('acik'); }
+function ciz() {
+  const ov = kur(), q = s => ov.querySelector(s), lst = q('.luk-lst'), al = q('.luk-al');
+  if (!_lst.length) { lst.innerHTML = `<div class="luk-bos">${E(_T('Uygun takım şu an yok.'))}</div>`; al.style.display = 'none'; return; }
+  lst.innerHTML = _lst.map((x, i) => `<button type="button" class="luk-sat${i === _sec ? ' sec' : ''}" data-i="${i}">${logo(x)}
+    <div class="luk-ad"><b>${E(x.ad)}</b><small>${E(_T(x.lig))} · OVR ${x.guc}${x.gercek > 0 ? ` · ${x.gercek} ${E(_T('gerçek oyuncu'))}` : ''}</small></div>
+    <div class="luk-fy">${sayi(x.fiyat)}${ELMAS}</div></button>`).join('');
+  lst.querySelectorAll('.luk-sat').forEach(b => { b.onclick = () => { _sec = Number(b.dataset.i) || 0; ciz(); }; });
+  const x = _lst[_sec], bel = trMi() ? belirtme(x.ad) : '';
+  al.innerHTML = `<span>${E(bel ? bel.toLocaleUpperCase('tr') + ' AL' : _T('SATIN AL'))} · ${sayi(x.fiyat)}</span>${ELMAS}`;
+  al.style.display = '';
+}
+window.lukAc = async function () {
+  if (!(await uygun())) return;
+  const ov = kur(), q = s => ov.querySelector(s);
+  q('.luk-yazi').textContent = _T('Senin için en uygun takımları seçtim. Almak istediğin diğer tüm takımları listeden inceleyebilirsin.');
+  q('.luk-bas').textContent = _T('KAPTAN OL');
+  const fy = ov.querySelectorAll('.luk-fay span'); ['Kadro & taktik', 'Takım kasası', 'Transfer'].forEach((m, i) => { fy[i].textContent = _T(m); });
+  q('.luk-tum').textContent = _T('Tüm takımlar ›');
+  if (!_onb || Date.now() - _onb.t >= 60000) { q('.luk-lst').innerHTML = `<div class="luk-bos">${E(_T('Yükleniyor…'))}</div>`; q('.luk-al').style.display = 'none'; }
+  requestAnimationFrame(() => ov.classList.add('acik'));
+  try { _lst = await oner(3); } catch (e) { _lst = []; }
+  _sec = 0; ciz();
+};
+
+// C — Takımlar sayfası kartı
+let _kartIs = 0;
+window.lukKart = async function () {
+  const ic = document.querySelector('#page-takimlar .tk-ic'); if (!ic) return;
+  const is = ++_kartIs, gizle = () => { const k = document.getElementById('lukKart'); if (k) k.style.display = 'none'; };
+  if (!uygunHizli() && !(typeof userHasTeam === 'function' && userHasTeam() && _userTeam.role !== 'captain')) return gizle();
+  if (!(await uygun())) return gizle();
+  let o = null; try { o = (await oner(1))[0]; } catch (e) {}
+  if (is !== _kartIs) return;
+  if (!o) return gizle();
+  let k = document.getElementById('lukKart');
+  if (!k) { k = document.createElement('div'); k.id = 'lukKart'; k.className = 'luk-kart'; k.setAttribute('data-noi18n', ''); ic.insertBefore(k, ic.firstChild); k.onclick = () => window.lukAc(); }
+  k.innerHTML = `<div class="luk-kl"><img src="${IMG}" alt="" draggable="false"></div>
+    <div class="luk-ks"><div class="luk-k1">${E(_T('KENDİ TAKIMIN OLSUN, ŞAMPİYON!'))}</div>
+      <div class="luk-k2">${logo(o)}<b>${E(o.ad)}</b><span>${E(_T(o.lig))}</span><div class="luk-fy">${sayi(o.fiyat)}${ELMAS}</div></div>
+      <button type="button" class="luk-kd">${E(_T('Kaptan Ol'))}</button></div>`;
+  k.style.display = '';
+};
 })();
 </script>
 <style>
