@@ -9490,3 +9490,24 @@ window.I18N_PATTERNS.ru.unshift(
   S["Milli takım aday kadrosu"] = "Расширенный состав сборной";
   S["Kariyerine Başla"] = "Начать карьеру";
 })();
+
+/* ── 1164 — Maaş borcu (Finans › Maaşlar, kasaya giren paradan otomatik ödeme) ── */
+(function () { var S = window.I18N && window.I18N.ru; if (!S) return;
+  S["Maaş Borcu"] = "Долг по зарплате";
+  S["KALAN BORÇ"] = "ОСТАТОК ДОЛГА";
+  S["ÖDENEN"] = "ВЫПЛАЧЕНО";
+  S["taksit gecikti"] = "просрочено";
+  S["ödendi"] = "выплачено";
+  S["Önceki sözleşme"] = "Прежний контракт";
+  S["Ayrılabilir"] = "Может уйти";
+  S["Maaş borcu"] = "Долг по зарплате";
+  S["Ödenmeyen maaş borç olarak birikir; kasaya giren ilk paradan otomatik ödenir, kasa yetmezse eldeki para borçlulara paylaştırılır."] = "Невыплаченная зарплата копится как долг и автоматически выплачивается из первых денег, поступивших в кассу; если их не хватает, имеющиеся деньги делятся между игроками, которым должны.";
+  S["Biriken maaşın kasaya giren ilk paradan otomatik ödenir."] = "Задолженность по зарплате выплачивается автоматически из первых денег, поступивших в кассу.";
+  S["Maaş Borcu Ödemesi"] = "Выплата долга по зарплате";
+  S["Maaş Borcun Ödendi"] = "Долг по зарплате погашен";
+  S["Birikmiş maaş borcunun tamamı ödendi."] = "Задолженность по зарплате выплачена полностью.";
+  S["Kasaya giren paradan maaş borcuna ödeme yapıldı."] = "Из денег, поступивших в кассу, выплачена часть задолженности по зарплате.";
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.ru; if (!P) return;
+  P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Выплата долга по зарплате: $1 (Сезон $2, День $3)"],
+            [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Выплата долга по зарплате · игроков: $1 (Сезон $2, День $3)"]);
+})();

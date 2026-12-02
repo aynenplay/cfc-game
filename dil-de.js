@@ -7825,3 +7825,24 @@ window.I18N_PATTERNS.de.unshift(
   S["Milli takım aday kadrosu"] = "Vorläufiger Nationalkader";
   S["Kariyerine Başla"] = "Karriere starten";
 })();
+
+/* ── 1164 — Maaş borcu (Finans › Maaşlar, kasaya giren paradan otomatik ödeme) ── */
+(function () { var S = window.I18N && window.I18N.de; if (!S) return;
+  S["Maaş Borcu"] = "Gehaltsrückstand";
+  S["KALAN BORÇ"] = "OFFENER RÜCKSTAND";
+  S["ÖDENEN"] = "BEZAHLT";
+  S["taksit gecikti"] = "überfällig";
+  S["ödendi"] = "bezahlt";
+  S["Önceki sözleşme"] = "Früherer Vertrag";
+  S["Ayrılabilir"] = "Darf gehen";
+  S["Maaş borcu"] = "Gehaltsrückstand";
+  S["Ödenmeyen maaş borç olarak birikir; kasaya giren ilk paradan otomatik ödenir, kasa yetmezse eldeki para borçlulara paylaştırılır."] = "Unbezahltes Gehalt sammelt sich als Rückstand an und wird automatisch aus dem ersten Geld bezahlt, das in die Kasse kommt; reicht die Kasse nicht, wird das vorhandene Geld unter den betroffenen Spielern aufgeteilt.";
+  S["Biriken maaşın kasaya giren ilk paradan otomatik ödenir."] = "Dein Gehaltsrückstand wird automatisch aus dem ersten Geld bezahlt, das in die Kasse kommt.";
+  S["Maaş Borcu Ödemesi"] = "Zahlung des Gehaltsrückstands";
+  S["Maaş Borcun Ödendi"] = "Dein Gehaltsrückstand ist bezahlt";
+  S["Birikmiş maaş borcunun tamamı ödendi."] = "Dein Gehaltsrückstand wurde vollständig bezahlt.";
+  S["Kasaya giren paradan maaş borcuna ödeme yapıldı."] = "Aus Geld, das in die Kasse kam, wurde ein Teil deines Gehaltsrückstands bezahlt.";
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.de; if (!P) return;
+  P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Zahlung des Gehaltsrückstands: $1 (Saison $2, Tag $3)"],
+            [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Zahlung des Gehaltsrückstands · $1 Spieler (Saison $2, Tag $3)"]);
+})();

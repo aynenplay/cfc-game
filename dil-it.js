@@ -9455,3 +9455,24 @@ window.I18N_PATTERNS.it.unshift(
   S["Milli takım aday kadrosu"] = "Preconvocati della nazionale";
   S["Kariyerine Başla"] = "Inizia la carriera";
 })();
+
+/* ── 1164 — Maaş borcu (Finans › Maaşlar, kasaya giren paradan otomatik ödeme) ── */
+(function () { var S = window.I18N && window.I18N.it; if (!S) return;
+  S["Maaş Borcu"] = "Stipendi arretrati";
+  S["KALAN BORÇ"] = "DEBITO RESTANTE";
+  S["ÖDENEN"] = "PAGATO";
+  S["taksit gecikti"] = "in ritardo";
+  S["ödendi"] = "pagato";
+  S["Önceki sözleşme"] = "Contratto precedente";
+  S["Ayrılabilir"] = "Può andarsene";
+  S["Maaş borcu"] = "Stipendi arretrati";
+  S["Ödenmeyen maaş borç olarak birikir; kasaya giren ilk paradan otomatik ödenir, kasa yetmezse eldeki para borçlulara paylaştırılır."] = "Lo stipendio non pagato si accumula come debito e viene pagato automaticamente con il primo denaro che entra in cassa; se non basta, il denaro disponibile viene diviso tra i giocatori creditori.";
+  S["Biriken maaşın kasaya giren ilk paradan otomatik ödenir."] = "Il tuo stipendio arretrato viene pagato automaticamente con il primo denaro che entra in cassa.";
+  S["Maaş Borcu Ödemesi"] = "Pagamento stipendi arretrati";
+  S["Maaş Borcun Ödendi"] = "I tuoi stipendi arretrati sono stati pagati";
+  S["Birikmiş maaş borcunun tamamı ödendi."] = "Il tuo stipendio arretrato è stato pagato per intero.";
+  S["Kasaya giren paradan maaş borcuna ödeme yapıldı."] = "Con il denaro entrato in cassa è stata pagata una parte del tuo stipendio arretrato.";
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.it; if (!P) return;
+  P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Pagamento arretrati: $1 (Stagione $2 Giorno $3)"],
+            [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Pagamento arretrati · $1 giocatori (Stagione $2 Giorno $3)"]);
+})();

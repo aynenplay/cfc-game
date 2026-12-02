@@ -9885,3 +9885,24 @@ window.I18N_PATTERNS.en.unshift(
   S["Milli takım aday kadrosu"] = "National team provisional squad";
   S["Kariyerine Başla"] = "Start Your Career";
 })();
+
+/* ── 1164 — Maaş borcu (Finans › Maaşlar, kasaya giren paradan otomatik ödeme) ── */
+(function () { var S = window.I18N && window.I18N.en; if (!S) return;
+  S["Maaş Borcu"] = "Wage Debt";
+  S["KALAN BORÇ"] = "REMAINING DEBT";
+  S["ÖDENEN"] = "PAID";
+  S["taksit gecikti"] = "overdue";
+  S["ödendi"] = "paid";
+  S["Önceki sözleşme"] = "Previous contract";
+  S["Ayrılabilir"] = "Free to leave";
+  S["Maaş borcu"] = "Wage debt";
+  S["Ödenmeyen maaş borç olarak birikir; kasaya giren ilk paradan otomatik ödenir, kasa yetmezse eldeki para borçlulara paylaştırılır."] = "Unpaid wages build up as debt and are paid automatically from the first money that enters the treasury; if it can't cover everything, the available money is shared among the players owed.";
+  S["Biriken maaşın kasaya giren ilk paradan otomatik ödenir."] = "Your owed wages are paid automatically from the first money that enters the treasury.";
+  S["Maaş Borcu Ödemesi"] = "Wage Debt Payment";
+  S["Maaş Borcun Ödendi"] = "Your Wage Debt Is Paid";
+  S["Birikmiş maaş borcunun tamamı ödendi."] = "Your owed wages have been paid in full.";
+  S["Kasaya giren paradan maaş borcuna ödeme yapıldı."] = "Part of your owed wages was paid from money entering the treasury.";
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.en; if (!P) return;
+  P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Wage Debt Payment: $1 (Season $2 Day $3)"],
+            [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Wage Debt Payment · $1 players (Season $2 Day $3)"]);
+})();

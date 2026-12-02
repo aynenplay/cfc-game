@@ -133,7 +133,7 @@ window._cftDilBelirle = function(){
 //  görmez. Sözlük inmezse oyun Türkçe açılır — asla boş ekran kalmaz.
 // ═══════════════════════════════════════════════════════════════════
 window._i18nSozlukVar = {};
-window._i18nSozlukSurum = '1163';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
+window._i18nSozlukSurum = '1164';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
 
 window._i18nPerdeAc = function(){
   try {
@@ -24870,6 +24870,7 @@ body.pd-acik{overflow:hidden}
           <div class="fx-sheet-bas"><svg viewBox="0 0 24 24"><use href="#ic-thb-info"/></svg><span>Kasa nasıl işler?</span><button onclick="fxBilgi(false)" aria-label="Kapat"><svg viewBox="0 0 24 24"><use href="#ic-thb-x"/></svg></button></div>
           <div class="fx-sheet-blok"><b>Gelir ve gider</b><p>Maç, lig ve turnuva ödülleri otomatik olarak <strong>finansa (€)</strong> eklenir. Oyuncu maaşları, takım kitleri ve tesis geliştirmeleri finanstan ödenir. Bağış yaparak finansa kişisel destek verebilirsin.</p></div>
           <div class="fx-sheet-blok"><b>Maaşlar</b><p>Maaşlar <b>sistem tarafından dinamik</b> belirlenir: oyuncunun güncel yetenek seviyesine göre hesaplanır, oyuncu geliştikçe maaşı artar. Her maaş gününde <b>güncel sezon maaşı ÷ 4</b> ödenir. Ödeme günleri: sezonun <b>10., 20., 30. ve 40. günleri</b>. Bot oyuncular da aynı hesapla takım kasasından maaş alır.</p></div>
+          <div class="fx-sheet-blok"><b>Maaş borcu</b><p>Ödenmeyen maaş borç olarak birikir; kasaya giren ilk paradan otomatik ödenir, kasa yetmezse eldeki para borçlulara paylaştırılır.</p></div>
           <div class="fx-sheet-blok fx-sheet-bagis"><b>Bağış</b><p>Kişisel cüzdanından kasaya euro veya elmas bağışla. Bağışlar geri alınamaz.</p></div>
         </div>
       </div>
@@ -31378,7 +31379,7 @@ function _gkKagit(f, m) {
   if (typeof f.bakiye === 'number') h += para === 'kp' ? sr('Kaptanlık puanın', _gkNd(_gkSay(f.bakiye)) + ' ' + KP_IK)
     : sr(_gider ? 'Kasa bakiyesi' : para === 'dia' ? 'Elmas bakiyen' : 'Cüzdan bakiyen', _gkNd(_gkPara(f.bakiye, para)));
   h += `<div class="kod"></div><div class="rf" data-noi18n>${_gkE(_gkRef(f, m))}</div>`;
-  if (f.tur === 'maas_borc') h += `<div class="not">Kasa yeterli olduğunda biriken maaşın sonraki maaş gününde ödenir.</div>`;
+  if (f.tur === 'maas_borc') h += `<div class="not">Biriken maaşın kasaya giren ilk paradan otomatik ödenir.</div>`;
   if (f.tur === 'kasa_kritik') h += '<div class="not">Gelir artırmak için tesisleri yükselt veya bağış topla.</div>';
   if (f.tur === 'kp') h += '<div class="not">Sezon sonunda sıfırlanır.</div>';
   if (f.tur === 'saglik') h += f.rol ? '<div class="not">Kitler takımın · Tesis sayfasından kullanılır.</div>' : '<div class="not">Kitler takım deposunda. Diziliş ekranında Dinlendir ile kullanılır.</div>';
@@ -43732,6 +43733,19 @@ function k845Kadro(list) {
 #ykLigOv .lg-n i{font-style:normal}
 
 </style>
+<style id="bo1164-css">
+/* 1164 — Finans › Maaşlar: maaş borcu kartı */
+#team-treasury.fx .fx-govde[data-sekme="maas"] .fx-p-maas{display:flex;flex-direction:column;gap:10px}
+#team-treasury.fx .bo-kart .av-bas svg{color:var(--fx-gider)}
+#team-treasury.fx .bo-kart .bo-kalan .fx-ik-v{color:var(--fx-gider)}
+#team-treasury.fx .bo-kart .bo-odenen .fx-ik-v{color:var(--fx-gelir)}
+#team-treasury.fx .bo-kart .av-tt b{color:var(--fx-gider)}
+#team-treasury.fx .bo-kart .av-mt .gec{color:var(--fx-eur)}
+#team-treasury.fx .bo-kart .av-mt .gec2{color:var(--fx-gider)}
+#team-treasury.fx .bo-ad{display:flex;align-items:center;gap:6px}
+#team-treasury.fx .bo-ad > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#team-treasury.fx .av-cp.ayr{color:var(--fx-dia);background:var(--fx-dia-zemin);flex-shrink:0}
+</style>
 <script id="kmp968">
 /* 968 — Takım Kampı · Milli Kamp · Çalışkan Takım yarışı ve rozeti · Maç Primi · Maaş Avansı (istemci) */
 (function () {
@@ -44092,6 +44106,7 @@ function finansHazirla() {
   ekle('prim', 'Prim', 'prim'); ekle('avans', 'Avans', 'avans');
   ['prim', 'avans'].forEach(s => { if (!t.querySelector('.fx-p-' + s)) { const p = document.createElement('div'); p.className = 'fx-panel fx-p-' + s; t.querySelector('.fx-p-islem').before(p); } });
   avansRozet();
+  borcCiz();
 }
 // Kaptan: bekleyen avans sayısı (Avans sekmesi + Finans sekme düğmesi)
 async function avansRozet(taze) {
@@ -44235,6 +44250,32 @@ async function avansCiz(taze) {
       <div class="av-hs" style="margin-top:0"><div><span>Günlük maaş</span><i></i><b data-noi18n>${N(h.gunluk)} €</b></div><div><span><span>Biriken gün</span>${aralik}</span><i></i><b><span data-noi18n>${h.gunSay}</span> <span>gün</span></b></div><div><span>Bu dönem alınan avans</span><i></i><b data-noi18n>${N(h.alinan)} €</b></div></div>${talepAlan}</div>
     <div class="fx-kart"><div class="av-bas">${sv('saat')}<span>Avanslarım</span></div>
       ${d.gecmis.length ? d.gecmis.map(x => avSat(sv('avans', 'width:18px;height:18px'), `<span>Gün</span> <span data-noi18n>${x.gun}</span>`, `<span>Sezon</span> <span data-noi18n>${x.sezon}</span>${x.kes ? ` · <span>Gün</span> <span data-noi18n>${x.kes}</span> <span>maaşından</span>` : ''}`, N(x.tutar) + ' €', AVCP[x.durum])).join('') : '<div class="pr-bos" style="margin-top:0">Henüz avans yok</div>'}</div>`;
+}
+// ═══ 1164 — MAAŞ BORCU (Finans › Maaşlar) ═══
+const BO = { d: null, t: 0, k: '' };
+const BO_IK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5"/><circle cx="12" cy="16.4" r=".9" fill="currentColor"/></svg>';
+async function borcCiz(taze) {
+  const t = document.getElementById('team-treasury'); if (!t) return;
+  const p = t.querySelector('.fx-p-maas'), b = t.querySelector('.fx-sekme[data-s="maas"]'), u = benTakim();
+  const temizle = () => { if (p) p.querySelectorAll('.bo-kart').forEach(x => x.remove()); if (b) b.querySelectorAll('.av-rz').forEach(x => x.remove()); };
+  if (!p || !u || (typeof _viewingTeam !== 'undefined' && _viewingTeam)) { temizle(); return; }
+  const k = u.countryCode + '|' + u.teamName;
+  if (taze || BO.k !== k || !BO.d || Date.now() - BO.t > 30000) {
+    const { data } = await window.sb.rpc('takim_maas_borclari', { p_cc: u.countryCode, p_team: u.teamName });
+    BO.d = data && data.ok && Array.isArray(data.liste) ? data.liste : []; BO.t = Date.now(); BO.k = k;
+  }
+  const L = BO.d;
+  temizle();
+  if (!L.length) return;
+  if (b) b.insertAdjacentHTML('beforeend', `<span class="av-rz" data-noi18n>${L.length}</span>`);
+  const satir = x => `<div class="av-sat"><div class="av-av">${av(x.av)}</div><div style="min-width:0"><div class="av-ad bo-ad"><span data-noi18n>${E(x.ad)}</span>${x.ben ? '<span class="salary-you">Sen</span>' : ''}${x.serbest ? '<span class="av-cp ayr">Ayrılabilir</span>' : ''}</div>`
+    + `<div class="av-mt">${x.gec > 0 ? `<span class="${x.gec >= 2 ? 'gec2' : 'gec'}"><span data-noi18n>${x.gec}</span> <span>taksit gecikti</span></span>` : '<span>Önceki sözleşme</span>'}${x.odenen > 0 ? ` · <span data-noi18n>${N(x.odenen)} €</span> <span>ödendi</span>` : ''}</div></div>`
+    + `<div class="av-tt"><b data-noi18n>${N(x.borc)} €</b></div></div>`;
+  const top = L.reduce((s, x) => s + (Number(x.borc) || 0), 0), od = L.reduce((s, x) => s + (Number(x.odenen) || 0), 0);
+  p.insertAdjacentHTML('afterbegin', `<div class="fx-kart bo-kart"><div class="av-bas">${BO_IK}<span>Maaş Borcu</span><em><b data-noi18n>${L.length}</b> <span>oyuncu</span></em></div>`
+    + `<div class="fx-ikili"><div class="fx-ik bo-kalan"><span class="fx-ik-l">KALAN BORÇ</span><span class="fx-ik-v" data-noi18n>${N(top)} €</span></div>`
+    + `<div class="fx-ik bo-odenen"><span class="fx-ik-l">ÖDENEN</span><span class="fx-ik-v" data-noi18n>${N(od)} €</span></div></div>`
+    + `<div class="bo-liste">${L.map(satir).join('')}</div></div>`);
 }
 window.kmpAvansYuzde = function (y, b) {
   const h = KMP.avans && KMP.avans.hesap; if (!h) return;
@@ -45208,7 +45249,7 @@ function kur() {
   }
   if (typeof fxSekme === 'function' && !fxSekme._kmp) {
     const o = fxSekme;
-    fxSekme = function (s) { finansHazirla(); const r = o.apply(this, arguments); if (s === 'prim') primCiz(true); else if (s === 'avans') avansCiz(true); return r; };
+    fxSekme = function (s) { finansHazirla(); const r = o.apply(this, arguments); if (s === 'prim') primCiz(true); else if (s === 'avans') avansCiz(true); else if (s === 'maas') borcCiz(true); return r; };
     fxSekme._kmp = 1;
   }
   if (typeof renderRoster === 'function' && !renderRoster._kmp) {
