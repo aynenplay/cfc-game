@@ -9419,3 +9419,29 @@ window.I18N_PATTERNS.pt.unshift(
   S["Ayrılırsın"] = "Você sai";
   S["Uygun takım şu an yok."] = "Nenhum time adequado no momento.";
 })();
+
+/* ── 1163 — Kariyer açılışı (kayıttaki ilk yerleşme hikâyesi) ── */
+(function () { var S = window.I18N && window.I18N.pt; if (!S) return;
+  S["Yeni Transfer"] = "Novo reforço";
+  S["Scout ekibimiz seni keşfetti ve"] = "Nossos olheiros te descobriram e";
+  S["alt yapısına aldı."] = "te levou para a sua base.";
+  S["seni kadrosuna kattı. Şimdi sıra sende!"] = "te contratou. Agora é a sua vez!";
+  S["Yeteneklerini|geliştir"] = "Melhore|suas habilidades";
+  S["ŞUT"] = "CHUTE";
+  S["HIZ"] = "VELOCIDADE";
+  S["PAS"] = "PASSE";
+  S["DRİBLİNG"] = "DRIBLE";
+  S["Antrenmanları aksatma."] = "Não falte aos treinos.";
+  S["Her antrenman seni daha güçlü yapar."] = "Cada treino te deixa mais forte.";
+  S["Enerjin her gün yenilenir, kullan!"] = "Sua energia recarrega todo dia, use-a!";
+  S["Kulüplerin|dikkatini çek"] = "Atraia|os clubes";
+  S["TEKLİF"] = "OFERTA";
+  S["Güçlendikçe teklifler yağar."] = "Quanto mais forte, mais ofertas chegam.";
+  S["Büyük kulüplerde forma giy."] = "Vista a camisa de grandes clubes.";
+  S["Piyasa değeri"] = "Valor de mercado";
+  S["Zirve için|savaş"] = "Lute pelo|topo";
+  S["Ligler, kupalar ve milli takım."] = "Ligas, copas e seleção.";
+  S["Aday kadroya gir, ülkeni temsil et!"] = "Entre na pré-lista e represente seu país!";
+  S["Milli takım aday kadrosu"] = "Pré-lista da seleção";
+  S["Kariyerine Başla"] = "Comece sua carreira";
+})();

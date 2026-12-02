@@ -9464,3 +9464,29 @@ window.I18N_PATTERNS.ru.unshift(
   S["Ayrılırsın"] = "Ты уходишь";
   S["Uygun takım şu an yok."] = "Сейчас подходящих команд нет.";
 })();
+
+/* ── 1163 — Kariyer açılışı (kayıttaki ilk yerleşme hikâyesi) ── */
+(function () { var S = window.I18N && window.I18N.ru; if (!S) return;
+  S["Yeni Transfer"] = "Новый трансфер";
+  S["Scout ekibimiz seni keşfetti ve"] = "Наши скауты заметили тебя, и";
+  S["alt yapısına aldı."] = "взял тебя в свою академию.";
+  S["seni kadrosuna kattı. Şimdi sıra sende!"] = "подписал с тобой контракт. Теперь твой ход!";
+  S["Yeteneklerini|geliştir"] = "Развивай|свои навыки";
+  S["ŞUT"] = "УДАР";
+  S["HIZ"] = "СКОРОСТЬ";
+  S["PAS"] = "ПАС";
+  S["DRİBLİNG"] = "ДРИБЛИНГ";
+  S["Antrenmanları aksatma."] = "Не пропускай тренировки.";
+  S["Her antrenman seni daha güçlü yapar."] = "Каждая тренировка делает тебя сильнее.";
+  S["Enerjin her gün yenilenir, kullan!"] = "Энергия обновляется каждый день!";
+  S["Kulüplerin|dikkatini çek"] = "Заинтересуй|клубы";
+  S["TEKLİF"] = "ПРЕДЛОЖЕНИЕ";
+  S["Güçlendikçe teklifler yağar."] = "Чем ты сильнее, тем больше предложений.";
+  S["Büyük kulüplerde forma giy."] = "Играй за большие клубы.";
+  S["Piyasa değeri"] = "Рыночная стоимость";
+  S["Zirve için|savaş"] = "Борись за|вершину";
+  S["Ligler, kupalar ve milli takım."] = "Лиги, кубки и сборная.";
+  S["Aday kadroya gir, ülkeni temsil et!"] = "Попади в расширенный состав и защищай честь страны!";
+  S["Milli takım aday kadrosu"] = "Расширенный состав сборной";
+  S["Kariyerine Başla"] = "Начать карьеру";
+})();
