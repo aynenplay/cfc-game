@@ -9348,3 +9348,7 @@ window.I18N_PATTERNS.pt.unshift(
   P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Pagamento de dívida salarial: $1 (Temporada $2 Dia $3)"],
             [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Pagamento de dívida salarial · $1 jogadores (Temporada $2 Dia $3)"]);
 })();
+
+/* 1168 — Ödül Sistemi: takım elması */
+Object.assign(window.I18N.pt, {"Çeyrek final": "Quartas de final", "Yarı final": "Semifinal", "Şampiyon toplamı": "Total do campeão", "Lig Sezon Sonu Sıralama Ödülü": "Prêmio de classificação de fim de temporada", "Elmas ödülleri, son 7 günde oyuna girmiş gerçek kaptanı olan takımların kasasına yatar.": "Os prêmios em diamantes vão para o caixa das equipes cujo capitão real entrou nos últimos 7 dias."});
+window.I18N_PATTERNS.pt.push([/^• Elmas ödülü: (.+)$/, "• Prêmio em diamantes: $1"]);

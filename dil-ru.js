@@ -9391,3 +9391,7 @@ window.I18N_PATTERNS.ru.unshift(
   P.unshift([/^Maaş Borcu Ödemesi: (.+?) \(Sezon (\d+) Gün (\d+)\)$/, "Выплата долга по зарплате: $1 (Сезон $2, День $3)"],
             [/^Maaş Borcu Ödemesi · (\d+) oyuncu \(Sezon (\d+) Gün (\d+)\)$/, "Выплата долга по зарплате · игроков: $1 (Сезон $2, День $3)"]);
 })();
+
+/* 1168 — Ödül Sistemi: takım elması */
+Object.assign(window.I18N.ru, {"Çeyrek final": "Четвертьфинал", "Yarı final": "Полуфинал", "Şampiyon toplamı": "Итого у чемпиона", "Lig Sezon Sonu Sıralama Ödülü": "Награда за место по итогам сезона", "Elmas ödülleri, son 7 günde oyuna girmiş gerçek kaptanı olan takımların kasasına yatar.": "Награды алмазами получают в кассу команды, чей настоящий капитан заходил в игру за последние 7 дней."});
+window.I18N_PATTERNS.ru.push([/^• Elmas ödülü: (.+)$/, "• Награда алмазами: $1"]);
