@@ -181,10 +181,6 @@ Object.assign(window.I18N.ru, {
   "Grup 3. Maç": "Групповой этап, тур 3",
   "Grup 4. Maç": "Групповой этап, тур 4",
   "Grup 5. Maç": "Групповой этап, тур 5",
-  "Hazırlık": "Товарищеский матч",
-  "Hazırlık Maçı": "Товарищеский матч",
-  "⚽ Hazırlık Maçı": "⚽ Товарищеский матч",
-  "Hazırlık Maçları": "Товарищеские матчи",
   "Fikstür": "Календарь",
   "Fikstür ›": "Календарь ›",
   "Puan": "Очки",
@@ -765,7 +761,6 @@ Object.assign(window.I18N.ru, {
   "SERİ GÖREVLER": "СЕРИЙНЫЕ ЗАДАНИЯ",
   "MİLLİ TAKIM": "СБОРНАЯ",
   "MİLLİ TAKIMLAR": "СБОРНЫЕ",
-  "HAZIRLIK MAÇLARI": "ТОВАРИЩЕСКИЕ МАТЧИ",
   "MAÇ SONA ERDİ": "КОНЕЦ МАТЧА",
   "SEZON 1 SONA ERDİ": "СЕЗОН 1 ЗАВЕРШЁН",
   "PENALTI ATIŞLARI": "СЕРИЯ ПЕНАЛЬТИ",
@@ -956,7 +951,6 @@ Object.assign(window.I18N.ru, {
   "Şampiyon: —": "Чемпион: —",
   "4 farklı rol": "4 разные роли",
   "3 kişi · Başkan tarafından atandı": "3 человека · назначены президентом",
-  "Hazırlık maçları ve eleme grupları yönetimi": "Управление товарищескими матчами и отборочными группами",
   "Felsefe, hedefler ve değerler": "Философия, цели и ценности",
   "Kupa koleksiyonu ve tarihçesi": "Коллекция трофеев и история",
   "Her tesis takımına ne katar?": "Что каждый объект даёт твоей команде?",
@@ -1022,7 +1016,6 @@ Object.assign(window.I18N.ru, {
   "Yabancı": "Легионеры",
   "altında": "ниже",
   "süre": "срок",
-  "Hazırlık Maçını İptal": "Отменить товарищеский матч",
   "İptal edilen maç hem takviminden hem sunucudan kaldırılır.": "Отменённый матч удаляется из календаря и с сервера.",
   "🇦🇪 Birleşik Arap Emirlikleri": "🇦🇪 Объединённые Арабские Эмираты",
   "🇧🇩 Bangladeş": "🇧🇩 Бангладеш",
@@ -1080,8 +1073,6 @@ Object.assign(window.I18N.ru, {
   ". Kaptanı bot olan takımlara katılma isteği gönderilemez.": ". Нельзя отправить заявку в команду, где капитан — бот.",
   ". Sayfayı normal kaydırabilirsin.": ". Страницу можно прокручивать как обычно.",
   "✓ Diziliş ve taktik belirle": "✓ Задавать расстановку и тактику",
-  "✓ Hazırlık maçı ayarlama": "✓ Назначать товарищеские матчи",
-  "✓ Hazırlık maçı planlama": "✓ Планировать товарищеские матчи",
   "✓ Adaylık başvurusu": "✓ Выдвигать кандидатуру",
   "✓ Yardımcılık adaylığı": "✓ Кандидатура в вице-президенты",
   "✓ 3 yardımcı atama yetkisi": "✓ Право назначить 3 вице-президентов",
@@ -1194,7 +1185,6 @@ Object.assign(window.I18N.ru, {
   "ANTRENMAN YILDIZI": "ЗВЕЗДА ТРЕНИРОВОК",
   "🏆 Pro görevler oyunun en büyük zaferleri — şampiyonluklar ve milli takım. Tek seferlik, kalıcı.": "🏆 Про-задания — главные достижения игры: чемпионские титулы и сборная. Разовые и навсегда.",
   "Veri yok": "Нет данных",
-  "🤝 Hazırlık": "🤝 Товарищеский",
   "Bu işlem geri alınamaz. Gönderi ve tüm beğeni bilgileri kalıcı olarak silinecek.": "Это действие нельзя отменить. Публикация и все её лайки будут удалены навсегда.",
   "🏆 Takım Puanı": "🏆 Очки команды",
   "💶 Piyasa Değeri": "💶 Рыночная стоимость",
@@ -1870,10 +1860,7 @@ Object.assign(window.I18N.ru, {
   "maç tamamlandı ·": "матч завершён ·",
   "Senin maçınla çakışıyor:": "Пересекается с твоим матчем:",
   "Rakip takımın maçıyla çakışıyor:": "Пересекается с матчем соперника:",
-  "⚽ Hazırlık Maçı ·": "⚽ Товарищеский матч ·",
   "Rakip seç · tarih ve saat belirle": "Выбери соперника · укажи дату и время",
-  "hazırlık maçı, en fazla": "товарищеский матч, максимум",
-  "ileri tarih. Hazırlık maçından": "дн. вперёд. С товарищеского матча",
   "bilet geliri olmaz": "дохода от билетов нет",
   "Türkiye Süper Ligi · Hafta 34": "Суперлига Турции · Тур 34",
   "/maç (Süper Lig)": "/матч (Суперлига)",
@@ -2265,7 +2252,7 @@ Object.assign(window.I18N.ru, {
   "toplanmamış hediyen var! Toplamadan gün kaçırırsan yanar.": "несобранных подарков! Если пропустишь день, не забрав их, они сгорят.",
   "Bir takıma katılıp maç oynadığında buraya yansıyacak.": "Данные появятся здесь, когда ты вступишь в команду и начнёшь играть матчи.",
   "Takım Puanı her resmi maç sonucunun kademe çarpanıyla hesaplanır (Takımlar sekmesindeki bilgi kutusuyla aynı çarpanlar).": "Очки команды начисляются за каждый официальный матч с учётом множителя дивизиона (те же множители, что в инфоблоке на вкладке «Команды»).",
-  "maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Hazırlık ve milli maçlar sayılmaz.": "результаты матчей переводятся в очки с учётом множителя дивизиона и суммируются. Товарищеские матчи и матчи сборных не учитываются.",
+  "maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Milli maçlar sayılmaz.": "результаты матчей переводятся в очки с учётом множителя дивизиона и суммируются. Матчи сборных не учитываются.",
   "takımlar arasında gerçek küresel sıradır.": "— это настоящий мировой рейтинг команд.",
   "katkısı sayılır; 6. sezon başlayınca en eski sezon düşer. Her sezonun katkısı satırdaki kartlarda ayrı görünür.": "— учитывается их вклад; с началом 6-го сезона самый старый сезон выпадает. Вклад каждого сезона отдельно показан на карточках в строке.",
   "her ülkenin Süper Lig'inde 1-6. sıralar belirlenir": "в Суперлиге каждой страны определяются места 1–6",
@@ -2365,19 +2352,12 @@ Object.assign(window.I18N.ru, {
   "bugün maç yapmıyor. Yarın yeni maçlar var.": "сегодня не играет. Завтра новые матчи.",
   
   
-  "💡 Hazırlık maçları lig fikstürüne dahil değildir. Sadece bilgi amaçlı listelenir.": "💡 Товарищеские матчи не входят в календарь лиги. Они показаны только для информации.",
   "💡 Senin ve rakip takımın gerçek lig maçlarına en az": "💡 До официальных матчей твоей команды и соперника должно оставаться не менее",
   "💡 Serbest oyuncular bu kuraldan etkilenmez — her zaman katılabilir.": "💡 На свободных агентов это правило не распространяется — они могут вступить всегда.",
   "💡 Şartları karşılayan oyuncular onaysız direkt katılır. Karşılamayanlar onay isteğini gönderir, sen veya yardımcı kaptanlar onaylar.": "💡 Игроки, отвечающие требованиям, вступают сразу без одобрения. Остальные отправляют запрос, который одобряешь ты или вице-капитаны.",
-  "gün ileri tarihe hazırlık maçı ayarlayabilirsin.": "дн. — тогда можно назначить товарищеский матч.",
-  "Bu gün için zaten bir hazırlık maçın var (": "На этот день у тебя уже есть товарищеский матч (",
-  "). Günde en fazla 1 hazırlık maçı yapılabilir.": "). В день можно сыграть не более 1 товарищеского матча.",
   "). Tesisleri yükselt veya bir oyuncu kov.": "). Улучши инфраструктуру или отчисли игрока.",
   "). 32 milli takım 8 gruba ayrılacak. Eşleşmeler kura sonrası burada görünecek.": "). 32 сборные будут разбиты на 8 групп. Пары появятся здесь после жеребьёвки.",
   "'de takvimimiz uygun değil. Başka bir zaman tekrar deneyebilirsin.": ": к сожалению, наш календарь занят. Можешь попробовать в другой раз.",
-  "'deki hazırlık maçı teklifini kabul ediyoruz. Hazırız!": ": принимаем предложение товарищеского матча. Мы готовы!",
-  "Davet için teşekkürler ama o tarihte hazırlık programımız dolu. Bir dahaki sefere.": "Спасибо за приглашение, но на эту дату наш график подготовки занят. В следующий раз.",
-  "olarak şu an hazırlık maçı için müsait değiliz.": "— сейчас мы не можем сыграть товарищеский матч.",
   ": Çeviri yakında! Şimdilik Türkçe kullanılıyor.": ": Перевод скоро будет! Пока используется турецкий.",
   "Backend bağlandığında dünya üzerindeki kullanıcıların paylaşımları burada gözükecek.": "После подключения бэкенда здесь появятся публикации пользователей со всего мира.",
   "Backend bağlandığında takip ettiğin kullanıcıların paylaşımları burada gözükecek.": "После подключения бэкенда здесь появятся публикации пользователей, на которых ты подписан.",
@@ -2809,7 +2789,6 @@ Object.assign(window.I18N.ru, {
   "MİLLİ TAKIMLAR KUPASI": "КУБОК НАЦИЙ",
   "Elit Lig": "Elite League",
   "🥈 Elit Lig": "🥈 Elite League",
-  "Hazırlık Kupası": "Товарищеский кубок",
   "Lig Geçmişi": "История лиги",
   "Süper Lig Şampiyonu": "Чемпион Суперлиги",
   "Süper Lig şampiyonu ol": "Стань чемпионом Суперлиги",
@@ -2976,7 +2955,6 @@ Object.assign(window.I18N.ru, {
   "kazanç": "выигрыш",
   "piyasa değeri": "рыночная стоимость",
   "sözleşme": "контракт",
-  "hazırlık": "товарищеский",
   "muhteşem": "великолепно",
   "nasıl": "как",
   "olduğu gibi": "как есть",
@@ -3086,7 +3064,6 @@ Object.assign(window.I18N.ru, {
   "Antrenmana Başla": "Начать тренировку",
   "Antrenman Atlama": "Пропуск тренировки",
   "Hazırlık...": "Подготовка...",
-  "Hazırlık kaydı eksik": "Нет записи товарищеского матча",
   "Bütçe Hareketleri": "История бюджета",
   "Elmas Hareketleri": "История алмазов",
   "Kasaya bağış": "Пожертвование в казну",
@@ -3282,7 +3259,6 @@ Object.assign(window.I18N.ru, {
   "Bonservis bedeli bu oyuncu için fazla yüksek.": "Трансферная сумма слишком высока для этого игрока.",
   "Bir değer gir (1.000 - 500.000.000 €).": "Введи значение (1.000 - 500.000.000 €).",
   
-  "Hazırlık kaydı sunucuda yok": "Записи товарищеского матча нет на сервере",
   "Eşleşen kullanıcı bulunamadı.": "Подходящий пользователь не найден.",
   "Henüz bir takımın yok. Önce takım satın al ya da bir takıma katıl.": "У тебя пока нет команды. Сначала купи команду или вступи в существующую.",
   "Henüz paylaşım yapmadın.": "У тебя пока нет публикаций.",
@@ -3429,7 +3405,6 @@ Object.assign(window.I18N.ru, {
   "🔒 Sadece Teknik Direktör değiştirebilir": "🔒 Изменять может только главный тренер",
   "⚠️ Sadece kaptan forma rengini değiştirebilir.": "⚠️ Только капитан может менять цвета формы.",
   "⚠️ Sadece kaptan veya yardımcı kaptan düzenleyebilir.": "⚠️ Только капитан или вице-капитан может это редактировать.",
-  "⚠️ Sadece kaptan veya yardımcı kaptan hazırlık maçı düzenleyebilir.": "⚠️ Только капитан или вице-капитан может назначать товарищеские матчи.",
   "⚠️ Sadece kaptan veya yardımcı kaptan şartları belirleyebilir.": "⚠️ Только капитан или вице-капитан может задавать требования.",
   "👁️ İzleyici modu — bu takımda değişiklik yapamazsın": "👁️ Режим зрителя — ты не можешь вносить изменения в эту команду",
   "👁️ İzleyici modu — taktik yalnızca federasyon başkanı ve yardımcılarında": "👁️ Режим зрителя — тактикой управляют президент федерации и его помощники",
@@ -3512,10 +3487,6 @@ Object.assign(window.I18N.ru, {
   "❌ Bağlantı yok, tekrar dene": "❌ Нет соединения, попробуй снова",
   "⚠️ Bağlantı yok, tekrar dene.": "⚠️ Нет соединения, попробуй снова.",
   "⚠️ Bağlantı yok, sayfayı yenile.": "⚠️ Нет соединения, обнови страницу.",
-  "✅ Hazırlık Maçı Kabul Edildi": "✅ Товарищеский матч принят",
-  "❌ Hazırlık Maçı Reddedildi": "❌ Товарищеский матч отклонён",
-  "🗑 Hazırlık maçı iptal edildi": "🗑 Товарищеский матч отменён",
-  "🔧 Hazırlık maçları geçici olarak kapalı — yakında geri geliyor.": "🔧 Товарищеские матчи временно недоступны — скоро вернутся.",
   "✉️ Davet gönderildi! Karşı takım kaptanının cevabı bekleniyor…": "✉️ Приглашение отправлено! Ждём ответа капитана соперника…",
   "📨 Katılım İsteği Gönder": "📨 Отправить заявку на вступление",
   "✅ Onaylandı — Sözleşme imzalandı": "✅ Одобрено — контракт подписан",
@@ -4049,7 +4020,6 @@ Object.assign(window.I18N.ru, {
   "📭 Mesaj yok": "📭 Нет сообщений",
   "📭 Şu anda satışta takım yok.": "📭 Сейчас нет команд на продажу.",
   
-  "⚽ Bekleyen hazırlık maçın yok.": "⚽ У тебя нет ожидающих товарищеских матчей.",
   "⏳ Fikstür yükleniyor…": "⏳ Загрузка календаря…",
   "Maç akışı birazdan başlıyor…": "Трансляция матча скоро начнётся…",
   "• yakında": "• скоро",
@@ -4680,7 +4650,6 @@ window.I18N_PATTERNS.ru.push(
   [/^(\d+)\. Sezon Seçim Sonuçları$/, "Итоги выборов $1-го сезона"],
   [/^(\d+)\/(\d+) oynandı$/, "Сыграно $1/$2"],
   [/^Eş zamanlı (\d+) antrenman$/, "Одновременно тренировок: $1"],
-  [/^En fazla (\d+) gün ileri tarihe hazırlık maçı ayarlayabilirsin\.$/, "Товарищеский матч можно назначить не более чем на $1 дн. вперёд."],
   [/^En fazla (\d+) yardımcı kaptan seçilebilir$/, "Максимум вице-капитанов: $1"],
   [/^En iyi (\d+) oyuncu listede$/, "Топ-$1 игроков в списке"],
   [/^\+(\d+) puan$/, "Очки: +$1"],
@@ -4862,7 +4831,6 @@ window.I18N_PATTERNS.ru.push(
   [/^Bu slotu açmak için (.+?) harcanacak\. \(Mevcut: (.+?)\)$/, "Открытие этого слота стоит $1. (Доступно: $2)"],
   [/^Bu item için (.+?) gerekli ama sende sadece (.+?) var\..*$/, "Этот предмет стоит $1, а у тебя только $2. Можно купить пакет алмазов."],
   [/^Avatar değişimi için (.+?) gerekli ama sende sadece (.+?) var\.$/, "Смена аватара стоит $1, а у тебя только $2."],
-  [/^Bu gün için zaten bir hazırlık maçın var \((.+?)\)\..*$/, "На этот день у тебя уже есть товарищеский матч ($1). Не более 1 товарищеского матча в день."],
   [/^(Senin|Rakip) takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Пересекается с матчем: $2. Нужен интервал не менее 1 часа."],
   [/^Senin maçınla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Пересекается с твоим матчем: $1. Нужен интервал не менее 1 часа."],
   [/^Rakip takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Пересекается с матчем соперника: $1. Нужен интервал не менее 1 часа."],
@@ -5069,7 +5037,6 @@ window.I18N_PATTERNS.ru.push(
   [/^(.+?) özelliğine sahip bu itemi pazar yerinde satışa çıkar\..*$/, m => 'Выставь на рынок этот предмет со свойством ' + _icR(m[1]) + '. Рекомендуемая цена: 100–800 💎.'],
   [/^(.+?)\. Diziliş'ten yedek oyuncularla rotasyon yapmanı öneririz\.$/, m => _icR(m[1]) + '. Советуем делать ротацию с запасными на экране «Состав на матч».'],
   [/^(.+?) kadromuz hazır\..*$/, m => _icR(m[1]) + ' наш состав готов. Хорошей игры!'],
-  [/^(.+?) olarak şu an hazırlık maçı için müsait değiliz\.$/, m => 'Мы, ' + _icR(m[1]) + ', сейчас не можем сыграть товарищеский матч.'],
   [/^(.+?) → (.+?) · (\d+) gün(.*)$/, m => {
   var n = Number(m[3]), a = n % 10, b = n % 100;
   var w = (a === 1 && b !== 11) ? 'день' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'дня' : 'дней';
@@ -5315,15 +5282,6 @@ window.I18N_PATTERNS.ru.push(
   [/^• Güncel piyasa değerin: (.+?) üzeri$/, "• Текущая рыночная стоимость: свыше $1"],
   [/^Haftalık (.+?) yarışını (\d+)\. sırada tamamladın\.(.*)$/, m => 'Ты занял ' + Number(m[2]) + '-е место в еженедельной гонке «' + _icR(m[1]) + '».' + m[3]],
   [/^Kadroda (\d+) oyuncunun kondisyonu kritik seviyede \(%30 altı\)\.$/, "Игроков в составе с критической формой (ниже 30%): $1"],
-  [/^Selam! (.+?) olarak (.+?) (\d{1,2}:\d{2})'deki hazırlık maçı teklifini kabul ediyoruz\. Hazırız!$/, m => {
-    var t = m[2], M = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
-      W = { 'Pazartesi':'понедельник', 'Salı':'вторник', 'Çarşamba':'среда', 'Perşembe':'четверг', 'Cumartesi':'суббота', 'Cuma':'пятница', 'Pazar':'воскресенье' },
-      d = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
-    if (d) t = Number(d[1]) + ' ' + (M[Number(d[2]) - 1] || d[2]) + ' ' + d[3];
-    else t = String(t).replace(/Pazartesi|Salı|Çarşamba|Perşembe|Cumartesi|Cuma|Pazar/g, function (x) { return W[x]; })
-      .replace(/Ocak|Oca|Şubat|Şub|Mart|Mar|Nisan|Nis|Mayıs|May|Haziran|Haz|Temmuz|Tem|Ağustos|Ağu|Eylül|Eyl|Ekim|Eki|Kasım|Kas|Aralık|Ara/g, function (x) { return M[['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'].indexOf(x.slice(0, 3))]; });
-    return 'Привет! Мы, ' + m[1] + ', принимаем приглашение на товарищеский матч ' + t + ' в ' + m[3] + '. Мы готовы!';
-  }],
   [/^Davet için teşekkürler\. (.+?) tarihinde (\d{1,2}:\d{2})'de sahada görüşürüz\.$/, m => {
     var t = m[1], M = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
       W = { 'Pazartesi':'понедельник', 'Salı':'вторник', 'Çarşamba':'среда', 'Perşembe':'четверг', 'Cumartesi':'суббота', 'Cuma':'пятница', 'Pazar':'воскресенье' },
@@ -5546,7 +5504,6 @@ Object.assign(window.I18N.ru, {
   "Milli takım kadrosu en fazla 18 kişi olabilir": "В составе сборной может быть не более 18 игроков",
   "Milli takım sohbetine yalnızca kadrodakiler ve teknik ekip yazabilir.": "Писать в чат сборной могут только игроки состава и тренерский штаб.",
   "Bu milli takımda yetkin yok (yalnız başkan ve yardımcıları)": "У тебя нет прав в этой сборной (только президент и помощники)",
-  "Bu saatte milli maç var — hazırlık maçı oynanamaz": "В это время идёт матч сборных — товарищеский матч сыграть нельзя",
   "İşlem yapılamadı": "Не удалось выполнить действие",
   "Kadro kaydedilemedi": "Не удалось сохранить состав",
   "Kadro kaydedilemedi — bağlantını kontrol et": "Не удалось сохранить состав — проверь соединение",
@@ -6212,7 +6169,6 @@ Object.assign(window.I18N.ru, {
 Object.assign(window.I18N.ru, {
   "M. Adamı": "Лучший",
   "reyting": "рейтинг",
-  "Hazırlık maçı": "Товарищеский",
   "En yüksek": "Максимум",
   "Henüz resmi maç yok": "Официальных матчей пока нет",
   "Sezon Sezon": "По сезонам",
@@ -6237,7 +6193,7 @@ Object.assign(window.I18N.ru, {
     [/^(\d+) sezon · (\d+) kulüp$/, "сезонов: $1 · клубов: $2"],
     [/^(\d+)\. gün$/, "день $1"],
     [/^Değer (.+) tarihinden beri değişmedi\.$/, "Стоимость не менялась с $1."],
-    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(hazırlık maçları ve sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "В таблице — официальные матчи. Остальные матчи из общего числа ($1: товарищеские и сыгранные до ведения посезонной статистики) в неё не входят."],
+    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "В таблице — официальные матчи. Остальные матчи из общего числа ($1: сыгранные до ведения посезонной статистики) в неё не входят."],
     [/^Kulübü kayıtlı olmayan (\d+) maç kulüp toplamlarına eklenmedi \((.+)\)\.$/, "Матчи без записанного клуба ($1) не вошли в клубные итоги ($2)."]
   );
 })();
@@ -8297,7 +8253,7 @@ Object.assign(window.I18N.ru, {
   "Kaptanken (milli takımda teknik direktörken) kazanılanlar kariyer boyunca birikir; takım değişince silinmez.": "Всё, что заработано на посту капитана (или главного тренера сборной), копится за карьеру и сохраняется при смене команды.",
   "Avrupa kupalarında ve EURO'da Son 32, Son 16, Çeyrek Final, Yarı Final ve Final'e her çıkış, o kupanın bir galibiyeti kadar puan verir.": "В еврокубках и на EURO каждый выход в 1/16, 1/8, 1/4, полуфинал и финал стоит как одна победа в этом турнире.",
   "Kaptanken kazanılan kaptanlık puanının onda biri eklenir.": "Добавляется десятая часть очков капитана, заработанных на посту капитана.",
-  "Hazırlık maçları sayılmaz. Sıralama 30 dakikada bir güncellenir.": "Товарищеские матчи не учитываются. Рейтинг обновляется каждые 30 минут."
+  "Sıralama 30 dakikada bir güncellenir.": "Рейтинг обновляется каждые 30 минут."
 });
 
 /* 917 — Pro görevler notu (emojisiz) */

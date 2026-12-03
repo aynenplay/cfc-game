@@ -181,10 +181,6 @@ Object.assign(window.I18N.it, {
   "Grup 3. Maç": "Giornata 3 del girone",
   "Grup 4. Maç": "Giornata 4 del girone",
   "Grup 5. Maç": "Giornata 5 del girone",
-  "Hazırlık": "Amichevole",
-  "Hazırlık Maçı": "Partita amichevole",
-  "⚽ Hazırlık Maçı": "⚽ Partita amichevole",
-  "Hazırlık Maçları": "Amichevoli",
   "Fikstür": "Calendario",
   "Fikstür ›": "Calendario ›",
   "Puan": "Punti",
@@ -765,7 +761,6 @@ Object.assign(window.I18N.it, {
   "SERİ GÖREVLER": "MISSIONI A CATENA",
   "MİLLİ TAKIM": "NAZIONALE",
   "MİLLİ TAKIMLAR": "NAZIONALI",
-  "HAZIRLIK MAÇLARI": "AMICHEVOLI",
   "MAÇ SONA ERDİ": "FINE PARTITA",
   "SEZON 1 SONA ERDİ": "STAGIONE 1 CONCLUSA",
   "PENALTI ATIŞLARI": "CALCI DI RIGORE",
@@ -956,7 +951,6 @@ Object.assign(window.I18N.it, {
   "Şampiyon: —": "Campione: —",
   "4 farklı rol": "4 ruoli diversi",
   "3 kişi · Başkan tarafından atandı": "3 persone · nominate dal Presidente",
-  "Hazırlık maçları ve eleme grupları yönetimi": "Gestione amichevoli e gironi di qualificazione",
   "Felsefe, hedefler ve değerler": "Filosofia, obiettivi e valori",
   "Kupa koleksiyonu ve tarihçesi": "Collezione di trofei e storia",
   "Her tesis takımına ne katar?": "Cosa aggiunge ogni struttura alla tua squadra?",
@@ -1022,7 +1016,6 @@ Object.assign(window.I18N.it, {
   "Yabancı": "Straniero",
   "altında": "sotto",
   "süre": "durata",
-  "Hazırlık Maçını İptal": "Annulla amichevole",
   "İptal edilen maç hem takviminden hem sunucudan kaldırılır.": "Una partita annullata viene rimossa sia dal calendario sia dal server.",
   "🇦🇪 Birleşik Arap Emirlikleri": "🇦🇪 Emirati Arabi Uniti",
   "🇧🇩 Bangladeş": "🇧🇩 Bangladesh",
@@ -1080,8 +1073,6 @@ Object.assign(window.I18N.it, {
   ". Kaptanı bot olan takımlara katılma isteği gönderilemez.": ". Non puoi inviare una richiesta di adesione a una squadra con capitano bot.",
   ". Sayfayı normal kaydırabilirsin.": ". Puoi scorrere la pagina normalmente.",
   "✓ Diziliş ve taktik belirle": "✓ Imposta formazione e tattica",
-  "✓ Hazırlık maçı ayarlama": "✓ Organizza amichevoli",
-  "✓ Hazırlık maçı planlama": "✓ Programma amichevoli",
   "✓ Adaylık başvurusu": "✓ Presenta la candidatura",
   "✓ Yardımcılık adaylığı": "✓ Candidatura a vicepresidente",
   "✓ 3 yardımcı atama yetkisi": "✓ Potere di nominare 3 vicepresidenti",
@@ -1194,7 +1185,6 @@ Object.assign(window.I18N.it, {
   "ANTRENMAN YILDIZI": "STELLA DELL’ALLENAMENTO",
   "🏆 Pro görevler oyunun en büyük zaferleri — şampiyonluklar ve milli takım. Tek seferlik, kalıcı.": "🏆 Le missioni Pro sono le imprese più grandi del gioco — titoli e Nazionale. Una tantum e permanenti.",
   "Veri yok": "Nessun dato",
-  "🤝 Hazırlık": "🤝 Amichevole",
   "Bu işlem geri alınamaz. Gönderi ve tüm beğeni bilgileri kalıcı olarak silinecek.": "L’operazione è irreversibile. Il post e tutti i suoi like verranno eliminati definitivamente.",
   "🏆 Takım Puanı": "🏆 Punti squadra",
   "💶 Piyasa Değeri": "💶 Valore di mercato",
@@ -1870,10 +1860,7 @@ Object.assign(window.I18N.it, {
   "maç tamamlandı ·": "partita conclusa ·",
   "Senin maçınla çakışıyor:": "Si sovrappone alla tua partita:",
   "Rakip takımın maçıyla çakışıyor:": "Si sovrappone alla partita dell'avversario:",
-  "⚽ Hazırlık Maçı ·": "⚽ Amichevole ·",
   "Rakip seç · tarih ve saat belirle": "Scegli un avversario · imposta data e ora",
-  "hazırlık maçı, en fazla": "amichevoli, al massimo",
-  "ileri tarih. Hazırlık maçından": "giorni in anticipo. Dalle amichevoli",
   "bilet geliri olmaz": "non si ottiene incasso dai biglietti",
   "Türkiye Süper Ligi · Hafta 34": "Superlega turca · Giornata 34",
   "/maç (Süper Lig)": "/partita (Superlega)",
@@ -2265,7 +2252,7 @@ Object.assign(window.I18N.it, {
   "toplanmamış hediyen var! Toplamadan gün kaçırırsan yanar.": "regali non riscossi! Se salti un giorno senza riscuoterli, scadono.",
   "Bir takıma katılıp maç oynadığında buraya yansıyacak.": "Si riempirà quando entrerai in una squadra e giocherai partite.",
   "Takım Puanı her resmi maç sonucunun kademe çarpanıyla hesaplanır (Takımlar sekmesindeki bilgi kutusuyla aynı çarpanlar).": "I Punti squadra si calcolano da ogni risultato ufficiale con il moltiplicatore di divisione (gli stessi moltiplicatori del riquadro info nella scheda Squadre).",
-  "maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Hazırlık ve milli maçlar sayılmaz.": "risultati delle partite vengono convertiti in punti con il moltiplicatore della divisione e sommati. Amichevoli e partite delle nazionali non contano.",
+  "maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Milli maçlar sayılmaz.": "risultati delle partite vengono convertiti in punti con il moltiplicatore della divisione e sommati. Le partite delle nazionali non contano.",
   "takımlar arasında gerçek küresel sıradır.": "è la vera classifica globale tra le squadre.",
   "katkısı sayılır; 6. sezon başlayınca en eski sezon düşer. Her sezonun katkısı satırdaki kartlarda ayrı görünür.": "conta; all'inizio della stagione 6 la stagione più vecchia esce dal conteggio. Il contributo di ogni stagione appare separato nelle card della riga.",
   "her ülkenin Süper Lig'inde 1-6. sıralar belirlenir": "i posti 1–6 si decidono nella Superlega di ogni paese",
@@ -2365,19 +2352,12 @@ Object.assign(window.I18N.it, {
   "bugün maç yapmıyor. Yarın yeni maçlar var.": "non gioca oggi. Domani ci sono nuove partite.",
   
   
-  "💡 Hazırlık maçları lig fikstürüne dahil değildir. Sadece bilgi amaçlı listelenir.": "💡 Le amichevoli non fanno parte del calendario del campionato. Sono elencate solo a titolo informativo.",
   "💡 Senin ve rakip takımın gerçek lig maçlarına en az": "💡 Distanza minima dalle partite ufficiali tue e dell'avversario:",
   "💡 Serbest oyuncular bu kuraldan etkilenmez — her zaman katılabilir.": "💡 Gli svincolati non sono soggetti a questa regola — possono sempre entrare.",
   "💡 Şartları karşılayan oyuncular onaysız direkt katılır. Karşılamayanlar onay isteğini gönderir, sen veya yardımcı kaptanlar onaylar.": "💡 I giocatori che soddisfano i requisiti entrano subito senza approvazione. Gli altri inviano una richiesta che approvi tu o i tuoi vice.",
-  "gün ileri tarihe hazırlık maçı ayarlayabilirsin.": "giorni, per poter fissare un'amichevole.",
-  "Bu gün için zaten bir hazırlık maçın var (": "Hai già un'amichevole in questo giorno (",
-  "). Günde en fazla 1 hazırlık maçı yapılabilir.": "). Massimo 1 amichevole al giorno.",
   "). Tesisleri yükselt veya bir oyuncu kov.": "). Migliora le strutture o svincola un giocatore.",
   "). 32 milli takım 8 gruba ayrılacak. Eşleşmeler kura sonrası burada görünecek.": "). 32 nazionali saranno divise in 8 gironi. Gli accoppiamenti appariranno qui dopo il sorteggio.",
   "'de takvimimiz uygun değil. Başka bir zaman tekrar deneyebilirsin.": "il nostro calendario non lo permette. Puoi riprovare un'altra volta.",
-  "'deki hazırlık maçı teklifini kabul ediyoruz. Hazırız!": "accettiamo la tua proposta di amichevole. Siamo pronti!",
-  "Davet için teşekkürler ama o tarihte hazırlık programımız dolu. Bir dahaki sefere.": "Grazie per l'invito, ma in quella data il nostro programma è pieno. Alla prossima.",
-  "olarak şu an hazırlık maçı için müsait değiliz.": "al momento non siamo disponibili per un'amichevole.",
   ": Çeviri yakında! Şimdilik Türkçe kullanılıyor.": ": Traduzione in arrivo! Per ora si usa il turco.",
   "Backend bağlandığında dünya üzerindeki kullanıcıların paylaşımları burada gözükecek.": "Quando il backend sarà collegato, qui appariranno i post degli utenti di tutto il mondo.",
   "Backend bağlandığında takip ettiğin kullanıcıların paylaşımları burada gözükecek.": "Quando il backend sarà collegato, qui appariranno i post degli utenti che segui.",
@@ -2809,7 +2789,6 @@ Object.assign(window.I18N.it, {
   "MİLLİ TAKIMLAR KUPASI": "COPPA DELLE NAZIONI",
   "Elit Lig": "Elite League",
   "🥈 Elit Lig": "🥈 Elite League",
-  "Hazırlık Kupası": "Coppa amichevole",
   "Lig Geçmişi": "Storico campionato",
   "Süper Lig Şampiyonu": "Campione di Superlega",
   "Süper Lig şampiyonu ol": "Vinci la Superlega",
@@ -2976,7 +2955,6 @@ Object.assign(window.I18N.it, {
   "kazanç": "vincite",
   "piyasa değeri": "valore di mercato",
   "sözleşme": "contratto",
-  "hazırlık": "amichevole",
   "muhteşem": "magnifico",
   "nasıl": "come",
   "olduğu gibi": "così com'è",
@@ -3086,7 +3064,6 @@ Object.assign(window.I18N.it, {
   "Antrenmana Başla": "Inizia allenamento",
   "Antrenman Atlama": "Salta allenamento",
   "Hazırlık...": "Preparazione...",
-  "Hazırlık kaydı eksik": "Registro amichevole mancante",
   "Bütçe Hareketleri": "Movimenti di bilancio",
   "Elmas Hareketleri": "Movimenti diamanti",
   "Kasaya bağış": "Donazione alla cassa",
@@ -3282,7 +3259,6 @@ Object.assign(window.I18N.it, {
   "Bonservis bedeli bu oyuncu için fazla yüksek.": "Il costo del cartellino è troppo alto per questo giocatore.",
   "Bir değer gir (1.000 - 500.000.000 €).": "Inserisci un valore (1.000 - 500.000.000 €).",
   
-  "Hazırlık kaydı sunucuda yok": "Il registro dell'amichevole non è sul server",
   "Eşleşen kullanıcı bulunamadı.": "Nessun utente corrispondente trovato.",
   "Henüz bir takımın yok. Önce takım satın al ya da bir takıma katıl.": "Non hai ancora una squadra. Acquistane una o unisciti prima a una squadra.",
   "Henüz paylaşım yapmadın.": "Non hai ancora pubblicato nulla.",
@@ -3429,7 +3405,6 @@ Object.assign(window.I18N.it, {
   "🔒 Sadece Teknik Direktör değiştirebilir": "🔒 Solo l'allenatore può modificarlo",
   "⚠️ Sadece kaptan forma rengini değiştirebilir.": "⚠️ Solo il capitano può cambiare i colori della divisa.",
   "⚠️ Sadece kaptan veya yardımcı kaptan düzenleyebilir.": "⚠️ Solo il capitano o il vice capitano può modificarlo.",
-  "⚠️ Sadece kaptan veya yardımcı kaptan hazırlık maçı düzenleyebilir.": "⚠️ Solo il capitano o il vice capitano può organizzare amichevoli.",
   "⚠️ Sadece kaptan veya yardımcı kaptan şartları belirleyebilir.": "⚠️ Solo il capitano o il vice capitano può stabilire i requisiti.",
   "👁️ İzleyici modu — bu takımda değişiklik yapamazsın": "👁️ Modalità spettatore — non puoi modificare questa squadra",
   "👁️ İzleyici modu — taktik yalnızca federasyon başkanı ve yardımcılarında": "👁️ Modalità spettatore — la tattica è gestita dal presidente della federazione e dai suoi vice",
@@ -3512,10 +3487,6 @@ Object.assign(window.I18N.it, {
   "❌ Bağlantı yok, tekrar dene": "❌ Nessuna connessione, riprova",
   "⚠️ Bağlantı yok, tekrar dene.": "⚠️ Nessuna connessione, riprova.",
   "⚠️ Bağlantı yok, sayfayı yenile.": "⚠️ Nessuna connessione, ricarica la pagina.",
-  "✅ Hazırlık Maçı Kabul Edildi": "✅ Amichevole accettata",
-  "❌ Hazırlık Maçı Reddedildi": "❌ Amichevole rifiutata",
-  "🗑 Hazırlık maçı iptal edildi": "🗑 Amichevole annullata",
-  "🔧 Hazırlık maçları geçici olarak kapalı — yakında geri geliyor.": "🔧 Amichevoli temporaneamente disattivate — torneranno presto.",
   "✉️ Davet gönderildi! Karşı takım kaptanının cevabı bekleniyor…": "✉️ Invito inviato! In attesa della risposta del capitano avversario…",
   "📨 Katılım İsteği Gönder": "📨 Invia richiesta di adesione",
   "✅ Onaylandı — Sözleşme imzalandı": "✅ Approvato — contratto firmato",
@@ -4049,7 +4020,6 @@ Object.assign(window.I18N.it, {
   "📭 Mesaj yok": "📭 Nessun messaggio",
   "📭 Şu anda satışta takım yok.": "📭 Nessuna squadra in vendita al momento.",
   
-  "⚽ Bekleyen hazırlık maçın yok.": "⚽ Nessuna amichevole in sospeso.",
   "⏳ Fikstür yükleniyor…": "⏳ Caricamento calendario…",
   "Maç akışı birazdan başlıyor…": "La cronaca della partita inizia a breve…",
   "• yakında": "• in arrivo",
@@ -4689,7 +4659,6 @@ window.I18N_PATTERNS.it.push(
   [/^(\d+)\. Sezon Seçim Sonuçları$/, "Risultati elezioni stagione $1"],
   [/^(\d+)\/(\d+) oynandı$/, "$1/$2 giocate"],
   [/^Eş zamanlı (\d+) antrenman$/, "$1 allenamenti simultanei"],
-  [/^En fazla (\d+) gün ileri tarihe hazırlık maçı ayarlayabilirsin\.$/, "Puoi programmare un'amichevole fino a $1 giorni in anticipo."],
   [/^En fazla (\d+) yardımcı kaptan seçilebilir$/, "Si possono scegliere al massimo $1 vice capitani"],
   [/^En iyi (\d+) oyuncu listede$/, "I migliori $1 giocatori in lista"],
   [/^\+(\d+) puan$/, "+$1 punti"],
@@ -4871,7 +4840,6 @@ window.I18N_PATTERNS.it.push(
   [/^Bu slotu açmak için (.+?) harcanacak\. \(Mevcut: (.+?)\)$/, "Sbloccare questo slot costa $1. (Disponibili: $2)"],
   [/^Bu item için (.+?) gerekli ama sende sadece (.+?) var\..*$/, "Questo oggetto costa $1 ma hai solo $2. Puoi acquistare un pacchetto di diamanti."],
   [/^Avatar değişimi için (.+?) gerekli ama sende sadece (.+?) var\.$/, "Cambiare avatar costa $1 ma hai solo $2."],
-  [/^Bu gün için zaten bir hazırlık maçın var \((.+?)\)\..*$/, "Hai già un'amichevole in questo giorno ($1). Massimo 1 amichevole al giorno."],
   [/^(Senin|Rakip) takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Si sovrappone a una partita: $2. Serve almeno 1 ora di distanza."],
   [/^Senin maçınla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Si sovrappone alla tua partita: $1. Serve almeno 1 ora di distanza."],
   [/^Rakip takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/, "Si sovrappone alla partita dell'avversario: $1. Serve almeno 1 ora di distanza."],
@@ -5072,7 +5040,6 @@ window.I18N_PATTERNS.it.push(
   [/^(.+?) özelliğine sahip bu itemi pazar yerinde satışa çıkar\..*$/, m => "Metti in vendita sul mercato questo oggetto con l'attributo " + _icI(m[1]) + '. Fascia di prezzo consigliata: 100–800 💎.'],
   [/^(.+?)\. Diziliş'ten yedek oyuncularla rotasyon yapmanı öneririz\.$/, m => _icI(m[1]) + '. Ti consigliamo di fare turnover con le riserve dalla schermata Formazione.'],
   [/^(.+?) kadromuz hazır\..*$/, m => _icI(m[1]) + ' la nostra rosa è pronta. Facciamo una bella partita.'],
-  [/^(.+?) olarak şu an hazırlık maçı için müsait değiliz\.$/, m => 'Come ' + _icI(m[1]) + ' al momento non siamo disponibili per un\'amichevole.'],
   [/^(.+?) → (.+?) · (\d+) gün(.*)$/, m => _icI(m[1]) + ' → ' + _icI(m[2]) + ' · ' + m[3] + (Number(m[3]) === 1 ? ' giorno' : ' giorni') + m[4]],
   [/^(.+?) \/ (.+?) oyuncu — önce kadroda yer aç$/, "$1 / $2 giocatori — libera prima un posto in rosa"],
   [/^(.+?) uyruklu · (.+?) oyuncu havuzu · (.+)$/, m => 'Nazionalità: ' + _icI(m[1]) + ' · bacino di ' + m[2] + ' giocatori · ' + m[3]],
@@ -5285,11 +5252,6 @@ window.I18N_PATTERNS.it.push(
   [/^• Güncel piyasa değerin: (.+?) üzeri$/, "• Valore di mercato attuale: oltre $1"],
   [/^Haftalık (.+?) yarışını (\d+)\. sırada tamamladın\.(.*)$/, m => 'Hai concluso la sfida settimanale ' + _icI(m[1]) + ' al ' + Number(m[2]) + 'º posto.' + m[3]],
   [/^Kadroda (\d+) oyuncunun kondisyonu kritik seviyede \(%30 altı\)\.$/, "$1 giocatori della rosa hanno una condizione fisica critica (sotto il 30%)."],
-  [/^Selam! (.+?) olarak (.+?) (\d{1,2}:\d{2})'deki hazırlık maçı teklifini kabul ediyoruz\. Hazırız!$/, m => {
-    var t = m[2], d = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t);
-    if (d) t = Number(d[1]) + ' ' + (['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][Number(d[2]) - 1] || d[2]) + ' ' + d[3];
-    return 'Ciao! A nome di ' + m[1] + ', accettiamo la proposta di amichevole per il ' + t + ' alle ' + m[3] + '. Siamo pronti!';
-  }],
   [/^Davet için teşekkürler\. (.+?) tarihinde (\d{1,2}:\d{2})'de sahada görüşürüz\.$/, m => {
     var t = m[1], d = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t);
     if (d) t = Number(d[1]) + ' ' + (['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][Number(d[2]) - 1] || d[2]) + ' ' + d[3];
@@ -5514,7 +5476,6 @@ Object.assign(window.I18N.it, {
   "Milli takım kadrosu en fazla 18 kişi olabilir": "La rosa della nazionale può avere al massimo 18 giocatori",
   "Milli takım sohbetine yalnızca kadrodakiler ve teknik ekip yazabilir.": "Solo i convocati e lo staff tecnico possono scrivere nella chat della nazionale.",
   "Bu milli takımda yetkin yok (yalnız başkan ve yardımcıları)": "Non hai permessi per questa nazionale (solo presidente e assistenti)",
-  "Bu saatte milli maç var — hazırlık maçı oynanamaz": "A quell’ora c’è una partita delle nazionali: niente amichevole",
   "İşlem yapılamadı": "Impossibile completare l’operazione",
   "Kadro kaydedilemedi": "Impossibile salvare la rosa",
   "Kadro kaydedilemedi — bağlantını kontrol et": "Impossibile salvare la rosa: controlla la connessione",
@@ -6180,7 +6141,6 @@ Object.assign(window.I18N.it, {
 Object.assign(window.I18N.it, {
   "M. Adamı": "MVP",
   "reyting": "voto",
-  "Hazırlık maçı": "Amichevole",
   "En yüksek": "Massimo",
   "Henüz resmi maç yok": "Ancora nessuna partita ufficiale",
   "Sezon Sezon": "Stagione per stagione",
@@ -6205,7 +6165,7 @@ Object.assign(window.I18N.it, {
     [/^(\d+) sezon · (\d+) kulüp$/, "$1 stagioni · $2 club"],
     [/^(\d+)\. gün$/, "giorno $1"],
     [/^Değer (.+) tarihinden beri değişmedi\.$/, "Il valore non cambia dal $1."],
-    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(hazırlık maçları ve sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "La tabella mostra le partite ufficiali. Escluse dal totale della carriera: $1 (amichevoli e partite precedenti alla registrazione per stagione)."],
+    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "La tabella mostra le partite ufficiali. Escluse dal totale della carriera: $1 (partite precedenti alla registrazione per stagione)."],
     [/^Kulübü kayıtlı olmayan (\d+) maç kulüp toplamlarına eklenmedi \((.+)\)\.$/, "$1 partite senza club registrato non sono incluse nei totali per club ($2)."]
   );
 })();
@@ -8262,7 +8222,7 @@ Object.assign(window.I18N.it, {
   "Kaptanken (milli takımda teknik direktörken) kazanılanlar kariyer boyunca birikir; takım değişince silinmez.": "Tutto ciò che si ottiene da capitano (o da CT della nazionale) si somma nella carriera e resta anche cambiando squadra.",
   "Avrupa kupalarında ve EURO'da Son 32, Son 16, Çeyrek Final, Yarı Final ve Final'e her çıkış, o kupanın bir galibiyeti kadar puan verir.": "Nelle coppe europee e all'EURO, ogni accesso a sedicesimi, ottavi, quarti, semifinale e finale vale quanto una vittoria in quella coppa.",
   "Kaptanken kazanılan kaptanlık puanının onda biri eklenir.": "Si aggiunge un decimo dei punti capitano guadagnati da capitano.",
-  "Hazırlık maçları sayılmaz. Sıralama 30 dakikada bir güncellenir.": "Le amichevoli non contano. La classifica si aggiorna ogni 30 minuti."
+  "Sıralama 30 dakikada bir güncellenir.": "La classifica si aggiorna ogni 30 minuti."
 });
 
 /* 917 — Pro görevler notu (emojisiz) */

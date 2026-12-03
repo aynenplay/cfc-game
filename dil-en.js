@@ -158,8 +158,8 @@ Object.assign(window.I18N.en, {
 'Son 32 - 1. Maç':'Round of 32 - Leg 1','Son 32 - 2. Maç':'Round of 32 - Leg 2',
 'Grup 1. Maç':'Group Matchday 1','Grup 2. Maç':'Group Matchday 2','Grup 3. Maç':'Group Matchday 3',
 'Grup 4. Maç':'Group Matchday 4','Grup 5. Maç':'Group Matchday 5',
-'Hazırlık':'Friendly','Hazırlık Maçı':'Friendly Match','⚽ Hazırlık Maçı':'⚽ Friendly Match',
-'Hazırlık Maçları':'Friendly Matches','Fikstür':'Fixtures','Fikstür ›':'Fixtures ›',
+
+'Fikstür':'Fixtures','Fikstür ›':'Fixtures ›',
 'Puan':'Points','Takım Puanı':'Team Points','Klasman':'Standings',
 '1-4 ⬆️ Üst Lige Yükselme':'1-4 ⬆️ Promotion','13-16 ⬇️ Alt Lige Düşme':'13-16 ⬇️ Relegation',
 '13-16 ⬇️ Küme Düşme':'13-16 ⬇️ Relegation','5-6. Sıra: Elenir':'5th-6th: Eliminated',
@@ -446,7 +446,7 @@ Object.assign(window.I18N.en, {
 'YÜKLENİYOR':'LOADING','Canlı':'Live','Arşiv':'Archive','Özet':'Summary','ÖZETİ':'SUMMARY','ÖZETİM':'MY SUMMARY',
 'AKIŞI':'FEED','ERİŞİM':'ACCESS','LİG':'LEAGUE','EĞLENCE':'ENTERTAINMENT','MAĞAZA':'SHOP',
 'GÖREVLER':'QUESTS','BAŞARILAR':'ACHIEVEMENTS','PRO GÖREVLER':'PRO QUESTS','SERİ GÖREVLER':'SERIES QUESTS',
-'MİLLİ TAKIM':'NATIONAL TEAM','MİLLİ TAKIMLAR':'NATIONAL TEAMS','HAZIRLIK MAÇLARI':'FRIENDLY MATCHES',
+'MİLLİ TAKIM':'NATIONAL TEAM','MİLLİ TAKIMLAR':'NATIONAL TEAMS',
 'MAÇ SONA ERDİ':'FULL TIME','SEZON 1 SONA ERDİ':'SEASON 1 HAS ENDED','PENALTI ATIŞLARI':'PENALTY SHOOTOUT',
 'GÜNLÜK SINIRLAR':'DAILY LIMITS','YARIŞ BİLGİSİ':'RACE INFO','ÖDÜL TABLOSU':'REWARD TABLE',
 'SONRAKİ ÖDEME':'NEXT PAYMENT','SATIŞ LİSTESİ':'SALE LIST',
@@ -545,7 +545,6 @@ Object.assign(window.I18N.en, {
 'Oylamayı Başlat':'Start Voting','Yeni Oylama Başlat':'Start New Vote','Yeni Kaptan Adayı':'New Captain Candidate',
 'Başkan: —':'President: —','Şampiyon: —':'Champion: —','4 farklı rol':'4 different roles',
 '3 kişi · Başkan tarafından atandı':'3 people · appointed by the President',
-'Hazırlık maçları ve eleme grupları yönetimi':'Managing friendlies and qualifying groups',
 'Felsefe, hedefler ve değerler':'Philosophy, goals and values',
 'Kupa koleksiyonu ve tarihçesi':'Trophy collection and history',
 'Her tesis takımına ne katar?':'What does each facility add to your team?',
@@ -592,7 +591,6 @@ Object.assign(window.I18N.en, {
 
 'Bronz, Gümüş veya Altın':'Bronze, Silver or Gold','Gümüş':'Silver','ⓘ nasıl oynanır':'ⓘ how to play',
 'Yabancı':'Foreign','altında':'below','süre':'duration',
-'Hazırlık Maçını İptal':'Cancel Friendly Match',
 'İptal edilen maç hem takviminden hem sunucudan kaldırılır.':'A cancelled match is removed from both your calendar and the server.',
 
 // ── Ek ülkeler (bayraklı etiketler) ──
@@ -622,8 +620,8 @@ Object.assign(window.I18N.en, {
 '. Bot oyuncularının maaşı yoktur.':'. Bot players receive no salary.',
 '. Kaptanı bot olan takımlara katılma isteği gönderilemez.':'. You cannot send a join request to a team whose captain is a bot.',
 '. Sayfayı normal kaydırabilirsin.':'. You can scroll the page normally.',
-'✓ Diziliş ve taktik belirle':'✓ Set formation and tactics','✓ Hazırlık maçı ayarlama':'✓ Arrange friendlies',
-'✓ Hazırlık maçı planlama':'✓ Schedule friendlies','✓ Adaylık başvurusu':'✓ Apply for candidacy',
+'✓ Diziliş ve taktik belirle':'✓ Set formation and tactics',
+'✓ Adaylık başvurusu':'✓ Apply for candidacy',
 '✓ Yardımcılık adaylığı':'✓ Vice-president candidacy','✓ 3 yardımcı atama yetkisi':'✓ Power to appoint 3 vice-presidents',
 '✓ Federasyon yönetimini görüntüle':'✓ View federation management',
 '✓ Milli takım kadrosunu seç':'✓ Select the national squad',
@@ -762,7 +760,6 @@ Object.assign(window.I18N.en, {
 
   // ── sonuçlar / medya ──
   'Veri yok':'No data',
-  '🤝 Hazırlık':'🤝 Friendly',
   'Bu işlem geri alınamaz. Gönderi ve tüm beğeni bilgileri kalıcı olarak silinecek.':'This cannot be undone. The post and all of its likes will be permanently deleted.',
 
   // ── sıralamalar ──
@@ -1570,10 +1567,7 @@ Object.assign(window.I18N.en, {
   'maç tamamlandı ·':'match completed ·',
   'Senin maçınla çakışıyor:':'Clashes with your match:',
   'Rakip takımın maçıyla çakışıyor:':'Clashes with the opponent’s match:',
-  '⚽ Hazırlık Maçı ·':'⚽ Friendly ·',
   'Rakip seç · tarih ve saat belirle':'Choose an opponent · set date and time',
-  'hazırlık maçı, en fazla':'friendly matches, at most',
-  'ileri tarih. Hazırlık maçından':'days ahead. From a friendly',
   'bilet geliri olmaz':'there is no ticket income',
   'Türkiye Süper Ligi · Hafta 34':'Turkish Super League · Week 34',
   '/maç (Süper Lig)':'/match (Super League)',
@@ -1990,7 +1984,7 @@ Object.assign(window.I18N.en, {
   'toplanmamış hediyen var! Toplamadan gün kaçırırsan yanar.':'unclaimed gifts! If you miss a day without claiming, they expire.',
   'Bir takıma katılıp maç oynadığında buraya yansıyacak.':'This will fill in once you join a team and play matches.',
   'Takım Puanı her resmi maç sonucunun kademe çarpanıyla hesaplanır (Takımlar sekmesindeki bilgi kutusuyla aynı çarpanlar).':'Team Points are calculated from every competitive result using the tier multiplier (the same multipliers as the info box on the Teams tab).',
-  'maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Hazırlık ve milli maçlar sayılmaz.':'match results are converted to points using the tier multiplier and added up. Friendlies and international matches do not count.',
+  'maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Milli maçlar sayılmaz.':'match results are converted to points using the tier multiplier and added up. International matches do not count.',
   'takımlar arasında gerçek küresel sıradır.':'is the true global ranking among teams.',
   'katkısı sayılır; 6. sezon başlayınca en eski sezon düşer. Her sezonun katkısı satırdaki kartlarda ayrı görünür.':'counts; when season 6 starts the oldest season drops off. Each season’s contribution is shown separately on the cards in the row.',
   'her ülkenin Süper Lig\'inde 1-6. sıralar belirlenir':'places 1–6 are decided in each country’s Super League',
@@ -2098,19 +2092,12 @@ Object.assign(window.I18N.en, {
   'bugün maç yapmıyor. Yarın yeni maçlar var.':'is not playing today. There are new matches tomorrow.',
   
   
-  '💡 Hazırlık maçları lig fikstürüne dahil değildir. Sadece bilgi amaçlı listelenir.':'💡 Friendlies are not part of the league fixture list. They are listed for information only.',
   '💡 Senin ve rakip takımın gerçek lig maçlarına en az':'💡 At least this far from your and the opponent’s competitive matches:',
   '💡 Serbest oyuncular bu kuraldan etkilenmez — her zaman katılabilir.':'💡 Free agents are not affected by this rule — they can always join.',
   '💡 Şartları karşılayan oyuncular onaysız direkt katılır. Karşılamayanlar onay isteğini gönderir, sen veya yardımcı kaptanlar onaylar.':'💡 Players who meet the criteria join directly without approval. Those who do not send a request for you or your assistants to approve.',
-  'gün ileri tarihe hazırlık maçı ayarlayabilirsin.':'days ahead you can schedule a friendly.',
-  'Bu gün için zaten bir hazırlık maçın var (':'You already have a friendly on this day (',
-  '). Günde en fazla 1 hazırlık maçı yapılabilir.':'). At most 1 friendly per day is allowed.',
   '). Tesisleri yükselt veya bir oyuncu kov.':'). Upgrade your facilities or release a player.',
   '). 32 milli takım 8 gruba ayrılacak. Eşleşmeler kura sonrası burada görünecek.':'). 32 national teams will be split into 8 groups. The ties appear here after the draw.',
   '\'de takvimimiz uygun değil. Başka bir zaman tekrar deneyebilirsin.':'our calendar does not suit. You can try again another time.',
-  '\'deki hazırlık maçı teklifini kabul ediyoruz. Hazırız!':'we accept your friendly offer. We are ready!',
-  'Davet için teşekkürler ama o tarihte hazırlık programımız dolu. Bir dahaki sefere.':'Thanks for the invitation, but our schedule is full on that date. Next time.',
-  'olarak şu an hazırlık maçı için müsait değiliz.':'we are not available for a friendly right now.',
   ': Çeviri yakında! Şimdilik Türkçe kullanılıyor.':': Translation coming soon! Turkish is used for now.',
   'Backend bağlandığında dünya üzerindeki kullanıcıların paylaşımları burada gözükecek.':'Once the backend is connected, posts from users around the world will appear here.',
   'Backend bağlandığında takip ettiğin kullanıcıların paylaşımları burada gözükecek.':'Once the backend is connected, posts from users you follow will appear here.',
@@ -2581,7 +2568,7 @@ Object.assign(window.I18N.en, {
   'Dünya Kupası':'World Cup', 'Avrupa Şampiyonası':'European Championship',
   'Avrupa Turnuvası':'European Tournament', 'Avrupa Geçmişi':'European History',
   'MİLLİ TAKIMLAR KUPASI':'NATIONS CUP', 'Elit Lig':'Elite League', '🥈 Elit Lig':'🥈 Elite League',
-  'Hazırlık Kupası':'Friendly Cup', 'Lig Geçmişi':'League History',
+   'Lig Geçmişi':'League History',
   'Süper Lig Şampiyonu':'Super League Champion', 'Süper Lig şampiyonu ol':'Become Super League champion',
   'Championship Şampiyonu':'Championship Winner', 'Convergence Şampiyonu':'Convergence Winner',
   'Elite Şampiyonu':'Elite Winner', 'Elite şampiyonu ol':'Become Elite champion',
@@ -2657,7 +2644,7 @@ Object.assign(window.I18N.en, {
   '· tüm aşamalar':'· all stages', '· ⏱ saati geçti':'· ⏱ time has passed',
   '· ⏳ ödül bekliyor':'· ⏳ reward pending', 'üye ·':'member ·', '→ şimdi':'→ now',
   'kaldı':'left', 'kişi':'people', 'kazanç':'winnings', 'piyasa değeri':'market value',
-  'sözleşme':'contract', 'hazırlık':'friendly', 'muhteşem':'superb', 'nasıl':'how',
+  'sözleşme':'contract',  'muhteşem':'superb', 'nasıl':'how',
   'olduğu gibi':'as is', 'olası':'possible', 'güzel oyna':'play well', 'iyi maç':'good game',
   'günaydın':'good morning', 'iyi günler':'good day', 'iyi akşamlar':'good evening',
   'teşekkür':'thanks', 'sağ ol':'thanks', 'sağol':'thanks', 'arkadaşını':'your friend',
@@ -2713,7 +2700,6 @@ Object.assign(window.I18N.en, {
   'Ara Dönem':'Interim Period', '📋 Kadro Dışı':'📋 Out Of Squad',
   '📄 Sözleşme':'📄 Contract', '📈 Gelişim':'📈 Progress', 'Antrenmana Başla':'Start Training',
   'Antrenman Atlama':'Skip Training', 'Hazırlık...':'Preparing...',
-  'Hazırlık kaydı eksik':'Friendly record missing',
   'Bütçe Hareketleri':'Budget Activity', 'Elmas Hareketleri':'Diamond Activity',
   'Kasaya bağış':'Treasury donation', 'Pazar satışı:':'Marketplace sale:',
   'Piyasa değeri:':'Market value:', 'dolabına eklendi!':'added to your wardrobe!',
@@ -2850,8 +2836,6 @@ window.I18N_PATTERNS.en.push(
   [/^(\d+)\. Sezon Seçim Sonuçları$/,     'Season $1 Election Results'],
   [/^(\d+)\/(\d+) oynandı$/,              '$1/$2 played'],
   [/^Eş zamanlı (\d+) antrenman$/,        '$1 simultaneous sessions'],
-  [/^En fazla (\d+) gün ileri tarihe hazırlık maçı ayarlayabilirsin\.$/,
-    'You can schedule a friendly up to $1 days ahead.'],
   [/^En fazla (\d+) yardımcı kaptan seçilebilir$/, 'At most $1 assistant captains can be chosen'],
   [/^En iyi (\d+) oyuncu listede$/,       'Top $1 players in the list'],
   [/^\+(\d+) puan$/,                      '+$1 points'],
@@ -2951,7 +2935,6 @@ Object.assign(window.I18N.en, {
   'Bonservis bedeli bu oyuncu için fazla yüksek.':'The transfer fee is too high for this player.',
   'Bir değer gir (1.000 - 500.000.000 €).':'Enter a value (1,000 – 500,000,000 €).',
   
-  'Hazırlık kaydı sunucuda yok':'The friendly record is not on the server',
   'Eşleşen kullanıcı bulunamadı.':'No matching user found.',
   'Henüz bir takımın yok. Önce takım satın al ya da bir takıma katıl.':'You do not have a team yet. Buy one or join a team first.',
   'Henüz paylaşım yapmadın.':'You have not posted anything yet.',
@@ -3114,7 +3097,6 @@ Object.assign(window.I18N.en, {
   '🔒 Sadece Teknik Direktör değiştirebilir':'🔒 Only the manager can change this',
   '⚠️ Sadece kaptan forma rengini değiştirebilir.':'⚠️ Only the captain can change the kit colours.',
   '⚠️ Sadece kaptan veya yardımcı kaptan düzenleyebilir.':'⚠️ Only the captain or assistant captain can edit this.',
-  '⚠️ Sadece kaptan veya yardımcı kaptan hazırlık maçı düzenleyebilir.':'⚠️ Only the captain or assistant captain can arrange friendlies.',
   '⚠️ Sadece kaptan veya yardımcı kaptan şartları belirleyebilir.':'⚠️ Only the captain or assistant captain can set the criteria.',
   '👁️ İzleyici modu — bu takımda değişiklik yapamazsın':'👁️ Spectator mode — you cannot make changes to this team',
   '👁️ İzleyici modu — taktik yalnızca federasyon başkanı ve yardımcılarında':'👁️ Spectator mode — tactics are controlled by the federation president and assistants',
@@ -3197,10 +3179,6 @@ Object.assign(window.I18N.en, {
   '❌ Bağlantı yok, tekrar dene':'❌ No connection, please try again',
   '⚠️ Bağlantı yok, tekrar dene.':'⚠️ No connection, please try again.',
   '⚠️ Bağlantı yok, sayfayı yenile.':'⚠️ No connection, refresh the page.',
-  '✅ Hazırlık Maçı Kabul Edildi':'✅ Friendly Accepted',
-  '❌ Hazırlık Maçı Reddedildi':'❌ Friendly Declined',
-  '🗑 Hazırlık maçı iptal edildi':'🗑 Friendly cancelled',
-  '🔧 Hazırlık maçları geçici olarak kapalı — yakında geri geliyor.':'🔧 Friendlies are temporarily disabled — coming back soon.',
   '✉️ Davet gönderildi! Karşı takım kaptanının cevabı bekleniyor…':'✉️ Invitation sent! Waiting for the opposing captain’s reply…',
   '📨 Katılım İsteği Gönder':'📨 Send Join Request',
   '✅ Onaylandı — Sözleşme imzalandı':'✅ Approved — contract signed',
@@ -3673,8 +3651,6 @@ window.I18N_PATTERNS.en.push(
     'This item costs $1 but you only have $2. You can buy a diamond pack.'],
   [/^Avatar değişimi için (.+?) gerekli ama sende sadece (.+?) var\.$/,
     'An avatar change costs $1 but you only have $2.'],
-  [/^Bu gün için zaten bir hazırlık maçın var \((.+?)\)\..*$/,
-    'You already have a friendly on this day ($1). At most 1 friendly per day is allowed.'],
   [/^(Senin|Rakip) takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/,
     'Clashes with a match: $2. At least 1 hour gap is required.'],
   [/^Senin maçınla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/,
@@ -4416,7 +4392,6 @@ Object.assign(window.I18N.en, {
   '📭 Mesaj yok':'📭 No messages',
   '📭 Şu anda satışta takım yok.':'📭 No teams for sale right now.',
   
-  '⚽ Bekleyen hazırlık maçın yok.':'⚽ You have no pending friendlies.',
   '⏳ Fikstür yükleniyor…':'⏳ Loading fixtures…',
   'Maç akışı birazdan başlıyor…':'The match feed starts shortly…',
   '• yakında':'• coming soon',
@@ -4516,8 +4491,6 @@ window.I18N_PATTERNS.en.push(
   [/^(.+?)\. Diziliş'ten yedek oyuncularla rotasyon yapmanı öneririz\.$/,
     m => _ic(m[1]) + '. We suggest rotating with substitutes from the Line-up screen.'],
   [/^(.+?) kadromuz hazır\..*$/,  m => _ic(m[1]) + ' our squad is ready. Let us have a good game.'],
-  [/^(.+?) olarak şu an hazırlık maçı için müsait değiliz\.$/,
-    m => 'As ' + _ic(m[1]) + ' we are not available for a friendly right now.'],
   [/^(.+?) → (.+?) · (\d+) gün(.*)$/, m => _ic(m[1]) + ' → ' + _ic(m[2]) + ' · ' + m[3] + ' days' + m[4]],
   [/^(.+?) \/ (.+?) oyuncu — önce kadroda yer aç$/, '$1 / $2 players — make room in the squad first'],
   [/^(.+?) uyruklu · (.+?) oyuncu havuzu · (.+)$/, m => _ic(m[1]) + ' nationality · $2 player pool · $3'.replace('$2',m[2]).replace('$3',m[3])],
@@ -5174,9 +5147,6 @@ Object.assign(window.I18N.en, {
       m => 'You finished the weekly ' + _ic(m[1]) + ' race in ' + sira(m[2]) + ' place.' + m[3]],
     [/^Kadroda (\d+) oyuncunun kondisyonu kritik seviyede \(%30 altı\)\.$/,
       '$1 players in the squad have critical fitness (below 30%).'],
-    // ── hazırlık maçı cevapları ──
-    [/^Selam! (.+?) olarak (.+?) (\d{1,2}:\d{2})'deki hazırlık maçı teklifini kabul ediyoruz\. Hazırız!$/,
-      m => 'Hi! As ' + m[1] + ', we accept the friendly match offer for ' + tarih(m[2]) + ' at ' + m[3] + '. We’re ready!'],
     [/^Davet için teşekkürler\. (.+?) tarihinde (\d{1,2}:\d{2})'de sahada görüşürüz\.$/,
       m => 'Thanks for the invitation. See you on the pitch on ' + tarih(m[1]) + ' at ' + m[2] + '.'],
     [/^Maalesef (.+?) (\d{1,2}:\d{2})'de takvimimiz uygun değil\. Başka bir zaman tekrar deneyebilirsin\.$/,
@@ -5316,7 +5286,7 @@ Object.assign(window.I18N.en, {
     return n + (['th','st','nd','rd'][(n % 100 - n % 10 != 10) * (n % 10 < 4) * (n % 10)] || 'th');
   }
   function cogul(n, tek) { return n + ' ' + tek + (String(n) === '1' ? '' : 's'); }
-  function mac(ad) { return ad === 'Hazırlık Maçı' ? 'friendly' : _ic(ad); }
+  function mac(ad) { return _ic(ad); }
   var TRN = '(Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva)';
   window.I18N_PATTERNS.en.push(
     // ── başlıklar ──
@@ -5893,7 +5863,6 @@ Object.assign(window.I18N.en, {
   "Milli takım kadrosu en fazla 18 kişi olabilir": "The national squad can have at most 18 players",
   "Milli takım sohbetine yalnızca kadrodakiler ve teknik ekip yazabilir.": "Only squad members and the coaching staff can post in the national team chat.",
   "Bu milli takımda yetkin yok (yalnız başkan ve yardımcıları)": "You have no permission for this national team (president and assistants only)",
-  "Bu saatte milli maç var — hazırlık maçı oynanamaz": "There is a national team match at this time — no friendly can be played",
   "İşlem yapılamadı": "The action could not be completed",
   "Kadro kaydedilemedi": "The squad could not be saved",
   "Kadro kaydedilemedi — bağlantını kontrol et": "The squad could not be saved — check your connection",
@@ -6559,7 +6528,6 @@ Object.assign(window.I18N.en, {
 Object.assign(window.I18N.en, {
   "M. Adamı": "MotM",
   "reyting": "rating",
-  "Hazırlık maçı": "Friendly",
   "En yüksek": "Highest",
   "Henüz resmi maç yok": "No official matches yet",
   "Sezon Sezon": "Season by Season",
@@ -6584,7 +6552,7 @@ Object.assign(window.I18N.en, {
     [/^(\d+) sezon · (\d+) kulüp$/, "$1 seasons · $2 clubs"],
     [/^(\d+)\. gün$/, "day $1"],
     [/^Değer (.+) tarihinden beri değişmedi\.$/, "The value has not changed since $1."],
-    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(hazırlık maçları ve sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "The table lists official matches. Not included from the career total: $1 (friendlies and matches from before season records were kept)."],
+    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "The table lists official matches. Not included from the career total: $1 (matches from before season records were kept)."],
     [/^Kulübü kayıtlı olmayan (\d+) maç kulüp toplamlarına eklenmedi \((.+)\)\.$/, "$1 matches with no recorded club are not included in the club totals ($2)."]
   );
 })();
@@ -8641,7 +8609,7 @@ Object.assign(window.I18N.en, {
   "Kaptanken (milli takımda teknik direktörken) kazanılanlar kariyer boyunca birikir; takım değişince silinmez.": "Everything earned as captain (or as national team head coach) adds up over the career and is kept when you change teams.",
   "Avrupa kupalarında ve EURO'da Son 32, Son 16, Çeyrek Final, Yarı Final ve Final'e her çıkış, o kupanın bir galibiyeti kadar puan verir.": "In European cups and the EURO, every advance to the Round of 32, Round of 16, quarter-final, semi-final and final is worth one win in that cup.",
   "Kaptanken kazanılan kaptanlık puanının onda biri eklenir.": "One tenth of the captain points earned while captain is added.",
-  "Hazırlık maçları sayılmaz. Sıralama 30 dakikada bir güncellenir.": "Friendlies don't count. The ranking updates every 30 minutes."
+  "Sıralama 30 dakikada bir güncellenir.": "The ranking updates every 30 minutes."
 });
 
 /* 917 — Pro görevler notu (emojisiz) */

@@ -146,7 +146,7 @@ Object.assign(window.I18N.de, {
 'Son 32 - 1. Maç':'Sechzehntelfinale - Hinspiel','Son 32 - 2. Maç':'Sechzehntelfinale - Rückspiel',
 'Grup 1. Maç':'Gruppenspieltag 1','Grup 2. Maç':'Gruppenspieltag 2','Grup 3. Maç':'Gruppenspieltag 3',
 'Grup 4. Maç':'Gruppenspieltag 4','Grup 5. Maç':'Gruppenspieltag 5',
-'Hazırlık':'Testspiel','Hazırlık Maçı':'Testspiel','⚽ Hazırlık Maçı':'⚽ Testspiel','Hazırlık Maçları':'Testspiele',
+
 'Fikstür':'Spielplan','Fikstür ›':'Spielplan ›','Puan':'Punkte','Takım Puanı':'Teampunkte','Klasman':'Tabelle',
 '1-4 ⬆️ Üst Lige Yükselme':'1-4 ⬆️ Aufstieg','13-16 ⬇️ Alt Lige Düşme':'13-16 ⬇️ Abstieg',
 '13-16 ⬇️ Küme Düşme':'13-16 ⬇️ Abstieg','5-6. Sıra: Elenir':'Platz 5-6: Ausgeschieden',
@@ -412,7 +412,7 @@ Object.assign(window.I18N.de, {
 'ÖZETİ':'ÜBERSICHT','ÖZETİM':'MEINE ÜBERSICHT','AKIŞI':'FEED','ERİŞİM':'ZUGRIFF','LİG':'LIGA',
 'EĞLENCE':'UNTERHALTUNG','MAĞAZA':'SHOP','GÖREVLER':'AUFGABEN','BAŞARILAR':'ERFOLGE',
 'PRO GÖREVLER':'PRO-AUFGABEN','SERİ GÖREVLER':'SERIEN-AUFGABEN','MİLLİ TAKIM':'NATIONALMANNSCHAFT',
-'MİLLİ TAKIMLAR':'NATIONALMANNSCHAFTEN','HAZIRLIK MAÇLARI':'TESTSPIELE','MAÇ SONA ERDİ':'ABPFIFF',
+'MİLLİ TAKIMLAR':'NATIONALMANNSCHAFTEN','MAÇ SONA ERDİ':'ABPFIFF',
 'SEZON 1 SONA ERDİ':'SAISON 1 IST BEENDET','PENALTI ATIŞLARI':'ELFMETERSCHIESSEN','GÜNLÜK SINIRLAR':'TAGESLIMITS',
 'YARIŞ BİLGİSİ':'RENNEN-INFO','ÖDÜL TABLOSU':'BELOHNUNGSTABELLE',
 'SONRAKİ ÖDEME':'NÄCHSTE ZAHLUNG','SATIŞ LİSTESİ':'VERKAUFSLISTE','SERBEST LİSTESİ':'LISTE DER VEREINSLOSEN',
@@ -509,7 +509,6 @@ Object.assign(window.I18N.de, {
 'Oylamayı Başlat':'Abstimmung starten','Yeni Oylama Başlat':'Neue Abstimmung starten','Yeni Kaptan Adayı':'Neuer Kapitänskandidat',
 'Başkan: —':'Präsident: —','Şampiyon: —':'Meister: —','4 farklı rol':'4 verschiedene Rollen',
 '3 kişi · Başkan tarafından atandı':'3 Personen · vom Präsidenten ernannt',
-'Hazırlık maçları ve eleme grupları yönetimi':'Verwaltung von Testspielen und Qualifikationsgruppen',
 'Felsefe, hedefler ve değerler':'Philosophie, Ziele und Werte','Kupa koleksiyonu ve tarihçesi':'Trophäensammlung und Historie',
 'Her tesis takımına ne katar?':'Was bringt jede Anlage deinem Team?',
 
@@ -552,7 +551,6 @@ Object.assign(window.I18N.de, {
 
 'Bronz, Gümüş veya Altın':'Bronze, Silber oder Gold','Gümüş':'Silber','ⓘ nasıl oynanır':'ⓘ Spielanleitung',
 'Yabancı':'Ausländer','altında':'unter','süre':'Dauer',
-'Hazırlık Maçını İptal':'Testspiel absagen',
 'İptal edilen maç hem takviminden hem sunucudan kaldırılır.':'Ein abgesagtes Spiel wird aus deinem Kalender und vom Server entfernt.',
 '🇦🇪 Birleşik Arap Emirlikleri':'🇦🇪 Vereinigte Arabische Emirate','🇧🇩 Bangladeş':'🇧🇩 Bangladesch',
 '🇨🇮 Fildişi Sahili':'🇨🇮 Elfenbeinküste','🇨🇱 Şili':'🇨🇱 Chile','🇨🇳 Çin':'🇨🇳 China',
@@ -585,8 +583,8 @@ Object.assign(window.I18N.de, {
 '. Bot oyuncularının maaşı yoktur.':'. Bot-Spieler erhalten kein Gehalt.',
 '. Kaptanı bot olan takımlara katılma isteği gönderilemez.':'. An Teams mit einem Bot als Kapitän kann keine Beitrittsanfrage gesendet werden.',
 '. Sayfayı normal kaydırabilirsin.':'. Du kannst die Seite normal scrollen.',
-'✓ Diziliş ve taktik belirle':'✓ Aufstellung und Taktik festlegen','✓ Hazırlık maçı ayarlama':'✓ Testspiele vereinbaren',
-'✓ Hazırlık maçı planlama':'✓ Testspiele planen','✓ Adaylık başvurusu':'✓ Kandidatur einreichen',
+'✓ Diziliş ve taktik belirle':'✓ Aufstellung und Taktik festlegen',
+'✓ Adaylık başvurusu':'✓ Kandidatur einreichen',
 '✓ Yardımcılık adaylığı':'✓ Kandidatur als Vizepräsident','✓ 3 yardımcı atama yetkisi':'✓ Recht, 3 Vizepräsidenten zu ernennen',
 '✓ Federasyon yönetimini görüntüle':'✓ Verbandsführung ansehen','✓ Milli takım kadrosunu seç':'✓ Nationalkader auswählen',
 '✓ Milli takım kadrosuna oyuncu öner':'✓ Spieler für den Nationalkader vorschlagen',
@@ -681,7 +679,7 @@ Object.assign(window.I18N.de, {
 'ANTRENMAN YILDIZI':'TRAININGSSTAR',
 '🏆 Pro görevler oyunun en büyük zaferleri — şampiyonluklar ve milli takım. Tek seferlik, kalıcı.':
   '🏆 Pro-Aufgaben sind die größten Erfolge des Spiels — Titel und Nationalmannschaft. Einmalig und dauerhaft.',
-'Veri yok':'Keine Daten','🤝 Hazırlık':'🤝 Testspiel',
+'Veri yok':'Keine Daten',
 'Bu işlem geri alınamaz. Gönderi ve tüm beğeni bilgileri kalıcı olarak silinecek.':
   'Das kann nicht rückgängig gemacht werden. Der Beitrag und alle Likes werden dauerhaft gelöscht.'
 });
@@ -940,8 +938,8 @@ Object.assign(window.I18N.de, {
 
 'maç başladı — çıkar':'Spiel hat begonnen — entfernen','⚽ Maç tamamlandı ·':'⚽ Spiel beendet ·','maç tamamlandı ·':'Spiel beendet ·',
 'Senin maçınla çakışıyor:':'Kollidiert mit deinem Spiel:','Rakip takımın maçıyla çakışıyor:':'Kollidiert mit einem Spiel des Gegners:',
-'⚽ Hazırlık Maçı ·':'⚽ Testspiel ·','Rakip seç · tarih ve saat belirle':'Gegner wählen · Datum und Uhrzeit festlegen',
-'hazırlık maçı, en fazla':'Testspiele, höchstens','ileri tarih. Hazırlık maçından':'Tage im Voraus. Aus einem Testspiel',
+'Rakip seç · tarih ve saat belirle':'Gegner wählen · Datum und Uhrzeit festlegen',
+
 'bilet geliri olmaz':'gibt es keine Ticketeinnahmen',
 'Türkiye Süper Ligi · Hafta 34':'Türkische Superliga · Woche 34','/maç (Süper Lig)':'/Spiel (Superliga)',
 'Süper Lig · Sezon':'Superliga · Saison',
@@ -1199,8 +1197,8 @@ Object.assign(window.I18N.de, {
 'Bir takıma katılıp maç oynadığında buraya yansıyacak.':'Sobald du einem Team beitrittst und Spiele bestreitest, erscheint es hier.',
 'Takım Puanı her resmi maç sonucunun kademe çarpanıyla hesaplanır (Takımlar sekmesindeki bilgi kutusuyla aynı çarpanlar).':
   'Die Teampunkte werden aus jedem Pflichtspielergebnis mit dem Stufenmultiplikator berechnet (dieselben Multiplikatoren wie im Infofeld der Team-Registerkarte).',
-'maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Hazırlık ve milli maçlar sayılmaz.':
-  'Spielergebnisse werden mit dem Multiplikator der jeweiligen Stufe in Punkte umgerechnet und addiert. Testspiele und Länderspiele zählen nicht.',
+'maç sonucu, oynanan kademenin çarpanıyla puana çevrilip toplanır. Milli maçlar sayılmaz.':
+  'Spielergebnisse werden mit dem Multiplikator der jeweiligen Stufe in Punkte umgerechnet und addiert. Länderspiele zählen nicht.',
 'takımlar arasında gerçek küresel sıradır.':'ist die echte weltweite Platzierung unter den Teams.',
 'katkısı sayılır; 6. sezon başlayınca en eski sezon düşer. Her sezonun katkısı satırdaki kartlarda ayrı görünür.':
   'zählt; mit dem Start von Saison 6 fällt die älteste Saison weg. Der Beitrag jeder Saison steht separat auf den Karten der Zeile.',
@@ -1333,23 +1331,14 @@ Object.assign(window.I18N.de, {
 
 
 
-'💡 Hazırlık maçları lig fikstürüne dahil değildir. Sadece bilgi amaçlı listelenir.':
-  '💡 Testspiele gehören nicht zum Ligaspielplan. Sie werden nur zur Information angezeigt.',
 '💡 Senin ve rakip takımın gerçek lig maçlarına en az':'💡 Mindestabstand zu deinen und den Pflichtspielen des Gegners:',
 '💡 Serbest oyuncular bu kuraldan etkilenmez — her zaman katılabilir.':'💡 Vereinslose Spieler sind von dieser Regel ausgenommen — sie können jederzeit beitreten.',
 '💡 Şartları karşılayan oyuncular onaysız direkt katılır. Karşılamayanlar onay isteğini gönderir, sen veya yardımcı kaptanlar onaylar.':
   '💡 Spieler, die die Kriterien erfüllen, treten ohne Zustimmung direkt bei. Alle anderen senden eine Anfrage, die du oder deine Vize-Kapitäne genehmigen.',
-'gün ileri tarihe hazırlık maçı ayarlayabilirsin.':'Tage im Voraus kannst du ein Testspiel ansetzen.',
-'Bu gün için zaten bir hazırlık maçın var (':'Für diesen Tag hast du bereits ein Testspiel (',
-'). Günde en fazla 1 hazırlık maçı yapılabilir.':'). Höchstens 1 Testspiel pro Tag ist erlaubt.',
 '). Tesisleri yükselt veya bir oyuncu kov.':'). Bau die Anlagen aus oder stelle einen Spieler frei.',
 '). 32 milli takım 8 gruba ayrılacak. Eşleşmeler kura sonrası burada görünecek.':
   '). 32 Nationalmannschaften werden in 8 Gruppen aufgeteilt. Die Paarungen erscheinen nach der Auslosung hier.',
 '\'de takvimimiz uygun değil. Başka bir zaman tekrar deneyebilirsin.':'passt unser Kalender nicht. Versuch es zu einem anderen Zeitpunkt erneut.',
-'\'deki hazırlık maçı teklifini kabul ediyoruz. Hazırız!':'nehmen wir dein Testspielangebot an. Wir sind bereit!',
-'Davet için teşekkürler ama o tarihte hazırlık programımız dolu. Bir dahaki sefere.':
-  'Danke für die Einladung, aber an diesem Datum ist unser Testspielplan voll. Ein andermal.',
-'olarak şu an hazırlık maçı için müsait değiliz.':'sind wir derzeit nicht für ein Testspiel verfügbar.',
 ': Çeviri yakında! Şimdilik Türkçe kullanılıyor.':': Übersetzung folgt in Kürze! Vorerst wird Türkisch verwendet.',
 'Backend bağlandığında dünya üzerindeki kullanıcıların paylaşımları burada gözükecek.':
   'Sobald das Backend verbunden ist, erscheinen hier Beiträge von Nutzern aus aller Welt.',
@@ -1548,7 +1537,7 @@ Object.assign(window.I18N.de, {
 'Şampiyonlar Ligi':'Champions League','🏆 Şampiyonlar Ligi':'🏆 Champions League','Dünya Kupası':'Weltmeisterschaft',
 'Avrupa Şampiyonası':'Europameisterschaft','Avrupa Turnuvası':'Europapokal','Avrupa Geçmişi':'Europa-Historie',
 'MİLLİ TAKIMLAR KUPASI':'NATIONS CUP','Elit Lig':'Elite League','🥈 Elit Lig':'🥈 Elite League',
-'Hazırlık Kupası':'Testspielpokal','Lig Geçmişi':'Liga-Historie','Süper Lig Şampiyonu':'Superliga-Meister',
+'Lig Geçmişi':'Liga-Historie','Süper Lig Şampiyonu':'Superliga-Meister',
 'Süper Lig şampiyonu ol':'Werde Superliga-Meister','Championship Şampiyonu':'Championship-Sieger',
 'Convergence Şampiyonu':'Convergence-Sieger','Elite Şampiyonu':'Elite-Sieger','Elite şampiyonu ol':'Werde Elite-Sieger',
 'Euro Cup Şampiyonu':'Euro-Cup-Sieger','Euro Cup şampiyonu ol':'Werde Euro-Cup-Sieger',
@@ -1608,7 +1597,7 @@ Object.assign(window.I18N.de, {
 '· oyuna katılım':'· Beitritt zum Spiel','· serbest, ödenmez':'· frei, nicht vergütet','· tüm aşamalar':'· alle Phasen',
 '· ⏱ saati geçti':'· ⏱ Zeit abgelaufen','· ⏳ ödül bekliyor':'· ⏳ Belohnung ausstehend',
 'üye ·':'Mitglied ·','→ şimdi':'→ jetzt','kaldı':'übrig','kişi':'Personen','kazanç':'Gewinn',
-'piyasa değeri':'Marktwert','sözleşme':'Vertrag','hazırlık':'Testspiel','muhteşem':'großartig','nasıl':'wie',
+'piyasa değeri':'Marktwert','sözleşme':'Vertrag','muhteşem':'großartig','nasıl':'wie',
 'olduğu gibi':'wie besehen','olası':'möglich','güzel oyna':'spiel gut','iyi maç':'gutes Spiel','günaydın':'guten Morgen',
 'iyi günler':'guten Tag','iyi akşamlar':'guten Abend','teşekkür':'danke','sağ ol':'danke','sağol':'danke',
 'arkadaşını':'deinen Freund','bu kişi':'diese Person','bu aday':'dieser Kandidat','gerçek)':'echt)',
@@ -1654,7 +1643,7 @@ Object.assign(window.I18N.de, {
 'Sezon devam ediyor':'Die Saison läuft','Yeni sezon başlayacak':'Eine neue Saison beginnt','Ara Dönem':'Zwischenzeitraum',
 '📋 Kadro Dışı':'📋 Nicht im Kader','📄 Sözleşme':'📄 Vertrag','📈 Gelişim':'📈 Fortschritt',
 'Antrenmana Başla':'Training beginnen','Antrenman Atlama':'Training überspringen','Hazırlık...':'Vorbereitung...',
-'Hazırlık kaydı eksik':'Testspieleintrag fehlt','Bütçe Hareketleri':'Budgetbewegungen','Elmas Hareketleri':'Diamantenbewegungen',
+'Bütçe Hareketleri':'Budgetbewegungen','Elmas Hareketleri':'Diamantenbewegungen',
 'Kasaya bağış':'Spende an die Kasse','Pazar satışı:':'Marktplatzverkauf:','Piyasa değeri:':'Marktwert:',
 'dolabına eklendi!':'wurde deinem Spind hinzugefügt!','dolaba çıkarıldı':'in den Spind gelegt',
 'pazara çıkarıldı · 💎':'auf dem Markt angeboten · 💎','satıştan kaldırıldı':'vom Verkauf genommen','kilidi açıldı!':'freigeschaltet!',
@@ -1780,7 +1769,7 @@ Object.assign(window.I18N.de, {
 
 
 
-'Hazırlık kaydı sunucuda yok':'Der Testspieleintrag liegt nicht auf dem Server','Eşleşen kullanıcı bulunamadı.':'Kein passender Nutzer gefunden.',
+'Eşleşen kullanıcı bulunamadı.':'Kein passender Nutzer gefunden.',
 'Henüz bir takımın yok. Önce takım satın al ya da bir takıma katıl.':'Du hast noch kein Team. Kaufe zuerst eines oder tritt einem bei.',
 'Henüz paylaşım yapmadın.':'Du hast noch nichts gepostet.',
 'Hesabın, takımın veya bir işlemle ilgili talebini yaz.':'Schreibe dein Anliegen zu deinem Konto, deinem Team oder einer Transaktion.',
@@ -1928,7 +1917,6 @@ Object.assign(window.I18N.de, {
 '🔒 Sadece Teknik Direktör değiştirebilir':'🔒 Nur der Trainer kann das ändern',
 '⚠️ Sadece kaptan forma rengini değiştirebilir.':'⚠️ Nur der Kapitän kann die Trikotfarben ändern.',
 '⚠️ Sadece kaptan veya yardımcı kaptan düzenleyebilir.':'⚠️ Nur Kapitän oder Vize-Kapitän können das bearbeiten.',
-'⚠️ Sadece kaptan veya yardımcı kaptan hazırlık maçı düzenleyebilir.':'⚠️ Nur Kapitän oder Vize-Kapitän können Testspiele ansetzen.',
 '⚠️ Sadece kaptan veya yardımcı kaptan şartları belirleyebilir.':'⚠️ Nur Kapitän oder Vize-Kapitän können die Kriterien festlegen.',
 '👁️ İzleyici modu — bu takımda değişiklik yapamazsın':'👁️ Zuschauermodus — an diesem Team kannst du nichts ändern',
 '👁️ İzleyici modu — taktik yalnızca federasyon başkanı ve yardımcılarında':
@@ -2010,9 +1998,7 @@ Object.assign(window.I18N.de, {
 '❌ Bağlantı yok, tekrar dene':'❌ Keine Verbindung, bitte erneut versuchen',
 '⚠️ Bağlantı yok, tekrar dene.':'⚠️ Keine Verbindung, bitte erneut versuchen.',
 '⚠️ Bağlantı yok, sayfayı yenile.':'⚠️ Keine Verbindung, lade die Seite neu.',
-'✅ Hazırlık Maçı Kabul Edildi':'✅ Testspiel angenommen','❌ Hazırlık Maçı Reddedildi':'❌ Testspiel abgelehnt',
-'🗑 Hazırlık maçı iptal edildi':'🗑 Testspiel abgesagt',
-'🔧 Hazırlık maçları geçici olarak kapalı — yakında geri geliyor.':'🔧 Testspiele sind vorübergehend deaktiviert — sie kommen bald zurück.',
+
 '✉️ Davet gönderildi! Karşı takım kaptanının cevabı bekleniyor…':'✉️ Einladung gesendet! Wir warten auf die Antwort des gegnerischen Kapitäns…',
 '📨 Katılım İsteği Gönder':'📨 Beitrittsanfrage senden','✅ Onaylandı — Sözleşme imzalandı':'✅ Genehmigt — Vertrag unterschrieben',
 '✅ Oyun kaydedildi:':'✅ Stimme gespeichert:','✅ Piyasa değeri güncellendi:':'✅ Marktwert aktualisiert:',
@@ -2344,7 +2330,6 @@ Object.assign(window.I18N.de, {
 '11 oyuncu yok. Önce takım sayfasında diziliş yap.':'Du hast keine 11 Spieler. Stelle zuerst auf der Teamseite auf.',
 '🆓 Boşta oyuncu yok.':'🆓 Keine vereinslosen Spieler.','📭 Mesaj yok':'📭 Keine Nachrichten',
 '📭 Şu anda satışta takım yok.':'📭 Derzeit steht kein Team zum Verkauf.',
-'⚽ Bekleyen hazırlık maçın yok.':'⚽ Du hast keine offenen Testspiele.',
 '⏳ Fikstür yükleniyor…':'⏳ Spielplan wird geladen…','Maç akışı birazdan başlıyor…':'Der Spielticker startet gleich…',
 '• yakında':'• demnächst','Yok':'Keine','Orta':'Mittel','Minimal':'Minimal','Düşük':'Niedrig','Hafif':'Leicht','Normal':'Normal',
 'Bu ülkede lig yok.':'In diesem Land gibt es keine Ligen.','· 🏆 ödül bekliyor':'· 🏆 Belohnung ausstehend','ŞL/AVL/KL':'CL/EL/TW',
@@ -2670,8 +2655,6 @@ window.I18N_PATTERNS.de.push(
   [/^(\d+)\. Sezon Seçim Sonuçları$/,     'Wahlergebnisse der Saison $1'],
   [/^(\d+)\/(\d+) oynandı$/,              '$1/$2 gespielt'],
   [/^Eş zamanlı (\d+) antrenman$/,        '$1 gleichzeitige Einheiten'],
-  [/^En fazla (\d+) gün ileri tarihe hazırlık maçı ayarlayabilirsin\.$/,
-    'Du kannst ein Testspiel bis zu $1 Tage im Voraus ansetzen.'],
   [/^En fazla (\d+) yardımcı kaptan seçilebilir$/, 'Es können höchstens $1 Vize-Kapitäne gewählt werden'],
   [/^En iyi (\d+) oyuncu listede$/,       'Die besten $1 Spieler in der Liste'],
   [/^\+(\d+) puan$/,                      '+$1 Punkte'],
@@ -2884,8 +2867,6 @@ window.I18N_PATTERNS.de.push(
     'Dieser Gegenstand kostet $1, du hast aber nur $2. Du kannst ein Diamantenpaket kaufen.'],
   [/^Avatar değişimi için (.+?) gerekli ama sende sadece (.+?) var\.$/,
     'Ein Avatarwechsel kostet $1, du hast aber nur $2.'],
-  [/^Bu gün için zaten bir hazırlık maçın var \((.+?)\)\..*$/,
-    'Für diesen Tag hast du bereits ein Testspiel ($1). Höchstens 1 Testspiel pro Tag ist erlaubt.'],
   [/^(Senin|Rakip) takımın maçıyla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/,
     'Kollidiert mit einem Spiel: $2. Mindestens 1 Stunde Abstand ist erforderlich.'],
   [/^Senin maçınla çakışıyor: (.+?)\. En az 1 saat boşluk gerekli\.$/,
@@ -3136,8 +3117,6 @@ window.I18N_PATTERNS.de.push(
   [/^(.+?)\. Diziliş'ten yedek oyuncularla rotasyon yapmanı öneririz\.$/,
     m => _icD(m[1]) + '. Wir empfehlen, über die Aufstellung mit Ersatzspielern zu rotieren.'],
   [/^(.+?) kadromuz hazır\..*$/,  m => _icD(m[1]) + ' unser Kader steht. Lass uns ein gutes Spiel abliefern.'],
-  [/^(.+?) olarak şu an hazırlık maçı için müsait değiliz\.$/,
-    m => 'Als ' + _icD(m[1]) + ' sind wir derzeit nicht für ein Testspiel verfügbar.'],
   [/^(.+?) → (.+?) · (\d+) gün(.*)$/, m => _icD(m[1]) + ' → ' + _icD(m[2]) + ' · ' + m[3] + ' Tage' + m[4]],
   [/^(.+?) \/ (.+?) oyuncu — önce kadroda yer aç$/, '$1 / $2 Spieler — mach zuerst Platz im Kader'],
   [/^(.+?) uyruklu · (.+?) oyuncu havuzu · (.+)$/, m => 'Nationalität ' + _icD(m[1]) + ' · Spielerpool ' + m[2] + ' · ' + m[3]],
@@ -3374,8 +3353,6 @@ window.I18N_PATTERNS.de.push(
     m => 'Du hast das Wochenrennen ' + _icD(m[1]) + ' auf Platz ' + m[2] + ' beendet.' + m[3]],
   [/^Kadroda (\d+) oyuncunun kondisyonu kritik seviyede \(%30 altı\)\.$/,
     '$1 Spieler im Kader sind in kritischer Verfassung (unter 30 %).'],
-  [/^Selam! (.+?) olarak (.+?) (\d{1,2}:\d{2})'deki hazırlık maçı teklifini kabul ediyoruz\. Hazırız!$/,
-    m => 'Hallo! Als ' + _icD(m[1]) + ' nehmen wir euer Testspielangebot für ' + m[2] + ' um ' + m[3] + ' an. Wir sind bereit!'],
   [/^Davet için teşekkürler\. (.+?) tarihinde (\d{1,2}:\d{2})'de sahada görüşürüz\.$/,
     m => 'Danke für die Einladung. Wir sehen uns am ' + m[1] + ' um ' + m[2] + ' auf dem Platz.'],
   [/^Maalesef (.+?) (\d{1,2}:\d{2})'de takvimimiz uygun değil\. Başka bir zaman tekrar deneyebilirsin\.$/,
@@ -3882,7 +3859,6 @@ Object.assign(window.I18N.de, {
   "Milli takım kadrosu en fazla 18 kişi olabilir": "Der Nationalkader darf höchstens 18 Spieler haben",
   "Milli takım sohbetine yalnızca kadrodakiler ve teknik ekip yazabilir.": "Im Chat der Nationalmannschaft dürfen nur Kaderspieler und das Trainerteam schreiben.",
   "Bu milli takımda yetkin yok (yalnız başkan ve yardımcıları)": "Du hast für diese Nationalmannschaft keine Berechtigung (nur Präsident und Co-Trainer)",
-  "Bu saatte milli maç var — hazırlık maçı oynanamaz": "Zu dieser Zeit findet ein Länderspiel statt — kein Testspiel möglich",
   "İşlem yapılamadı": "Die Aktion konnte nicht ausgeführt werden",
   "Kadro kaydedilemedi": "Der Kader konnte nicht gespeichert werden",
   "Kadro kaydedilemedi — bağlantını kontrol et": "Der Kader konnte nicht gespeichert werden — prüfe deine Verbindung",
@@ -4548,7 +4524,6 @@ Object.assign(window.I18N.de, {
 Object.assign(window.I18N.de, {
   "M. Adamı": "Spieler d. Spiels",
   "reyting": "Note",
-  "Hazırlık maçı": "Testspiel",
   "En yüksek": "Höchstwert",
   "Henüz resmi maç yok": "Noch keine Pflichtspiele",
   "Sezon Sezon": "Saison für Saison",
@@ -4573,7 +4548,7 @@ Object.assign(window.I18N.de, {
     [/^(\d+) sezon · (\d+) kulüp$/, "$1 Saisons · $2 Vereine"],
     [/^(\d+)\. gün$/, "Tag $1"],
     [/^Değer (.+) tarihinden beri değişmedi\.$/, "Der Wert hat sich seit $1 nicht geändert."],
-    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(hazırlık maçları ve sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "Die Tabelle zeigt Pflichtspiele. Nicht enthalten aus der Karrieresumme: $1 (Testspiele und Spiele aus der Zeit vor den Saisonaufzeichnungen)."],
+    [/^Tabloda resmi maçlar var\. Kariyer toplamındaki diğer (\d+) maç \(sezon kaydı tutulmadan önceki maçlar\) tabloda yer almıyor\.$/, "Die Tabelle zeigt Pflichtspiele. Nicht enthalten aus der Karrieresumme: $1 (Spiele aus der Zeit vor den Saisonaufzeichnungen)."],
     [/^Kulübü kayıtlı olmayan (\d+) maç kulüp toplamlarına eklenmedi \((.+)\)\.$/, "$1 Spiele ohne gespeicherten Verein sind in den Vereinssummen nicht enthalten ($2)."]
   );
 })();
@@ -6630,7 +6605,7 @@ Object.assign(window.I18N.de, {
   "Kaptanken (milli takımda teknik direktörken) kazanılanlar kariyer boyunca birikir; takım değişince silinmez.": "Alles, was als Kapitän (bzw. Nationaltrainer) erreicht wird, summiert sich über die Karriere und bleibt beim Teamwechsel erhalten.",
   "Avrupa kupalarında ve EURO'da Son 32, Son 16, Çeyrek Final, Yarı Final ve Final'e her çıkış, o kupanın bir galibiyeti kadar puan verir.": "In den Europapokalen und bei der EURO bringt jeder Einzug ins Sechzehntel-, Achtel-, Viertel-, Halbfinale und Finale so viele Punkte wie ein Sieg in diesem Wettbewerb.",
   "Kaptanken kazanılan kaptanlık puanının onda biri eklenir.": "Ein Zehntel der als Kapitän verdienten Kapitänspunkte wird hinzugerechnet.",
-  "Hazırlık maçları sayılmaz. Sıralama 30 dakikada bir güncellenir.": "Freundschaftsspiele zählen nicht. Die Rangliste wird alle 30 Minuten aktualisiert."
+  "Sıralama 30 dakikada bir güncellenir.": "Die Rangliste wird alle 30 Minuten aktualisiert."
 });
 
 /* 917 — Pro görevler notu (emojisiz) */
