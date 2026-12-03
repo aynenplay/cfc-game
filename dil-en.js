@@ -587,7 +587,7 @@ Object.assign(window.I18N.en, {
 'Seçenekler (virgülle ayır)':'Options (comma separated)','⭐ Özel':'⭐ Special',
 'Oyuncu listesi yükleniyor...':'Loading player list...','Son güncelleme:':'Last updated:',
 
-'🎁 Günlük Giriş Ödülleri':'🎁 Daily Login Rewards','⚡ HEPSİNİ AÇ':'⚡ REVEAL ALL',
+'🎁 Günlük Giriş Ödülleri':'🎁 Daily Login Rewards',
 'basılı tut':'hold down',
 
 'Bronz, Gümüş veya Altın':'Bronze, Silver or Gold','Gümüş':'Silver','ⓘ nasıl oynanır':'ⓘ how to play',
@@ -661,8 +661,6 @@ Object.assign(window.I18N.en, {
   'you start with. Your team facility (Performance Centre) adds for each level',
 'harcama; hangisi önce dolarsa orada durur.':'spending; whichever fills first is the cap.',
 
-'kazanır. Elmas ortalama her 200 bilette bir çıkar.':'wins. A diamond appears on average once every 200 tickets.',
-'\'de sıfırlanır. Kazanç tavanı Toto ile ortaktır.':'resets. The winnings cap is shared with Toto.',
 
 'güncel sezon maaşı ÷ 4':'current season salary ÷ 4','ve talep ettiğin':'and the requested',
 '(final galibi) ayrıca':'(the final winner) also','de buluşur. Final hariç tüm turlar çift maçlıdır.':
@@ -737,7 +735,6 @@ Object.assign(window.I18N.en, {
   'Teklif sunabilmek için':'To make an offer,',
   '📋 Bonservis teklifini kendin girebilirsin. Satıcının belirlediği fiyatın':'📋 You can enter your own transfer fee. Of the price set by the seller,',
 
-  // ── eğlence / toto ──
   '\'de sıfırlanır.':' reset.',
   
   
@@ -926,7 +923,6 @@ Object.assign(window.I18N.en, {
   'İlk Maç':'First Match',
   '1. maç':'1st match',
   'Bugün Maç Yok':'No Match Today',
-  'maç bekliyor':'match pending',
   'maç bulundu':'matches found',
   'maç oynanıyor':'match in progress',
   'maç sonuçları':'match results',
@@ -1201,7 +1197,6 @@ Object.assign(window.I18N.en, {
   
 });
 
-/* ── 6. dalga · turnuva, toto, istatistik, genel ── */
 Object.assign(window.I18N.en, {
   'Grup':'Group',
   'Grup aşaması:':'Group stage:',
@@ -1258,7 +1253,6 @@ Object.assign(window.I18N.en, {
   
   
   
-  'oran,':'odds,',
   'KURALLAR':'RULES',
   'Kurallar':'Rules',
   
@@ -1484,14 +1478,11 @@ window.I18N_PATTERNS.en.push(
   [/^\+(\d+) maç daha$/,                           '+$1 more matches'],
   [/^(\d+) maç daha$/,                             '$1 more matches'],
   [/^(\d+) maç daha seç$/,                         'Choose $1 more matches'],
-  [/^(\d+) maç seçildi$/,                          '$1 matches selected'],
-  [/^(\d+) maç seçmelisin$/,                       'You must choose $1 matches'],
   [/^(\d+) maç olmalı$/,                           'must be $1 matches'],
   [/^(\d+) oyuncu$/,                               '$1 players'],
   [/^(\d+)\. Sıra$/,                               'Rank $1'],
   [/^(\d+) korner kazandı$/,                       '$1 won a corner'],
   [/^(\d+) İsabet$/,                               '$1 On Target'],
-  [/^İsabet (\d+)\/(\d+)$/,                        'On Target $1/$2'],
   [/^🌐 Tüm Ligler \((\d+)\)$/,                    '🌐 All Leagues ($1)'],
   [/^(\d+) takım · ★(.+)$/,                        '$1 teams · ★$2'],
 
@@ -1732,7 +1723,6 @@ Object.assign(window.I18N.en, {
   'Başlangıç Kasası:':'Starting Treasury:',
   'Küme düşme · Başlangıç Kasası:':'Relegation · Starting Treasury:',
   'Önceki sezondan devir':'Carried over from last season',
-  'Günlük yatırım tavanı':'Daily investment cap',
   '💰 Yaz Transferi':'💰 Summer Transfer',
   'Ara Transfer Dönemi':'Mid-Season Transfer Window',
   'sezon ortasındaki son fırsattır.':'is the last chance mid-season.'
@@ -1837,7 +1827,6 @@ Object.assign(window.I18N.en, {
   'Son 5 sezon penceresi':'Last 5 seasons window'
 });
 
-/* ── 7. dalga (4/4) · toto, sosyal, ayarlar, durum, hukuki başlıklar ── */
 Object.assign(window.I18N.en, {
   
   
@@ -2624,7 +2613,7 @@ Object.assign(window.I18N.en, {
   'En Yüksek Reyting':'Highest Rating', '⭐ Sezon Reytingi':'⭐ Season Rating',
   'En Avantajlı':'Best Value', 'En İyi Değer':'Best Value',
    'Sonuçlanma oranı':'Settlement rate',
-  'Toplam kazanılan':'Total won', 'Toplam yatırılan':'Total staked',
+   
   '🏅 Başarımlar':'🏅 Achievements', '🌱 Genç Geliştirici':'🌱 Youth Developer',
   '🎯 Antrenör':'🎯 Coach', '🔥 Motivatör':'🔥 Motivator',
   '⚔️ Hücum Uzmanı':'⚔️ Attacking Specialist', '🛡️ Savunma Uzmanı':'🛡️ Defensive Specialist',
@@ -2861,8 +2850,6 @@ window.I18N_PATTERNS.en.push(
   [/^(\d+)\. Sezon Seçim Sonuçları$/,     'Season $1 Election Results'],
   [/^(\d+)\/(\d+) oynandı$/,              '$1/$2 played'],
   [/^Eş zamanlı (\d+) antrenman$/,        '$1 simultaneous sessions'],
-  [/^En az (\d+) maç seçmelisin$/,        'You must choose at least $1 matches'],
-  [/^En fazla (\d+) maç seçebilirsin$/,   'You can choose at most $1 matches'],
   [/^En fazla (\d+) gün ileri tarihe hazırlık maçı ayarlayabilirsin\.$/,
     'You can schedule a friendly up to $1 days ahead.'],
   [/^En fazla (\d+) yardımcı kaptan seçilebilir$/, 'At most $1 assistant captains can be chosen'],
@@ -2963,9 +2950,6 @@ Object.assign(window.I18N.en, {
   'Aktif yenilenebilir sözleşmen yok':'You have no contract eligible for renewal',
   'Bonservis bedeli bu oyuncu için fazla yüksek.':'The transfer fee is too high for this player.',
   'Bir değer gir (1.000 - 500.000.000 €).':'Enter a value (1,000 – 500,000,000 €).',
-  'Günlük harcama tavanı doldu':'Daily spending cap reached',
-  'Günlük harcama tavanı doldu · kalan':'Daily spending cap reached · remaining',
-  'Günlük yatırım tavanı doldu':'Daily investment cap reached',
   
   'Hazırlık kaydı sunucuda yok':'The friendly record is not on the server',
   'Eşleşen kullanıcı bulunamadı.':'No matching user found.',
@@ -3232,7 +3216,6 @@ Object.assign(window.I18N.en, {
   '🆓 Boşta · Serbest Transfer':'🆓 Free · Free Transfer',
   '· Oyuncu profilini incelemek için tıkla':'· Tap to view the player profile',
   '· Oyuncuya tıklayarak milli takıma davet edebilirsin':'· Tap a player to call them up to the national team',
-  '· günlük tavan uygulandı':'· daily cap applied',
   'sonraki transfer dönemi':'next transfer window',
   'sözleşme süren dolduğu için':'because your contract has expired',
   'takım maaş ödemesini yapamadığı için':'because the team could not pay the wages',
@@ -3261,10 +3244,8 @@ window.I18N_PATTERNS.en.push(
   [/^· (\d+) gol kaydı$/,                      '· $1 goals'],
   [/^· (\d+) gün kaldı$/,                      '· $1 days left'],
   [/^· (\d+) maç$/,                            '· $1 matches'],
-  [/^· (\d+) maç bekliyor$/,                   '· $1 matches pending'],
   [/^· (\d+) sezon kaldı$/,                    '· $1 seasons left'],
   [/^· İmza: (.+)$/,                           '· Signing: $1'],
-  [/^· 🔴 (\d+) maç oynanıyor$/,               '· 🔴 $1 matches in progress'],
   [/^↳ Asist: (.+)$/,                          '↳ Assist: $1'],
   [/^→ (\d+) eş zamanlı$/,                     '→ $1 simultaneous'],
   [/^→ (\d+) oyuncu$/,                         '→ $1 players'],
@@ -3310,14 +3291,7 @@ window.I18N_PATTERNS.en.push(
   [/^(\d+)\/8 seçim yapıldı$/,                 '$1/8 selections made'],
   [/^🎲 (\d+) seçim daha yap$/,                '🎲 Make $1 more selections'],
   [/^en az (\d+) maç daha seç$/,               'choose at least $1 more matches'],
-  [/^🎯 (\d+) maç kuponuna aktarıldı$/,        '🎯 $1 matches added to the coupon'],
   [/^🎯 (\d+) maç aktarıldı \((\d+) maç düştü\)$/, '🎯 $1 matches transferred ($2 dropped)'],
-  [/^🎯 Toto kuponum oynanıyor — (\d+) maç, (.+?) oran\.$/, '🎯 My Toto coupon is live — $1 matches, odds $2.'],
-  [/^🏆 Toto kuponum tuttu! (\d+) maç, (.+?) oran, (.+?) kazanç\.$/,
-    '🏆 My Toto coupon came in! $1 matches, odds $2, $3 winnings.'],
-  [/^😤 (\d+) maçlık kuponum (\d+)\/(\d+) ile yattı\.$/, '😤 My $1-match coupon went down $2/$3.'],
-  [/^Toto kuponun kazandı: (.+)$/,             'Your Toto coupon won: $1'],
-  [/^⏱ Kuponun maçları başladı$/,              '⏱ Your coupon’s matches have started'],
   [/^⛔ Günlük limit doldu \((.+?)\)$/,         '⛔ Daily limit reached ($1)'],
   [/^🏆 (.+?) hesabına eklendi!$/,             '🏆 $1 has been added to your account!'],
   [/^💎 \+(\d+) elmas kazandın!$/,             '💎 You won $1 diamonds!'],
@@ -3351,7 +3325,6 @@ window.I18N_PATTERNS.en.push(
 /* ── 20. dalga · başarım hedefleri (desen) ── */
 window.I18N_PATTERNS.en.push(
   [/^(\d+) galibiyet al$/,                    'Win $1 matches'],
-  [/^(\d+) kupon yap$/,                       'Place $1 coupons'],
   [/^Takım sohbetinde (\d+) mesaj at$/,       'Post $1 messages in team chat'],
   [/^(\d+) kez maçın adamı ol$/,              'Be man of the match $1 times'],
   [/^(\d+) kez takıma katıl$/,                'Join a team $1 times'],
@@ -3398,7 +3371,6 @@ Object.assign(window.I18N.en, {
   'Çalışkan':'Hard Worker', 'COMMON':'COMMON', 'PRO':'PRO'
 });
 
-/* ── 21. dalga · sayfa başlıkları, toto tarih şeridi ── */
 Object.assign(window.I18N.en, {
   'LİGİM':'MY LEAGUE',
   'MAÇ YOK':'NO MATCH',
@@ -3406,7 +3378,6 @@ Object.assign(window.I18N.en, {
   'İleri':'Ahead'
 });
 window.I18N_PATTERNS.en.push(
-  // toto tarih şeridi:  "Eyl · G23"  →  "Sep · D23"
   [/^(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara) · G(\d+)$/,
     m => (window.I18N.en[m[1]] || m[1]) + ' · D' + m[2]],
   [/^G(\d+)$/, 'D$1']
@@ -3556,7 +3527,6 @@ Object.assign(window.I18N.en, {
   'Milli Takım kadrosuna alındınız.':'You have been called up to the national team squad.'
 });
 
-/* ── 25. dalga · yetki/hata mesajları, kupon, oturum ── */
 Object.assign(window.I18N.en, {
   'Sadece kaptan transfer yapabilir.':'Only the captain can make transfers.',
   'Sadece kaptan veya yardımcı diziliş kaydedebilir':'Only the captain or an assistant can save the line-up',
@@ -3611,7 +3581,6 @@ Object.assign(window.I18N.en, {
   '. Diziliş\'ten yedek oyuncularla rotasyon yapmanı öneririz.':'. We suggest rotating with substitutes from the Line-up screen.',
   'CSC Media\'da paylaş':'Share on CSC Media',
   'CSC Media\'da paylaşıldı':'Shared on CSC Media',
-  '📤 Kupon CSC Media\'da paylaşıldı':'📤 Coupon shared on CSC Media',
   'PAZARTESİ':'MONDAY', 'ÇARŞAMBA':'WEDNESDAY', 'PERŞEMBE':'THURSDAY', 'CUMARTESİ':'SATURDAY',
   '🔴 Bugün':'🔴 Today', '🔄 Transfer':'🔄 Transfer', '🏆 Final':'🏆 Final', 'Final':'Final',
   'Final 🏆':'Final 🏆', 'VE':'AND', 'YOK':'NONE', 'VAR':'VAR', 'yarı':'half',
@@ -3649,9 +3618,6 @@ window.I18N_PATTERNS.en.push(
   [/^Slot (\d+) açma$/,                       'unlocking slot $1'],
   [/^Önce Slot (\d+)'i açmalısın!$/,          'You must unlock slot $1 first!'],
   [/^Evet, (.+?) ile Aç$/,                    'Yes, unlock with $1'],
-  [/^Kupon (\d+)-(\d+) maç olmalı$/,          'A coupon must have $1–$2 matches'],
-  [/^Kuponda (\d+)-(\d+) maç olmalı$/,        'The coupon must have $1–$2 matches'],
-  [/^KUPONU OYNA \((\d+) maç daha\)$/,        'PLAY COUPON ($1 more matches)'],
   [/^Minimum fiyat (.+?) olmalı\.$/,          'The minimum price must be $1.',],
   [/^Son (\d+) · (\d+)\. Maç$/,               'Round of $1 · Leg $2'],
   [/^Penaltılar (\d+)-(\d+)$/,                'Penalties $1-$2'],
@@ -3670,10 +3636,7 @@ window.I18N_PATTERNS.en.push(
   [/^Sözleşmen (\d+) Gün Sonra Bitiyor$/,     'Your Contract Expires In $1 Days'],
   [/^Bu sezon (.+?) maçı yok$/,               'No $1 match this season'],
   [/^Bu sezon: \+(.+)$/,                      'This season: +$1'],
-  [/^Günlük yatırım tavanı (.+?) · kalan (.+)$/, 'Daily investment cap $1 · $2 remaining'],
   [/^Kalan yatırım: (.+)$/,                   'Remaining investment: $1'],
-  [/^Günlük kupon sınırı: (\d+) kupon \(00:00'da sıfırlanır\)$/,
-    'Daily coupon limit: $1 coupons (resets at 00:00)'],
   [/^TAKİP ETTİKLERİM · (.+)$/,               'FOLLOWING · $1'],
   [/^TAKİPÇİLERİM · (.+)$/,                   'MY FOLLOWERS · $1'],
   [/^DAHA FAZLA GÖSTER · \+(\d+)$/,           'SHOW MORE · +$1'],
@@ -3687,7 +3650,6 @@ window.I18N_PATTERNS.en.push(
   [/^Sezon başlangıcına (\d+) gün — şimdi antrenmanla seviyeni yükselt$/,
     '$1 days to the season — raise your level by training now'],
   [/^doğru tahmin · havuz oranı %(\d+)$/,     'correct predictions · pool share $1%'],
-  [/^tuttu · (\d+) maç bekliyor$/,            'won · $1 matches pending'],
   [/^Yeterli paran yok! Gerekli: (.+?) · Mevcut: (.+)$/, 'Not enough money! Required: $1 · Current: $2'],
   [/^❌ Bonservis için kasa yetersiz! Gereken: (.+?) · Mevcut: (.+)$/,
     '❌ Treasury too low for the fee! Required: $1 · Current: $2'],
@@ -3848,8 +3810,6 @@ Object.assign(window.I18N.en, {
   'Avrupa Play-off':'European Play-off',
   'Federasyon Seçimi':'Federation Election',
 
-  // ── toto / eğlence ──
-  'kupon':'coupons',
   'Süper Lig':'Super League',
   'SALI':'TUE', 'PAZAR':'SUN', 'CUMA':'FRI',
   'KAZANDIN':'YOU WON',
@@ -3857,7 +3817,6 @@ Object.assign(window.I18N.en, {
   'ÖDÜLÜ AL':'CLAIM REWARD',
   '🏆 ÖDÜLÜ AL':'🏆 CLAIM REWARD',
 
-  // ── ülkeler (toto lig listesi + filtre çipleri) ──
   'Yunanistan':'Greece', 'İsveç':'Sweden', 'İspanya':'Spain', 'Hırvatistan':'Croatia',
   'İtalya':'Italy', 'Rusya':'Russia', 'Türkiye':'Turkey', 'İngiltere':'England',
   'Fransa':'France', 'Hollanda':'Netherlands', 'Almanya':'Germany', 'Portekiz':'Portugal',
@@ -3882,9 +3841,6 @@ window.I18N_PATTERNS.en.push(
   // "6 Eylül · Pazar"
   [/^(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) · (Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi)$/,
     m => m[1] + ' ' + (window.I18N.en[m[2]] || m[2]) + ' · ' + (window.I18N.en[m[3]] || m[3])],
-  // "Today 0/10 kupon"
-  [/^(\d+)\/(\d+) kupon$/,        '$1/$2 coupons'],
-  [/^×([\d.,]+) · ([\d.,]+)× bilet bedeli$/, '×$1 · $2× ticket price'],
   [/^(🏆 )?ÖDÜLÜ AL · (.+)$/,     m => (m[1] || '') + 'CLAIM REWARD · ' + m[2]],
   [/^Elite Ligi · (.+)$/,         'Elite League · $1'],
   [/^(\d+) maçlık$/,              '$1-match']
@@ -4091,15 +4047,13 @@ Object.assign(window.I18N.en, {
   'yönetimsiz':'unmanaged'
 });
 
-/* ── 33. dalga · kazı kazan, transfer, oyuncu kartı ── */
 Object.assign(window.I18N.en, {
-  // ── kazı kazan ──
   'ALTIN':'GOLD',
   'BRONZ':'BRONZE',
   'GÜMÜŞ':'SILVER',
   'AL':'CLAIM',
   'Altın':'Gold', 'Bronz':'Bronze', 'Gümüş':'Silver',
-  'Altın Bilet':'Gold Ticket', 'Bronz Bilet':'Bronze Ticket', 'Gümüş Bilet':'Silver Ticket',
+    
 
   // ── transfer ──
   '📭 Satışta oyuncu yok.':'📭 No players for sale.',
@@ -4148,8 +4102,6 @@ window.I18N_PATTERNS.en.push(
   // "Artvin · Lig"
   [/^(.+?) · Lig$/,        m => m[1] + ' · League'],
   // günlük ücretsiz bilet
-  [/^(\d+) ücretsiz Bronz bilet$/,      '$1 free Bronze ticket'],
-  [/^Günde (\d+) ücretsiz Bronz bilet$/,'$1 free Bronze ticket every day']
 );
 
 /* ── 34. dalga · turnuva ağacı (eşleşme durumları, tarihler) ── */
@@ -4185,16 +4137,11 @@ window.I18N_PATTERNS.en.push(
   [/^(.+?) — Senin Takımın$/,  m => _ic(m[1]) + ' — Your Team']
 );
 
-/* ── 35. dalga · kazı kazan kalanları ── */
 Object.assign(window.I18N.en, {
   
   
 });
 window.I18N_PATTERNS.en.push(
-  [/^×([\d.,]+) · ([\d.,]+)× bilet bedeli$/,  '×$1 · $2× ticket price'],
-  [/^([\d.,]+)× bilet bedeli$/,               '$1× ticket price'],
-  [/^(\d+)\/(\d+) bilet$/,                    '$1/$2 tickets'],
-  [/^Bugün (\d+)\/(\d+) bilet$/,              'Today $1/$2 tickets']
 );
 
 /* ── 35b · maç motoru canvas uyarıları (oyuncu adı korunur) ── */
@@ -4399,7 +4346,6 @@ Object.assign(window.I18N.en, {
   'EN İYİ DEĞER':'BEST VALUE',
   '🎒 Aktif slot · maçlarda yetenek bonusu aktif':'🎒 Active slot · skill bonus applies in matches',
   '📋 Detay & Kaptana Talep Gönder':'📋 Details & Send Request To Captain',
-  '🎯 BU KUPONU OYNA':'🎯 PLAY THIS COUPON',
   '⚽ Takım seç…':'⚽ Choose a team…',
   '🏆 Klasman seç…':'🏆 Choose a division…',
   '↕ daha eski sezonlar için kaydır':'↕ scroll for older seasons',
@@ -4531,7 +4477,6 @@ window.I18N_PATTERNS.en.push(
   [/^(.+?) Milli Takım$/,         m => _ic(m[1]) + ' National Team'],
   [/^(.+?) işlemi sadece transfer dönemlerinde yapılabilir$/,
     m => _ic(m[1]) + ' can only be done during transfer windows'],
-  [/^(.+?) başlamış maç kupondan çıkarıldı$/,  '$1 started matches removed from the coupon'],
   [/^(.+?) maç başladı — çıkar$/,              '$1 matches have started — remove them'],
   [/^(.+?) takımı şu an dolu$/,                m => _ic(m[1]) + ' is currently full'],
   [/^(.+?) milli takımıyla kazanılan kupalar$/, m => 'trophies won with the ' + _ic(m[1]) + ' national team'],
@@ -4610,8 +4555,6 @@ window.I18N_PATTERNS.en.push(
       return 'You finished ' + n + sf + '! The weekly tournament rewards have been credited to your account';
     }],
   // örnek/demo bildirim metni
-  [/^(.+?) maçı KAZANDI! (\d+) maçlık kupon tutturuldu — (.+?) ödül$/,
-    '$1 WON the match! A $2-match coupon came in — $3 reward'],
   [/^(.+?): "Maç sonrası nasıldın\?"$/,       '$1: "How did you feel after the match?"'],
   [/^İlk 11 tamamlanmadan kaydedilemez \((.*)$/, 'Cannot be saved before the starting XI is complete ($1']
 );
@@ -4824,7 +4767,6 @@ window.I18N_PATTERNS.en.push(
     'You sent a contract renewal request to captain $1.']
 );
 
-/* ── 45. dalga (2/2) · bildirimler, seviye, kupon, oylama ── */
 window.I18N_PATTERNS.en.push(
   // ── seviye / XP bildirimleri ──
   [/^Seviye (\d+)'a Yükseldin!$/,               'You Reached Level $1!'],
@@ -4834,10 +4776,6 @@ window.I18N_PATTERNS.en.push(
   [/^Tebrikler, (\d+)\. seviyeye ulaştın\.$/,   'Congratulations, you reached level $1.'],
   [/^Tebrikler! Maçtaki performansınla XP kazanarak (\d+)\. seviyeye yükseldin\.$/,
     'Congratulations! Your performance earned XP and took you to level $1.'],
-  // ── kupon / ödül ──
-  [/^🎉 Tebrikler! (.+?) bültenindeki kuponun (\d+)\/8 isabet ile kazandı\.$/,
-    '🎉 Congratulations! Your coupon in the $1 bulletin won with $2/8 correct.'],
-  [/^🎯 İsabet: (\d+)\/8 \(oran %(.+?)\)$/,     '🎯 Correct: $1/8 (odds $2%)'],
   [/^🎯 İsabet: (\d+)\/(\d+)$/,                 '🎯 Correct: $1/$2'],
   [/^💰 Ödül: (.+)$/,                           '💰 Reward: $1'],
   [/^💎 (.+?) elmas hesabına yansıdı\.$/,        '💎 $1 diamonds have been credited to your account.'],
@@ -5082,7 +5020,6 @@ Object.assign(window.I18N.en, {
   'Yarı':'Half',             // devre; yarı final değil (o "Yarı Final")
   '1. Yarı':'1st Half',
   '2. Yarı':'2nd Half',
-  // "2. SCRATCH" İngilizce değil
 });
 
 /* ─── Dalga 51 · Transfer sayfası + gelen kutusu transfer modalı ─── */
@@ -5231,7 +5168,6 @@ Object.assign(window.I18N.en, {
     [/^• Sezonluk Maaş: (.+?) \(4 taksit, gün 10\/20\/30\/40\)$/, '• Season Wage: $1 (4 instalments, days 10/20/30/40)'],
     [/^↳ Her taksit: (.+)$/,                                '↳ Each instalment: $1'],
     [/^• İmza Parası: (.+?) \(oyuncu elmas cüzdanına\)$/,    '• Signing Fee: $1 (to the player’s diamond wallet)'],
-    // ── toto / piyasa / yarış / kadro ──
     [/^📊 Havuz: (.+)$/,                                    '📊 Pool: $1'],
     [/^• Güncel piyasa değerin: (.+?) üzeri$/,              '• Current market value: over $1'],
     [/^Haftalık (.+?) yarışını (\d+)\. sırada tamamladın\.(.*)$/,
@@ -5318,13 +5254,6 @@ Object.assign(window.I18N.en, {
   );
 })();
 
-/* ─── Dalga 55 · tick-matches sunucu mesajları (sysInbox) ────────────
-   Kaynak: tick-matches index.ts — şampiyonluk/terfi/düşme, maaş borcu,
-   kasa uyarısı, federasyon seçimi, sezon liderleri, milli takım kadrosu,
-   maç sonu (sonuç, maçın adamı, kırmızı kart, sakatlık, maç geliri),
-   pazar yeri satışı, kaptanlık devri, yenileme kararı, yarış ödülü,
-   toto kuponu, turnuva kura/grup/tur/elenme. Supabase'e Türkçe yazılıyor;
-   gösterimde çevrildiği için eski mesajlar da İngilizce görünür. */
 Object.assign(window.I18N.en, {
   // ── başlıklar / gönderenler ──
   'Kasa Yetersiz — Maaşlar Ödenemiyor':'Insufficient Funds — Wages Cannot Be Paid',
@@ -5371,8 +5300,6 @@ Object.assign(window.I18N.en, {
   'Pazar yerindeki ilanın satıldı.':'Your marketplace listing has sold.',
   'Elmaslar cüzdanına yatırıldı.':'The diamonds have been paid into your wallet.',
   'Cüzdanına yatırıldı. İyi antrenmanlar!':'Paid into your wallet. Enjoy your training!',
-  'Bir dahaki bültende bol şans!':'Better luck with the next bulletin!',
-  'Ödülünü Eğlence → Toto → Kuponlarım sekmesindeki "ÖDÜLÜ AL" butonuyla cüzdanına aktar.':'Move your reward to your wallet with the "CLAIM REWARD" button in Entertainment → Toto → My Coupons.',
   'Final tek maç oynanır. Kadronu ve taktiğini hazırla.':'The final is a single match. Get your squad and tactics ready.',
   '• Aşama ödülü kulüp kasasına işlendi.':'• The stage prize was credited to the club treasury.',
   'Yeni sezonda tekrar!':'Again next season!',
@@ -5403,8 +5330,6 @@ Object.assign(window.I18N.en, {
     [/^Ürünün Satıldı — (.+)$/,                   m => 'Your Item Sold — ' + _ic(m[1])],
     [/^Kaptanlık Sende — (.+)$/,                  'You Are Now Captain — $1'],
     [/^(.+?) — #(\d+) Ödülün$/,                   m => _ic(m[1]) + ' — Your #' + m[2] + ' Reward'],
-    [/^Kuponun Yattı — (\d+) Maç$/,               'Your Coupon Lost — $1 Matches'],
-    [/^Kuponun Tuttu! — (.+)$/,                   'Your Coupon Won! — $1'],
     [/^(.+?) Rakibin Belli Oldu$/,                m => 'Your ' + _ic(m[1]) + ' Opponent Is Set'],
     [/^(.+?) Grubuna Kaldın — Rakiplerin$/,       'You Are in Group $1 — Your Opponents'],
     [/^FİNALDEYİZ! — (.+)$/,                      'WE ARE IN THE FINAL! — $1'],
@@ -5463,15 +5388,10 @@ Object.assign(window.I18N.en, {
       'You are the new captain of $1. Squad, tactics and treasury permissions are now your responsibility.'],
     [/^Kaptan (.+?) sözleşme yenileme talebini ONAYLADI\.$/, 'Captain $1 APPROVED your contract renewal request.'],
     [/^Kaptan (.+?) sözleşme yenileme talebini REDDETTİ\.$/, 'Captain $1 DECLINED your contract renewal request.'],
-    // ── yarış ödülü / toto ──
     [/^(.+?) haftası (.+?) yarışını #(\d+)\. sırada tamamladın\.$/,
       m => 'You finished #' + m[3] + ' in the ' + _ic(m[2]) + ' race for the week of ' + m[1] + '.'],
     [/^• Ödül: (.+)$/,                            '• Reward: $1'],
-    [/^(\d+) maçlık kuponun tutmadı\.$/,           'Your $1-match coupon lost.'],
-    [/^(\d+) maçlık kuponun kazandı\.$/,           'Your $1-match coupon won.'],
     [/^• Tutan ayak: (\d+)\/(\d+)$/,              '• Correct legs: $1/$2'],
-    [/^• Misli: (.+)$/,                           '• Stake: $1'],
-    [/^• Toplam oran: (.+)$/,                     '• Total odds: $1'],
     [/^• Kazanç: (.+)$/,                          '• Winnings: $1'],
     // ── turnuva ──
     [new RegExp('^Bu sezon ' + TRN + ' (.+?) turunda (.+?) ile eşleştin\\.$'),
@@ -5504,22 +5424,11 @@ window.I18N_PATTERNS.en.push(
   [/^Sv\.(\d+) → Sv\.(\d+)$/,           'Lv.$1 → Lv.$2']
 );
 
-/* ─── Dalga 57 · Yayın öncesi son tarama ─────────────────────────────
-   (1) TARİH/GÜN/AY: oyunda ~20 ayrı yerde Türkçe gün/ay dizileriyle
-       metin üretiliyor ("12 Eylül 2026 · Cuma"). Tek tek desen yazmak
-       yerine: düğüm yalnızca tarih parçalarından oluşuyorsa (gün/ay adı
-       + rakam + ayraç) her parçayı çeviren genel bir kural.
-   (2) Toto / Kuponlarım / paylaşılan kupon kartı
-   (3) CSC Media otomatik paylaşım metinleri
-   (4) Taramada çıkan kalan arayüz metinleri                        */
 Object.assign(window.I18N.en, {
-  // ── toto bağlamı: bu anahtarlar oyunda YALNIZCA kupon ekranlarında geçiyor ──
   'Olası':'Potential',
-  // ── toto sekmeleri / butonları ──
   
   'İSTATİSTİK':'STATISTICS',
   
-  'Oran':'Odds',
   'KAZANDI':'WON',
   'KAYBETTİ':'LOST',
   'DEVAM EDİYOR':'IN PROGRESS',
@@ -5566,22 +5475,12 @@ Object.assign(window.I18N.en, {
     [/^(\d{2})\.(\d{2})\.(\d{4})$/,                   '$1/$2/$3'],
     [/^(\d{2})\.(\d{2})\.(\d{4}) (\d{1,2}:\d{2})$/,   '$1/$2/$3 $4'],
 
-    // ── (2) Kuponlarım / paylaşılan kupon kartı ──
-    [/^([\d.,]+) € misli$/,                           '$1 € stake'],
-    [/^(\d+)\/(\d+) tuttu · (\d+) maç bekliyor$/,
-      m => m[1] + '/' + m[2] + ' correct · ' + m[3] + ' match' + (m[3] === '1' ? '' : 'es') + ' pending'],
     [/^(\d+) Gol$/,                                   m => m[1] + ' Goal' + (m[1] === '1' ? '' : 's')],
     [/^(\d+) Asist$/,                                 m => m[1] + ' Assist' + (m[1] === '1' ? '' : 's')],
     [/^Serbest · (.+)$/,                              'Free · $1'],
     [/^(.+?) · Seviye$/,                              m => _ic(m[1]) + ' · Level'],
 
     // ── (3) CSC Media otomatik paylaşım metinleri ──
-    [/^🏆 Toto kuponum tuttu! (\d+) maç, (.+?) oran, (.+?) kazanç\.$/,
-      '🏆 My Toto coupon won! $1 matches, $2 odds, $3 winnings.'],
-    [/^😤 (\d+) maçlık kuponum (\d+)\/(\d+) ile yattı\.$/,
-      '😤 My $1-match coupon lost with $2/$3 correct.'],
-    [/^🎯 Toto kuponum oynanıyor — (\d+) maç, (.+?) oran\.$/,
-      '🎯 My Toto coupon is live — $1 matches, $2 odds.'],
 
     // ── (4) kalan arayüz ──
     [/^(.+?)'e yükseldin$/,                           m => 'Promoted to ' + _ic(m[1])],
@@ -5606,10 +5505,6 @@ window.I18N_PATTERNS.en.push(
   [/^(.+?) turu geçti$/,               m => _ic(m[1]) + ' advanced']
 );
 
-/* ── 59. dalga · CSC Media kupon kartı, Toto kuponlarım, göreli zaman ───
-   Kullanıcı bildirimi (20 Eylül): paylaşılan kuponda tarih/isabet Türkçe,
-   ülke adları Türkçe, "N maç bekliyor / oynanıyor" çevrilmiyor,
-   "1g" göreli zaman Türkçe, "· Kademe 4" çevrilmiyor. */
 
 /* "A – B" düğümünde takım/ülke adını çevirir; baştaki-sondaki sayı,
    işaret ve boşlukları olduğu gibi bırakır ("1 Azerbaycan" → "1 Azerbaijan"). */
@@ -5632,15 +5527,7 @@ I18N_PATTERNS.en.push(
   /* lig başlığı: "4. Lig · Kademe 4" ikinci düğümü */
   [/^· Kademe (\d+)$/, '· Tier $1'],
 
-  /* paylaşılan kupon üst satırı: "18 Eyl · İsabet 4/5" */
-  [/^(.+?) · İsabet (\d+)\/(\d+)$/, m => _ic(m[1]) + ' · Correct ' + m[2] + '/' + m[3]],
-  /* "18 Eyl · 0/0 tuttu · 5 maç bekliyor" */
-  [/^(.+?) · (\d+)\/(\d+) tuttu · (\d+) maç bekliyor$/,
-    m => _ic(m[1]) + ' · ' + m[2] + '/' + m[3] + ' correct · ' + m[4] + ' matches pending'],
 
-  /* kupon özeti: "#12 · 11:48 · 0/0 · 5 maç bekliyor" ve "0/0 · 5 maç bekliyor" */
-  [/^(.*\d) · (\d+) maç bekliyor$/,        '$1 · $2 matches pending'],
-  [/^(.*\d) · 🔴 (\d+) maç oynanıyor$/,    '$1 · 🔴 $2 matches in play'],
 
   /* eşleşme satırları: "Norveç – İngiltere", "1 Azerbaycan–Hollanda 1-2",
      " Azerbaycan–Hollanda · " — iki tarafı ayrı ayrı çevir. */
@@ -5675,8 +5562,6 @@ Object.assign(window.I18N.en, {
     'to start with. Your team facility (Performance Centre) adds',
   '. Yani toplamda':'. So in total',
 
-  /* Toto bülten alt notu */
-  "%41,5'i":'%41,5'
 });
 
 I18N_PATTERNS.en.unshift(
@@ -5933,7 +5818,6 @@ Object.assign(window.I18N.en, {
   'Sunucuya ulaşılamadı, antrenman toplanmadı. Biraz sonra tekrar dene.':'Could not reach the server, training was not collected. Please try again shortly.'
 });
 
-/* 570 — Toto İstatistik */
 Object.assign(window.I18N.en, {
   "Son 3 gün": "Last 3 days",
   "Net sonuç": "Net result",
@@ -6207,7 +6091,6 @@ Object.assign(window.I18N.en, {
   "Yetersiz": "Insufficient",
   "Maç gelir fişi": "Match revenue receipt",
   "Lig ödülü": "League prize",
-  "Toto kuponu": "Toto coupon",
   "Kazandı": "Won",
   "Pazar satış fişi": "Market sale receipt",
   "Satıldı": "Sold",
@@ -6537,7 +6420,6 @@ Object.assign(window.I18N.en, {
   "Özel plan": "Custom plan"
 });
 
-/* ─── 588 · Serbest oyuncu · toto istatistik · milli ceza ─── */
 Object.assign(window.I18N.en, {
   "Eski takımı": "Former club",
   "Tüm zamanlar": "All time",
@@ -6711,14 +6593,12 @@ Object.assign(window.I18N.en, {
 Object.assign(window.I18N.en, {
   "Harcama": "Spending",
   "İmza parası": "Signing bonus",
-  "Toto ödülü": "Toto winnings",
   "Başlangıç bakiyesi": "Starting balance",
   "Mağaza alımı": "Shop purchase",
   "Mağaza iadesi": "Shop refund",
   "Pazar yeri alımı": "Marketplace purchase",
   "Pazar yeri iadesi": "Marketplace refund",
   "Pazar yeri satışı": "Marketplace sale",
-  "Toto kuponu iadesi": "Toto coupon refund",
   "Mevki değişimi": "Position change",
   "Mevki değişimi iadesi": "Position change refund",
   "Takım satın alma": "Team purchase",
@@ -6726,9 +6606,6 @@ Object.assign(window.I18N.en, {
   "Takım satın alma iadesi": "Team purchase refund",
   "Takım iadesi": "Team refund",
   "Haftalık yarış ödülü": "Weekly race prize",
-  "Kazı kazan ödülü": "Scratch card prize",
-  "Kazı kazan bileti": "Scratch card",
-  "Kazı kazan iadesi": "Scratch card refund",
   "Hareketler yükleniyor…": "Loading transactions…",
   "Hareketler yüklenemedi": "Could not load transactions"
 });
@@ -7083,7 +6960,6 @@ Object.assign(window.I18N.en, {
   "Her ülkede kademeli ligler var; ilk 4 üst lige çıkar, son 4 düşer. Gol, asist ve reyting listelerinde **ülkenin en iyisi** ol.": "Every country has tiered leagues: the top 4 go up, the bottom 4 go down. Be **your country’s best** in the goals, assists and rating charts.",
   "Süper Lig'in ilk 6'sı Championship, Elite ve Convergence'ta yarışır. Gol ve asist listelerinde **Avrupa'nın en iyisi** ol.": "The Super League’s top 6 compete in the Championship, Elite and Convergence. Be **Europe’s best** in the goals and assists charts.",
   "Uyruğunun en iyileri arasına gir, **milli takıma** seçil ve EURO Cup'ta 32 ülke arasında **ülkeni** temsil et.": "Get among the best of your nationality, earn a **national team** call-up and represent **your country** among 32 nations at the EURO Cup.",
-  "Oyundaki maçlara tahmin yap, Kazı Kazan'da şansını dene. İkisi de yalnızca oyunda kazandığın **euro** ile oynanır.": "Predict in-game matches and try your luck with the Scratch Card. Both are played only with **euros** you earn in the game.",
   "Oyunun sosyal ağı. Paylaşım yap, oyuncuları takip et; takım ya da futbolcu ararken buradan **duyur**.": "The game’s social network. Post, follow players and **announce** here when you’re looking for a team or a player.",
   "Oyuna girmediğin **22. günde** ve sonra her **10 günde** bir eşyalarından biri geri alınır ve mağazaya döner. Önce dolabındaki en değersiz eşyan, en son da takılı en değerli eşyan alınır.": "On your **22nd day** away and every **10 days** after that, one of your items is taken back and returned to the shop. Your least valuable item in the wardrobe goes first, your most valuable equipped item goes last.",
   "Takımdaysan maçlara çıkmaya devam edersin ama **maaş alamazsın**; maaşın takım kasasından düşer ve yanar.": "If you are in a team you keep playing in matches but you **receive no salary**; your salary is deducted from the team treasury and is lost.",
