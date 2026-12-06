@@ -9397,3 +9397,5 @@ Object.assign(window.I18N.ru, {"Çeyrek final": "Четвертьфинал", "Y
 window.I18N_PATTERNS.ru.push([/^• Elmas ödülü: (.+)$/, "• Награда алмазами: $1"]);
 // 1180 — kiralık oyuncuyu geri gönder
 Object.assign(window.I18N.ru, {"Geri Gönder": "Вернуть", "Oyuncuyu Geri Gönder": "Вернуть игрока", "Kiralık erken biter, oyuncu asıl takımına döner.": "Аренда заканчивается досрочно, игрок возвращается в свой клуб.", "Yerine yeni bir oyuncu gelecek.": "На его место придёт новый игрок."});
+// 1186 — maç önizleme (2 dk bekleme) yeni tasarım
+Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otomatik başlayacak": "Начнётся автоматически"});

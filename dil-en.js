@@ -9756,3 +9756,5 @@ Object.assign(window.I18N.en, {"Çeyrek final": "Quarter-final", "Yarı final": 
 window.I18N_PATTERNS.en.push([/^• Elmas ödülü: (.+)$/, "• Diamond prize: $1"]);
 // 1180 — kiralık oyuncuyu geri gönder
 Object.assign(window.I18N.en, {"Geri Gönder": "Send Back", "Oyuncuyu Geri Gönder": "Send Player Back", "Kiralık erken biter, oyuncu asıl takımına döner.": "The loan ends early and the player returns to his parent club.", "Yerine yeni bir oyuncu gelecek.": "A new player will take their place."});
+// 1186 — maç önizleme (2 dk bekleme) yeni tasarım
+Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik başlayacak": "Starts automatically"});

@@ -9368,3 +9368,5 @@ Object.assign(window.I18N.es, {"Çeyrek final": "Cuartos de final", "Yarı final
 window.I18N_PATTERNS.es.push([/^• Elmas ödülü: (.+)$/, "• Premio en diamantes: $1"]);
 // 1180 — kiralık oyuncuyu geri gönder
 Object.assign(window.I18N.es, {"Geri Gönder": "Devolver", "Oyuncuyu Geri Gönder": "Devolver jugador", "Kiralık erken biter, oyuncu asıl takımına döner.": "La cesión termina antes de tiempo y el jugador vuelve a su club de origen.", "Yerine yeni bir oyuncu gelecek.": "Un nuevo jugador ocupará su lugar."});
+// 1186 — maç önizleme (2 dk bekleme) yeni tasarım
+Object.assign(window.I18N.es, {"Karşılaştırma": "Comparación", "Otomatik başlayacak": "Empieza automáticamente"});
