@@ -9352,3 +9352,5 @@ window.I18N_PATTERNS.pt.unshift(
 /* 1168 — Ödül Sistemi: takım elması */
 Object.assign(window.I18N.pt, {"Çeyrek final": "Quartas de final", "Yarı final": "Semifinal", "Şampiyon toplamı": "Total do campeão", "Lig Sezon Sonu Sıralama Ödülü": "Prêmio de classificação de fim de temporada", "Elmas ödülleri, son 7 günde oyuna girmiş gerçek kaptanı olan takımların kasasına yatar.": "Os prêmios em diamantes vão para o caixa das equipes cujo capitão real entrou nos últimos 7 dias."});
 window.I18N_PATTERNS.pt.push([/^• Elmas ödülü: (.+)$/, "• Prêmio em diamantes: $1"]);
+// 1180 — kiralık oyuncuyu geri gönder
+Object.assign(window.I18N.pt, {"Geri Gönder": "Devolver", "Oyuncuyu Geri Gönder": "Devolver jogador", "Kiralık erken biter, oyuncu asıl takımına döner.": "O empréstimo termina antes do prazo e o jogador volta ao clube de origem.", "Yerine yeni bir oyuncu gelecek.": "Um novo jogador ocupará o seu lugar."});

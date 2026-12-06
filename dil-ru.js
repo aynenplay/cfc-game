@@ -9395,3 +9395,5 @@ window.I18N_PATTERNS.ru.unshift(
 /* 1168 — Ödül Sistemi: takım elması */
 Object.assign(window.I18N.ru, {"Çeyrek final": "Четвертьфинал", "Yarı final": "Полуфинал", "Şampiyon toplamı": "Итого у чемпиона", "Lig Sezon Sonu Sıralama Ödülü": "Награда за место по итогам сезона", "Elmas ödülleri, son 7 günde oyuna girmiş gerçek kaptanı olan takımların kasasına yatar.": "Награды алмазами получают в кассу команды, чей настоящий капитан заходил в игру за последние 7 дней."});
 window.I18N_PATTERNS.ru.push([/^• Elmas ödülü: (.+)$/, "• Награда алмазами: $1"]);
+// 1180 — kiralık oyuncuyu geri gönder
+Object.assign(window.I18N.ru, {"Geri Gönder": "Вернуть", "Oyuncuyu Geri Gönder": "Вернуть игрока", "Kiralık erken biter, oyuncu asıl takımına döner.": "Аренда заканчивается досрочно, игрок возвращается в свой клуб.", "Yerine yeni bir oyuncu gelecek.": "На его место придёт новый игрок."});
