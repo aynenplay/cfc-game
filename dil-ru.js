@@ -9399,3 +9399,11 @@ window.I18N_PATTERNS.ru.push([/^• Elmas ödülü: (.+)$/, "• Награда 
 Object.assign(window.I18N.ru, {"Geri Gönder": "Вернуть", "Oyuncuyu Geri Gönder": "Вернуть игрока", "Kiralık erken biter, oyuncu asıl takımına döner.": "Аренда заканчивается досрочно, игрок возвращается в свой клуб.", "Yerine yeni bir oyuncu gelecek.": "На его место придёт новый игрок."});
 // 1186 — maç önizleme (2 dk bekleme) yeni tasarım
 Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otomatik başlayacak": "Начнётся автоматически"});
+
+/* 1187 — kart cezası turnuvaya özel: kadro rozeti ve oyuncu ayrıntısı */
+(function () {
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.ru; if (!P) return;
+  var KA = {"Lig": "Лига", "Ulusal Kupa": "National Cup"}, NE = {"Kırmızı kart cezası": "Дисквалификация за красную карточку", "4 sarı kart cezası": "Дисквалификация за 4 жёлтые карточки"};
+  P.unshift([/^(🟨|🟥) (Lig|Championship|Elite|Convergence|Ulusal Kupa) · (\d+) maç$/, function (m) { return m[1] + ' ' + (KA[m[2]] || m[2]) + ' · ' + m[3] + ' ' + (function(n){var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'матч' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'матча' : 'матчей';})(Number(m[3])); }],
+            [/^(Kırmızı kart cezası|4 sarı kart cezası) · (Lig|Championship|Elite|Convergence|Ulusal Kupa)$/, function (m) { return NE[m[1]] + ' · ' + (KA[m[2]] || m[2]); }]);
+})();

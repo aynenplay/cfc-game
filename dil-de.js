@@ -7759,3 +7759,11 @@ window.I18N_PATTERNS.de.push([/^• Elmas ödülü: (.+)$/, "• Diamantenprämi
 Object.assign(window.I18N.de, {"Geri Gönder": "Zurückschicken", "Oyuncuyu Geri Gönder": "Spieler zurückschicken", "Kiralık erken biter, oyuncu asıl takımına döner.": "Die Leihe endet vorzeitig, der Spieler kehrt zu seinem Stammverein zurück.", "Yerine yeni bir oyuncu gelecek.": "Ein neuer Spieler rückt nach."});
 // 1186 — maç önizleme (2 dk bekleme) yeni tasarım
 Object.assign(window.I18N.de, {"Karşılaştırma": "Vergleich", "Otomatik başlayacak": "Startet automatisch"});
+
+/* 1187 — kart cezası turnuvaya özel: kadro rozeti ve oyuncu ayrıntısı */
+(function () {
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.de; if (!P) return;
+  var KA = {"Lig": "Liga", "Ulusal Kupa": "National Cup"}, NE = {"Kırmızı kart cezası": "Rotsperre", "4 sarı kart cezası": "Gelbsperre (4 Gelbe)"};
+  P.unshift([/^(🟨|🟥) (Lig|Championship|Elite|Convergence|Ulusal Kupa) · (\d+) maç$/, function (m) { return m[1] + ' ' + (KA[m[2]] || m[2]) + ' · ' + m[3] + (m[3] === '1' ? ' Spiel' : ' Spiele'); }],
+            [/^(Kırmızı kart cezası|4 sarı kart cezası) · (Lig|Championship|Elite|Convergence|Ulusal Kupa)$/, function (m) { return NE[m[1]] + ' · ' + (KA[m[2]] || m[2]); }]);
+})();
