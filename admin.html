@@ -9043,13 +9043,13 @@ function thKart(h) {
   let sonuc = '';
   if (son) {
     const ad = { GK: 'KL', DEF: 'DF', MID: 'OS', FWD: 'FW' };
-    const uyari = !son.adet;
-    sonuc = `<div class="th-sonuc${uyari ? ' uyari' : ''}"><div class="bas">${uyari ? TH_IK.uyari : TH_IK.ok}${son.adet ? `${son.adet} antrenman · ${son.enerji} enerji` : uEsc(son.hata || 'Antrenman yapılamadı')}<span>${son.saat}</span></div>`
-      + (son.adet ? `<div class="rk">${gr.concat(Object.keys(son.say).filter(k => !gr.includes(k))).filter(k => son.say[k]).map(k => `<span class="th-cip">${ad[k]} ${son.say[k]}</span>`).join('')}<span class="th-cip">+${thTR(son.xp)} XP</span><span class="th-cip">−€${thTR(son.euro)}</span>${son.hata && son.hata !== TH_HATA.yetersiz_enerji ? `<span class="th-cip kir">${uEsc(son.hata)}</span>` : ''}</div>` : '')
+    const uyari = !son.adet && !son.toplanan;
+    sonuc = `<div class="th-sonuc${uyari ? ' uyari' : ''}"><div class="bas">${uyari ? TH_IK.uyari : TH_IK.ok}${son.adet ? `${son.adet} antrenman · ${son.enerji} enerji` : son.toplanan ? `${son.toplanan} antrenman toplandı` : uEsc(son.hata || 'Antrenman yapılamadı')}<span>${son.saat}</span></div>`
+      + (son.adet || son.toplanan ? `<div class="rk">${son.toplanan && son.adet ? `<span class="th-cip">${son.toplanan} toplandı</span>` : ''}${gr.concat(Object.keys(son.say).filter(k => !gr.includes(k))).filter(k => son.say[k]).map(k => `<span class="th-cip">${ad[k]} ${son.say[k]}</span>`).join('')}${son.xp ? `<span class="th-cip">+${thTR(son.xp)} XP</span>` : ''}${son.euro ? `<span class="th-cip">−€${thTR(son.euro)}</span>` : ''}${son.hata && son.hata !== TH_HATA.yetersiz_enerji ? `<span class="th-cip kir">${uEsc(son.hata)}</span>` : ''}</div>` : '')
       + '</div>';
   }
   const alt = is
-    ? `<div class="th-surer"><div class="bas">Antrenman yapılıyor<span>${is.n} / ${is.top}</span></div><div class="th-cubuk"><i style="width:${is.top ? is.n / is.top * 100 : 0}%"></i></div></div>`
+    ? `<div class="th-surer"><div class="bas">${is.topla ? 'Bekleyen antrenmanlar toplanıyor' : 'Antrenman yapılıyor'}<span>${is.topla ? '' : is.n + ' / ' + is.top}</span></div><div class="th-cubuk"><i style="width:${is.top ? is.n / is.top * 100 : 0}%"></i></div></div>`
     : `<div class="th-alt"><div class="th-ozel"><input id="thE_${id}" type="number" min="1" inputmode="numeric" placeholder="Enerji" onkeydown="if(event.key==='Enter')thCalis('${id}',false)"><button class="th-b" onclick="thCalis('${id}',false)">Kullan</button></div>
         <button class="th-b yesil" onclick="thCalis('${id}',true)">${TH_IK.sim}Tüm Enerjiyi Kullan</button></div>`;
   return `<div class="th-kart" id="thK_${id}">
@@ -9080,9 +9080,15 @@ async function thCalis(id, tumu) {
   }
   const top = Math.floor(hedef / sure), gr = thGruplar(h);
   const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-  if (!top) { TH.son[id] = { adet: 0, hata: 'Enerji yetmiyor (' + sure + ' dk antrenman ' + sure + ' enerji)', saat: saat(), say: {} }; thKartYenile(id); return; }
-  const son = { adet: 0, enerji: 0, euro: 0, xp: 0, say: {}, sv0: h.sv, hata: null, saat: '' };
-  TH.is[id] = { n: 0, top }; delete TH.son[id]; thKartYenile(id);
+  const son = { adet: 0, enerji: 0, euro: 0, xp: 0, say: {}, sv0: h.sv, hata: null, saat: '', toplanan: 0 };
+  // 1189 — süresi bitmiş ama toplanmamış antrenmanlar önce toplanır (tesis yuvalarını boşaltır)
+  TH.is[id] = { n: 0, top, topla: true }; delete TH.son[id]; thKartYenile(id);
+  try {
+    const t = await fbRpc('admin_test_topla', { p_uid: id });
+    if (t && t.ok) { son.toplanan = thN(t.adet); son.xp += thN(t.xp); if (t.sv != null) h.sv = t.sv; h.bugun = thN(h.bugun) + son.toplanan; h.hafta = thN(h.hafta) + son.toplanan; }
+  } catch (e) {}
+  if (!top) { delete TH.is[id]; TH.son[id] = Object.assign(son, { hata: son.toplanan ? null : 'Enerji yetmiyor (' + sure + ' dk antrenman ' + sure + ' enerji)', saat: saat() }); thKartYenile(id); return; }
+  TH.is[id] = { n: 0, top }; thKartYenile(id);
   for (let i = 0; i < top; i++) {
     const g = gr[i % gr.length];
     let r = null;
