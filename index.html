@@ -26609,8 +26609,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.ecd17183.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.ecd17183.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.7b96e0c5.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.7b96e0c5.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -30026,6 +30026,7 @@ function _dzYuzHtml(p, benMi) {
 }
 // Kondisyon çubuğu — yalnızca oyuncuda kondisyon verisi varsa
 function _dzKondisyon(p) {
+  try { const c = (typeof window.mzCanliKd === 'function') ? window.mzCanliKd(p) : null; if (c != null) return c; } catch (e) {}   // 1197 — canlı maçtaki oyuncu: maç içi kondisyon
   const s = p && p.stamina;
   return (typeof s === 'number' && isFinite(s)) ? Math.max(0, Math.min(100, Math.round(s))) : null;
 }
@@ -30036,11 +30037,62 @@ function _dzKdSeg(k, sinif) {
   const r = k >= 70 ? '#46d17a' : k >= 50 ? '#ffd166' : '#ff5a5a';
   return `<div class="${sinif} dz-kdz" style="color:${r}"><svg viewBox="0 0 10 14"><path d="M6.2 0.6L1 8h3.4l-0.9 5.4L9 5.6H5.4z" fill="currentColor"/></svg><span><i style="width:${k}%;background:${r}"></i></span></div>`;
 }
+// 1197 — Takımım / Milli Takım diziliş kartlarında güncel kondisyon: görünen kartların çubuğu yerinde tazelenir
+//   (kart yeniden çizilmez; sürükleme, baloncuk bozulmaz). Toparlanma saatle, canlı maçtaki oyuncu maç dakikasıyla işler.
+function _dzKdYaz(kart, p, sinif) {
+  if (!kart || !p) return;
+  try { if (p._kd && typeof konSimdiC === 'function') p.stamina = konSimdiC(p._kd); } catch (e) {}
+  const k = _dzKondisyon(p);
+  const el = kart.querySelector('.' + sinif), i = el && el.querySelector('i');
+  if (el && i && k != null && i.style.width === k + '%') return;
+  if (!el && k == null) return;
+  const yeni = _dzKdSeg(k, sinif);
+  if (el) { if (yeni) el.outerHTML = yeni; else el.remove(); return; }
+  const ev = kart.querySelector('.fpn-circle') || kart;
+  ev.insertAdjacentHTML('beforeend', yeni);
+}
+function _dzKdTazele() {
+  try {
+    const gor = (el) => !!(el && el.offsetParent !== null);
+    [['pitchPlayers', 'benchList', 'bench_', () => (typeof benchPlayers !== 'undefined' ? benchPlayers : null)],
+     ['nt-pitchPlayers', 'nt-benchList', 'nt-bench_', () => (typeof _ntCurrentSubs !== 'undefined' ? _ntCurrentSubs : null)]].forEach(([sa, ye, on, liste]) => {
+      const S = document.getElementById(sa);
+      if (gor(S)) S.querySelectorAll('.fpn').forEach(n => { if (n._moP) _dzKdYaz(n, n._moP, 'fpn-kd'); });
+      const Y = document.getElementById(ye), L = liste();
+      if (gor(Y) && Array.isArray(L)) Y.querySelectorAll('.bench-card').forEach(c => {
+        const id = String(c.id || '');
+        if (id.indexOf(on) !== 0) return;
+        const p = L[parseInt(id.slice(on.length), 10)];
+        if (p) _dzKdYaz(c, p, 'bench-card-kd');
+      });
+    });
+  } catch (e) {}
+}
+setInterval(() => { if (!document.hidden) _dzKdTazele(); }, 10000);
 // ═══ 891 · MEVKİ OVR BALONCUĞU — diziliş kartına tek dokunuş (Takımım, Milli Takım, canlı maç) ═══
 //   Kartın hemen üstünde küçük bilgi baloncuğu: oyuncunun 4 hat değeri (oyuncu sayfasındaki 4 hatla aynı hesap).
 //   Üstte yer yoksa kartın altında açılır. Başka yere dokununca, sayfa kayınca ya da aynı karta yeniden dokununca kapanır.
 let _moSon = 0, _moAcilis = 0, _moKart = null, _moAnah = '', _moKapanan = '', _moKapandi = 0;
 const _MO_GRUP = [['GK', 'Kaleci'], ['DEF', 'Defans'], ['MID', 'Orta Saha'], ['FWD', 'Forvet']];
+// 1197 — baloncuğun üst şeridi: kullandığı ayak (Sağ / Sol / Çift) + aktif 3 rozet (boş yuva "–"; genişlik hep 3 yuvalık)
+const _MO_AYK = { tr: ['Sağ', 'Sol', 'Çift'], en: ['Right', 'Left', 'Both'], de: ['Rechts', 'Links', 'Beide'], es: ['Diestro', 'Zurdo', 'Ambos'],
+  fr: ['Droit', 'Gauche', 'Ambi'], it: ['Destro', 'Sinistro', 'Ambi'], pt: ['Destro', 'Canhoto', 'Ambos'], ru: ['Правая', 'Левая', 'Обе'] };
+function _moUst(p) {
+  try {
+    const E = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const k = (typeof aykKod === 'function') ? aykKod(p) : null;
+    let dl = 'tr'; try { dl = (typeof i18nLang === 'function' && i18nLang()) || 'tr'; } catch (e) {}
+    const ad = _MO_AYK[dl] || _MO_AYK.en;
+    const yazi = k === 'R' ? ad[0] : k === 'L' ? ad[1] : k === 'B' ? ad[2] : '–';
+    const ayk = `<span class="mo-ayk">${(typeof aykCift === 'function') ? aykCift(k || '') : ''}<b data-noi18n>${yazi}</b></span>`;
+    const oy = (typeof glOy === 'function') ? glOy(p) : [];
+    const rz = [0, 1, 2].map(i => {
+      const c = oy[i], u = c && typeof GL_OY_IMG !== 'undefined' && GL_OY_IMG[c];
+      return u ? `<img src="${u}" data-ad="${E((typeof GL_OY !== 'undefined' && GL_OY[c] && GL_OY[c].ad) || '')}" alt="" draggable="false">` : '<i class="mo-bos">–</i>';
+    }).join('');
+    return `<div class="mo-ust">${ayk}<div class="mo-rz">${rz}</div></div>`;
+  } catch (e) { return ''; }
+}
 function moAc(p, slotSub, own, kart) {
   if (!p) return;
   const t0 = Date.now();
@@ -30065,6 +30117,14 @@ function moAc(p, slotSub, own, kart) {
     document.addEventListener('mousedown', kapat, true);
     document.addEventListener('scroll', kapat, true);
     window.addEventListener('resize', kapat);
+    b.addEventListener('click', (e) => {                              // 1197 — rozete dokununca adı (1,6 sn)
+      const im = e.target && e.target.closest ? e.target.closest('.mo-rz img') : null;
+      if (!im) return;
+      e.stopPropagation();
+      const a = b.querySelector('.mo-ad'); if (!a) return;
+      a.textContent = im.getAttribute('data-ad') || '';
+      a.classList.add('acik'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('acik'), 1600);
+    });
   }
   const alt = own || ((typeof subPosOf === 'function') ? subPosOf(p) : 'CM');
   const anaG = (typeof subPosGroupOf === 'function') ? subPosGroupOf(alt) : 'MID';
@@ -30074,7 +30134,7 @@ function moAc(p, slotSub, own, kart) {
     v = Math.max(1, Math.min(99, Math.round(v) || 1));
     return `<div class="mo-sat mo-${g}${g === anaG ? ' ana' : ''}"><span>${et}</span><span><i class="mo-cb"><b style="width:${v}%"></b></i></span><span>${v}</span></div>`;
   }).join('');
-  b.innerHTML = `<div class="mo-tb">${sat}</div><i class="mo-ok"></i>`;
+  b.innerHTML = `${_moUst(p)}<div class="mo-tb">${sat}</div><i class="mo-ok"></i><div class="mo-ad"></div>`;
   _moKart = kart || null; _moAnah = anah; _moAcilis = Date.now();
   b.classList.remove('alt');
   b.style.visibility = 'hidden';
@@ -34322,8 +34382,61 @@ function planYaz(hedef, kaynak) {
     const stF = Math.max(0.75, Math.min(1.25, 1 / fit));
     const dy = Number(p.abilities && p.abilities.MID && p.abilities.MID.dayanikli);
     const dyF = Math.max(0.8, Math.min(1.2, 1 - ((isFinite(dy) ? dy : 50) - 50) / 245));
-    return Math.max(0, Math.min(100, Math.round(k0 - 28 * (dk / 90) * stF * dyF)));
+    const otF = p.ot === 'tempo' ? 1.2 : 1;                             // 1197 — oyun tarzı (sunucu _ot(p).kd ile aynı)
+    return Math.max(0, Math.min(100, Math.round(k0 - 28 * (dk / 90) * stF * dyF * otF)));
   }
+
+  // 1197 — Takımım / Milli Takım kartları için: oyuncu bu canlı maçtaysa maç içi kondisyonu.
+  //   Maç bitince sunucunun yazdığı değer gelene kadar son değer (saatle toparlanarak) gösterilir.
+  const _mzKdSon = {};
+  function mzCanliKd(r) {
+    if (!r || r.id == null) return null;
+    let surer = false;
+    try {
+      if (typeof MS !== 'undefined' && MS && MS.match_key && MS._matchStartedAt && Date.now() - MS._matchStartedAt < 3 * 3600000) {
+        const T = takim(), tf = taraf();
+        if (T) {
+          let p = (T.players || []).find(x => x && x.id != null && x.id === r.id), o = null;
+          if (p) o = { ev: mzOlay(p, tf) };
+          else {
+            p = (T.benchPlayers || []).find(x => x && x.id != null && x.id === r.id);
+            if (p) { const c = mzCikanlar(tf).get(p.num); o = { yedek: true, cikti: c != null ? c : null, ev: mzOlay(p, tf) }; }
+          }
+          const k = (p && o) ? mzKd(p, o) : null;
+          if (k != null) {
+            surer = !MS.finished;
+            const s = _mzKdSon[r.id] || (_mzKdSon[r.id] = { bas: MS._matchStartedAt });
+            if (s.bas !== MS._matchStartedAt) { s.bas = MS._matchStartedAt; s.canli = 0; }
+            s.k = k;
+            if (surer) s.canli = Date.now();
+          }
+        }
+      }
+    } catch (e) {}
+    const s = _mzKdSon[r.id];
+    if (!s || s.k == null) return null;
+    if (surer) return s.k;
+    const son = s.canli || s.bas;
+    if (r._kd && r._kd.at >= son - 30000) { delete _mzKdSon[r.id]; return null; }   // sunucunun maç sonu değeri gelmiş
+    try { return (typeof konSimdiC === 'function') ? konSimdiC({ k: s.k, at: son, hiz: (r._kd && r._kd.hiz) || 3 }) : s.k; } catch (e) { return s.k; }
+  }
+  window.mzCanliKd = mzCanliKd;
+
+  // 1197 — canlı Diziliş: kartlardaki kondisyon her maç dakikasında tazelenir (sürüklerken / baloncuk açıkken beklenir)
+  let _mzKdDk = -1;
+  setInterval(() => {
+    try {
+      if (document.hidden || D || typeof MS === 'undefined' || !MS || !MS.match_key) return;
+      const kok = document.getElementById('tacSub-lineup'), oyEl = document.getElementById('mzOy');
+      if (!kok || kok.offsetParent === null || !oyEl || !oyEl.children.length) return;
+      if (typeof _msCanControlTactics === 'function' && !_msCanControlTactics()) return;
+      const mb = document.getElementById('moBal'); if (mb && mb.classList.contains('acik')) return;
+      const dk = Math.floor((MS._displayMin || MS.minute) || 0);
+      if (dk === _mzKdDk) return;
+      _mzKdDk = dk;
+      mzSahaCiz(); mzYedekCiz();
+    } catch (e) {}
+  }, 3000);
   function kartIc(p, o) {
     const r = mzKayit(p) || {};
     const q = { ...r, ...p, avatar_id: r.avatar_id || p.avatar_id, nation: p.nation || r.nation };
@@ -35809,6 +35922,20 @@ async function _sfSozlesmeGonder() {
 .mo-ok{position:absolute;left:var(--ox,50%);bottom:-6px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:#161a22;
   border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
 .mo.alt .mo-ok{bottom:auto;top:-6px;background:#202631;border:0;border-left:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(255,255,255,.16)}
+/* 1197 — üst şerit: ayak + 3 rozet yuvası (boş "–"); değerler sağa hizalı */
+.mo .mo-tb{width:100%}
+.mo .mo-sat > span:nth-child(2),.mo .mo-sat > span:last-child{width:1px}
+.mo-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 5px;margin:0 0 3px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mo-ayk{display:inline-flex;align-items:center;gap:3px;font:800 11.5px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;color:#e8eef5;white-space:nowrap}
+.mo-ayk .ayk-c{width:17px;height:14px;flex:none}
+.mo-ayk b{display:inline-block;min-width:24px}
+.mo-rz{display:flex;align-items:center;gap:2px}
+.mo-rz img{display:block;width:22px;height:22px;object-fit:contain;cursor:pointer}
+.mo-bos{display:flex;align-items:center;justify-content:center;width:22px;height:22px;font:800 14px/1 'Barlow Condensed',sans-serif;font-style:normal;color:rgba(255,255,255,.28)}
+.mo-ad{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 8px;border-radius:8px;background:#0d1117;border:1px solid rgba(255,255,255,.18);
+  font:800 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;white-space:nowrap;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.5);display:none;pointer-events:none}
+.mo-ad.acik{display:block}
+.mo.alt .mo-ad{bottom:auto;top:calc(100% + 8px)}
 .sf-sure{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sf-sure button{height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .sf-sure b{font:900 20px/1 Twemoji Country Flags,'Barlow Condensed',sans-serif;color:#e8eaf0}
