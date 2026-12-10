@@ -9472,6 +9472,15 @@ tbody tr:hover td{background-color:rgba(31,30,29,0.018)}
 .dv-ek{ background:rgba(15,157,88,.08); border:1px solid rgba(15,157,88,.35); color:var(--accent); font-size:16px; font-weight:700; }
 .dv-ek:hover{ background:var(--accentB); color:#06140b; border-color:var(--accentB); }
 .dv-x:disabled, .dv-ek:disabled{ opacity:.4; cursor:default; }
+.dv-filtre{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:-2px 0 12px; }
+.dv-filtre .sp{ flex:1; }
+.dv-grp{ display:flex; gap:6px; flex-wrap:wrap; }
+.dv-mvc.active{ background:var(--c) !important; border-color:var(--c) !important; color:#fff !important; }
+.dv-uysec{ font-family:var(--body); font-size:13px; padding:6px 10px; border-radius:20px; min-width:190px; max-width:260px; cursor:pointer; }
+.dv-sayi{ font-size:12.5px; color:var(--dim); font-weight:600; }
+.dv-cbh{ width:26px; padding-right:0 !important; }
+.dv-cb{ width:16px; height:16px; accent-color:var(--accent); cursor:pointer; vertical-align:middle; margin:0; }
+.dv-bas .btn:disabled{ opacity:.45; cursor:default; }
 .dv-daha{ display:flex; justify-content:center; padding:10px 0 6px; }
 .dv-sag{ display:none; }
 @media (min-width:1180px){
@@ -9506,12 +9515,16 @@ tbody tr:hover td{background-color:rgba(31,30,29,0.018)}
   .dv-kart{ grid-template-columns:repeat(2,1fr); }
   .dv-bas .fbsekme{ width:100%; margin-left:0; }
   .dv-bas .fbsekme button{ flex:1; justify-content:center; padding:7px 6px; font-size:12.5px; white-space:nowrap; gap:5px; }
-  .dv-bas .ayrac{ display:none; }
+  .dv-bas .ayrac, .dv-filtre .ayrac, .dv-bas .sp, .dv-filtre .sp{ display:none; }
+  .dv-bas .btn{ flex:1 1 0; padding:8px 6px; font-size:12px; white-space:nowrap; }
+  .dv-grp{ flex:1 1 100%; }
+  .dv-grp .chip{ flex:1 1 0; text-align:center; }
+  .dv-uysec{ min-width:0; max-width:none; flex:1 1 auto; }
 }
 </style>
 <script>
 // ═══ 1198 · Devşirme — pasif hesapların otomatik antrenmanı (KULLANICILAR › Devşirme) ═══
-let DV = { sekme:'sistem', f:'tum', sec:null, veri:null, aday:{ rows:[], toplam:0, off:0 }, det:{}, is:false };
+let DV = { sekme:'sistem', f:'tum', g:[], uy:'', secim:new Set(), uyL:null, sec:null, veri:null, aday:{ rows:[], toplam:0, off:0 }, det:{}, is:false };
 const DV_RENK = { GK:'#f59e0b', DEF:'#1e7fd8', MID:'#0f9d58', FWD:'#d7263d' };
 const DV_GAD = ['KL', 'DF', 'OS', 'FW'], DV_GR = ['GK', 'DEF', 'MID', 'FWD'];
 const dvEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9541,17 +9554,20 @@ async function dvYukle(){
     const a = $('dvAlan'); if (a) a.innerHTML = '<div class="fbsetup"><b>Devşirme kurulmadı.</b><br>Supabase SQL editöründe <code>csc-1198-devsirme.sql</code>\'i çalıştır.</div>';
     return;
   }
-  if (DV.sekme === 'adaylar') { try { await dvAdayYukle(true); } catch(e) {} }
+  if (DV.sekme === 'adaylar') { try { await Promise.all([dvAdayYukle(true), dvUyrukYukle()]); } catch(e) {} }
   if (DV.sekme === 'sistem' && !(DV.veri.sistem || []).some(r => r.u === DV.sec)) DV.sec = (DV.veri.sistem || [])[0] ? DV.veri.sistem[0].u : null;
   dvCiz();
   if (DV.sekme === 'sistem' && DV.sec) dvDetayYukle(DV.sec);
 }
 async function dvAdayYukle(bastan){
   if (bastan) DV.aday = { rows:[], toplam:0, off:0 };
-  const r = await fbRpc('admin_devsirme_adaylar', { p_filtre: DV.f, p_offset: DV.aday.off, p_limit: 200 });
+  const r = await fbRpc('admin_devsirme_adaylar', { p_filtre: DV.f, p_offset: DV.aday.off, p_limit: 200, p_gruplar: DV.g.length ? DV.g : null, p_uy: DV.uy || null });
   DV.aday.rows = DV.aday.rows.concat((r && r.rows) || []);
   DV.aday.toplam = (r && r.toplam) || 0;
   DV.aday.off = DV.aday.rows.length;
+}
+async function dvUyrukYukle(){
+  try { DV.uyL = await fbRpc('admin_devsirme_aday_uyruk', {}); } catch(e) { DV.uyL = []; }
 }
 async function dvDetayYukle(uid){
   try { DV.det[uid] = await fbRpc('admin_devsirme_detay', { p_uid: uid }); } catch(e) { DV.det[uid] = { hata: e.message }; }
@@ -9616,10 +9632,23 @@ function dvDetay(){
 function dvTabloAday(){
   const L = DV.aday.rows;
   if (!L.length) return '<div class="fbempty">Aday yok.</div>';
-  return `<div class="ek-tw"><table class="ek-tb"><thead><tr><th class="r">#</th><th>Oyuncu</th><th>Mevki</th><th class="r">OVR</th><th class="r">Sv</th><th class="r">Girmedi</th><th></th></tr></thead><tbody>${
-    L.map((r, i) => `<tr><td class="r" style="color:var(--dim2);width:28px">${i + 1}</td>${dvOyuncu(r)}${dvMevki(r)}<td class="r"><b>${r.ovr ?? '–'}</b></td><td class="r">${r.sv ?? '–'}</td>
-      <td class="r" style="color:var(--red)">${r.gun ?? '–'} gün</td><td class="r dv-is"><button class="dv-ek" data-ekle="${r.u}" title="Sisteme al">+</button><button class="dv-x" data-asil="${r.u}" title="Adaylardan çıkar">✕</button></td></tr>`).join('')}</tbody></table></div>`
+  const hepsi = L.length && L.every(r => DV.secim.has(r.u));
+  return `<div class="ek-tw"><table class="ek-tb"><thead><tr><th class="dv-cbh"><input type="checkbox" class="dv-cb" id="dvHepsi"${hepsi ? ' checked' : ''} title="Listedekilerin hepsini seç"></th><th class="r">#</th><th>Oyuncu</th><th>Mevki</th><th class="r">OVR</th><th class="r">Sv</th><th class="r">Girmedi</th><th></th></tr></thead><tbody>${
+    L.map((r, i) => { const on = DV.secim.has(r.u);
+      return `<tr class="tik${on ? ' on' : ''}" data-asec="${r.u}"><td class="dv-cbh"><input type="checkbox" class="dv-cb"${on ? ' checked' : ''}></td><td class="r" style="color:var(--dim2);width:28px">${i + 1}</td>${dvOyuncu(r)}${dvMevki(r)}<td class="r"><b>${r.ovr ?? '–'}</b></td><td class="r">${r.sv ?? '–'}</td>
+      <td class="r" style="color:var(--red)">${r.gun ?? '–'} gün</td><td class="r dv-is"><button class="dv-ek" data-ekle="${r.u}" title="Sisteme al">+</button><button class="dv-x" data-asil="${r.u}" title="Adaylardan çıkar">✕</button></td></tr>`; }).join('')}</tbody></table></div>`
     + (DV.aday.off < DV.aday.toplam ? `<div class="dv-daha"><button class="btn" id="dvDaha">Daha fazla (${dvNf(DV.aday.toplam - DV.aday.off)})</button></div>` : '');
+}
+function dvFiltre(){
+  const chip = (k, ad) => `<button class="chip ${DV.f === k ? 'active' : ''}" data-dvf="${k}">${ad}</button>`;
+  const mv = (g, ad) => `<button class="chip dv-mvc${DV.g.includes(g) ? ' active' : ''}" data-dvg="${g}" style="--c:${DV_RENK[g]}">${ad}</button>`;
+  const L = DV.uyL || [], top = L.reduce((a, x) => a + (Number(x.n) || 0), 0);
+  const ad = cc => (typeof CC_NAME !== 'undefined' && CC_NAME[cc]) || cc;
+  const sec = `<select class="dv-uysec" id="dvUy"><option value="">Tüm uyruklar${top ? ' (' + dvNf(top) + ')' : ''}</option>${
+    L.map(x => `<option value="${dvEsc(x.uy)}"${DV.uy === x.uy ? ' selected' : ''}>${ccFlag(x.uy)} ${dvEsc(ad(x.uy))} (${dvNf(x.n)})</option>`).join('')}</select>`;
+  return `<div class="dv-filtre"><div class="dv-grp">${chip('tum', 'Tümü')}${chip('tk', 'Takımlı')}${chip('ser', 'Serbest')}</div><span class="ayrac"></span>`
+    + `<div class="dv-grp">${mv('GK', 'KL')}${mv('DEF', 'DF')}${mv('MID', 'OS')}${mv('FWD', 'FW')}</div><span class="ayrac"></span>${sec}`
+    + `<span class="sp"></span><span class="dv-sayi">${dvNf(DV.aday.toplam)} aday</span></div>`;
 }
 function dvTabloDonen(){
   const D = DV.veri.donen || [];
@@ -9635,40 +9664,60 @@ function dvCiz(){
   if (cnt) cnt.textContent = dvNf(V.aday) + ' aday' + (V.guncellendi ? ' · güncellendi ' + dvSaat(V.guncellendi) : '');
   const sk = (k, ad, n) => `<button class="${DV.sekme === k ? 'on' : ''}" data-dvs="${k}">${ad}<b>${n}</b></button>`;
   const chip = (k, ad) => `<button class="chip ${DV.f === k ? 'active' : ''}" data-dvf="${k}">${ad}</button>`;
+  const ns = DV.secim.size;
   const sag = DV.sekme === 'adaylar'
-    ? `<span class="ayrac"></span>${chip('tum', 'Tümü')}${chip('tk', 'Takımlı')}${chip('ser', 'Serbest')}<span class="sp"></span><button class="btn" data-dvn="50">İlk 50'yi Al</button><button class="btn green" data-dvn="100">100'ünü Al</button>`
+    ? `<span class="sp"></span><button class="btn green" id="dvSecEkle"${ns ? '' : ' disabled'}>Seçilenleri Ekle${ns ? ' (' + ns + ')' : ''}</button><button class="btn" data-dvn="50">İlk 50'yi Al</button><button class="btn" data-dvn="100">100'ünü Al</button>`
     : '';
   const ikili = DV.sekme === 'sistem' && S.length;
   alan.innerHTML = dvKartlar()
     + `<div class="dv-bas"><div class="fbsekme" style="margin-left:0">${sk('sistem', 'Sistemde', S.length)}${sk('adaylar', 'Adaylar', dvNf(V.aday))}${sk('donen', 'Geri Dönenler', D.length)}</div>${sag}</div>`
+    + (DV.sekme === 'adaylar' ? dvFiltre() : '')
     + `<div class="dv-izg${ikili ? ' ikili' : ''}"><div class="dv-liste">${DV.sekme === 'sistem' ? dvTabloSistem() : DV.sekme === 'adaylar' ? dvTabloAday() : dvTabloDonen()}</div>${ikili ? `<div class="dv-sag">${dvDetay()}</div>` : ''}</div>`;
   alan.querySelectorAll('[data-dvs]').forEach(b => b.onclick = async () => {
     DV.sekme = b.dataset.dvs;
-    if (DV.sekme === 'adaylar' && !DV.aday.rows.length) { alan.querySelector('.dv-liste').innerHTML = '<div class="fbempty">Yükleniyor…</div>'; try { await dvAdayYukle(true); } catch(e) {} }
+    if (DV.sekme === 'adaylar' && !DV.aday.rows.length) { alan.querySelector('.dv-liste').innerHTML = '<div class="fbempty">Yükleniyor…</div>'; try { await Promise.all([dvAdayYukle(true), DV.uyL ? null : dvUyrukYukle()]); } catch(e) {} }
     dvCiz();
     if (DV.sekme === 'sistem' && DV.sec && !DV.det[DV.sec]) dvDetayYukle(DV.sec);
   });
-  alan.querySelectorAll('[data-dvf]').forEach(b => b.onclick = async () => { DV.f = b.dataset.dvf; try { await dvAdayYukle(true); } catch(e) {} dvCiz(); });
+  const yenidenAday = async () => { const l = alan.querySelector('.dv-liste'); if (l) l.style.opacity = '.55'; try { await dvAdayYukle(true); } catch(e) {} dvCiz(); };
+  alan.querySelectorAll('[data-dvf]').forEach(b => b.onclick = () => { DV.f = b.dataset.dvf; yenidenAday(); });
+  alan.querySelectorAll('[data-dvg]').forEach(b => b.onclick = () => { const g = b.dataset.dvg; DV.g = DV.g.includes(g) ? DV.g.filter(x => x !== g) : DV.g.concat(g); yenidenAday(); });
+  const uySec = $('dvUy'); if (uySec) uySec.onchange = () => { DV.uy = uySec.value; yenidenAday(); };
+  alan.querySelectorAll('tr[data-asec]').forEach(t => t.onclick = e => {
+    if (e.target.closest('button')) return;
+    const u = t.dataset.asec; if (DV.secim.has(u)) DV.secim.delete(u); else DV.secim.add(u); dvCiz();
+  });
+  const hepsi = $('dvHepsi'); if (hepsi) hepsi.onclick = e => {
+    e.stopPropagation(); const tum = DV.aday.rows.every(r => DV.secim.has(r.u));
+    DV.aday.rows.forEach(r => tum ? DV.secim.delete(r.u) : DV.secim.add(r.u)); dvCiz();
+  };
+  const secEkle = $('dvSecEkle'); if (secEkle) secEkle.onclick = async () => {
+    const L = [...DV.secim]; if (!L.length || DV.is || !confirm(`Seçilen ${L.length} aday sisteme alınsın mı?`)) return;
+    DV.is = true; secEkle.disabled = true; secEkle.textContent = '…';
+    try { const r = await fbRpc('admin_devsirme_ekle', { p_uids: L }); DV.secim.clear(); await dvYukleTam(); dvBilgi((r && r.eklenen) + ' oyuncu sisteme alındı'); }
+    catch(e) { alert('Eklenemedi: ' + e.message); dvCiz(); }
+    DV.is = false;
+  };
   alan.querySelectorAll('tr[data-u]').forEach(t => t.onclick = e => {
     if (e.target.closest('button')) return;
     DV.sec = t.dataset.u; dvCiz(); if (!DV.det[DV.sec]) dvDetayYukle(DV.sec);
   });
   const daha = $('dvDaha'); if (daha) daha.onclick = async () => { daha.disabled = true; daha.textContent = '…'; try { await dvAdayYukle(false); } catch(e) {} dvCiz(); };
   alan.querySelectorAll('[data-dvn]').forEach(b => b.onclick = async () => {
-    const n = +b.dataset.dvn; if (DV.is || !confirm(`Sıradaki ${n} aday sisteme alınsın mı?`)) return;
+    const n = +b.dataset.dvn; if (DV.is || !confirm(`Listedeki ilk ${n} aday sisteme alınsın mı?`)) return;
     DV.is = true; b.disabled = true; b.textContent = '…';
-    try { const r = await fbRpc('admin_devsirme_ekle_sira', { p_n: n, p_filtre: DV.f }); await dvYukleTam(); dvBilgi((r && r.eklenen) + ' oyuncu sisteme alındı'); }
+    try { const r = await fbRpc('admin_devsirme_ekle_sira', { p_n: n, p_filtre: DV.f, p_gruplar: DV.g.length ? DV.g : null, p_uy: DV.uy || null }); DV.secim.clear(); await dvYukleTam(); dvBilgi((r && r.eklenen) + ' oyuncu sisteme alındı'); }
     catch(e) { alert('Eklenemedi: ' + e.message); dvCiz(); }
     DV.is = false;
   });
   alan.querySelectorAll('[data-ekle]').forEach(b => b.onclick = async () => {
     b.disabled = true;
-    try { await fbRpc('admin_devsirme_ekle', { p_uids: [b.dataset.ekle] }); DV.aday.rows = DV.aday.rows.filter(x => x.u !== b.dataset.ekle); DV.aday.toplam--; DV.aday.off--; DV.veri = await fbRpc('admin_devsirme_liste', {}); dvCiz(); }
+    try { await fbRpc('admin_devsirme_ekle', { p_uids: [b.dataset.ekle] }); DV.secim.delete(b.dataset.ekle); DV.aday.rows = DV.aday.rows.filter(x => x.u !== b.dataset.ekle); DV.aday.toplam--; DV.aday.off--; DV.veri = await fbRpc('admin_devsirme_liste', {}); dvCiz(); }
     catch(e) { b.disabled = false; alert('Eklenemedi: ' + e.message); }
   });
   alan.querySelectorAll('[data-asil]').forEach(b => b.onclick = async () => {
     b.disabled = true;
-    try { await fbRpc('admin_devsirme_aday_sil', { p_uid: b.dataset.asil }); DV.aday.rows = DV.aday.rows.filter(x => x.u !== b.dataset.asil); DV.aday.toplam--; DV.aday.off--; DV.veri.aday = Math.max(0, (DV.veri.aday || 0) - 1); dvCiz(); }
+    try { await fbRpc('admin_devsirme_aday_sil', { p_uid: b.dataset.asil }); DV.secim.delete(b.dataset.asil); DV.aday.rows = DV.aday.rows.filter(x => x.u !== b.dataset.asil); DV.aday.toplam--; DV.aday.off--; DV.veri.aday = Math.max(0, (DV.veri.aday || 0) - 1); dvCiz(); }
     catch(e) { b.disabled = false; alert('Çıkarılamadı: ' + e.message); }
   });
   dvSagBagla();
