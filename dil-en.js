@@ -9766,3 +9766,55 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
   P.unshift([/^(🟨|🟥) (Lig|Championship|Elite|Convergence|Ulusal Kupa) · (\d+) maç$/, function (m) { return m[1] + ' ' + (KA[m[2]] || m[2]) + ' · ' + m[3] + (m[3] === '1' ? ' match' : ' matches'); }],
             [/^(Kırmızı kart cezası|4 sarı kart cezası) · (Lig|Championship|Elite|Convergence|Ulusal Kupa)$/, function (m) { return NE[m[1]] + ' · ' + (KA[m[2]] || m[2]); }]);
 })();
+
+
+/* ─── Dalga 1203 · Avrupa katılım mesajı (kaptan / yardımcı, kura günü) ───
+   Sunucu metni Türkçe yazar; her satır burada oyuncunun diline çevrilir. */
+(function () {
+  var L = 'en';
+  window.I18N = window.I18N || {};
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  var S = window.I18N[L] = window.I18N[L] || {};
+  var P = window.I18N_PATTERNS[L] = window.I18N_PATTERNS[L] || [];
+  function ic(t) {
+    if (S[t] != null) return S[t];
+    try { if (typeof window.T === 'function') { var r = window.T(t); if (r != null) return r; } } catch (e) {}
+    return t;
+  }
+  var AY = {"Ocak": "January", "Şubat": "February", "Mart": "March", "Nisan": "April", "Mayıs": "May", "Haziran": "June", "Temmuz": "July", "Ağustos": "August", "Eylül": "September", "Ekim": "October", "Kasım": "November", "Aralık": "December"};
+  var POE = {"Play-off": "Play-off", "Play-off 2": "Play-off 2"};
+  function tr(m) { return ic(m); }
+  function tarih(gg, aa) { var g = gg, a = AY[aa] || aa; return g + ' ' + a; }
+  var TRN = '(Championship League|Elite League|Convergence League)';
+  var GA = '(\\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)';
+  Object.assign(S, {
+    "• Giriş: Doğrudan grup aşaması": "• Entry: Direct to the group stage",
+    "Kadronu Avrupa'ya hazırla. Başarılar!": "Get your squad ready for Europe. Good luck!",
+    "• Kaybedersen: Avrupa macerası burada biter.": "• If you lose: your European journey ends here.",
+    "Başarılar!": "Good luck!"
+  });
+  P.unshift(
+    [new RegExp('^' + TRN + "'e Katılmaya Hak Kazandınız!(.*)$"),
+      function (m) { var T = tr(m[1]), x = m[2]; return 'You Qualified for the ' + T + '!' + x; }],
+    [new RegExp('^' + TRN + " Play-off'una Katılmaya Hak Kazandınız!(.*)$"),
+      function (m) { var T = tr(m[1]), x = m[2]; return 'You Qualified for the ' + T + ' Play-off!' + x; }],
+    [new RegExp('^(.+?), (\\d+)\\. sezon ' + TRN + "'e doğrudan grup aşamasından katılmaya hak kazandı\\.$"),
+      function (m) { var k = m[1], n = m[2], T = tr(m[3]); return k + ' qualified directly for the Season ' + n + ' ' + T + ' group stage.'; }],
+    [new RegExp('^(.+?), (\\d+)\\. sezon ' + TRN + "'e Play-off turundan katılmaya hak kazandı\\.$"),
+      function (m) { var k = m[1], n = m[2], T = tr(m[3]); return k + ' qualified for the Season ' + n + ' ' + T + ' via the Play-off round.'; }],
+    [new RegExp('^• Grup kurası: (Play-off 2|Play-off) maçlarından \\(' + GA + '\\) sonra tamamlanacak, rakiplerin o zaman belli olacak\\.$'),
+      function (m) { var PO = POE[m[1]] || m[1], D = tarih(m[2], m[3]); return '• Group draw: completed after the ' + PO + ' matches (' + D + '); your opponents will be known then.'; }],
+    [new RegExp('^• İlk grup maçı: ' + GA + ' \\((\\d+)\\. sezon (\\d+)\\. gün\\)$'),
+      function (m) { var D = tarih(m[1], m[2]), n = m[3], g = m[4]; return '• First group match: ' + D + ' (Season ' + n + ', Day ' + g + ')'; }],
+    [/^• Play-off rakibi: (.+?)(?: \((.+?)\))?$/,
+      function (m) { var r = m[1], u = m[2] || ''; return '• Play-off opponent: ' + r + (u ? ' (' + ic(u) + ')' : ''); }],
+    [new RegExp('^• Maç: ' + GA + ' · tek maç$'),
+      function (m) { var D = tarih(m[1], m[2]); return '• Match: ' + D + ' · single match'; }],
+    [new RegExp('^• Kazanırsan: ' + TRN + ' grup aşamasına yükselirsin\\.$'),
+      function (m) { var T = tr(m[1]); return '• If you win: you advance to the ' + T + ' group stage.'; }],
+    [new RegExp("^• Kazanırsan: Play-off 2'ye \\(" + GA + '\\) yükselirsin\\. Orada ' + TRN + " Play-off'undan gelen bir takımla oynarsın, kazanan gruba kalır\\.$"),
+      function (m) { var D = tarih(m[1], m[2]), T = tr(m[3]); return '• If you win: you advance to Play-off 2 (' + D + '). There you face a team coming from the ' + T + ' Play-off; the winner reaches the group stage.'; }],
+    [new RegExp('^• Kaybedersen: ' + TRN + " Play-off 2'de ikinci bir şansın olur\\.$"),
+      function (m) { var T = tr(m[1]); return '• If you lose: you get a second chance in the ' + T + ' Play-off 2.'; }]
+  );
+})();
