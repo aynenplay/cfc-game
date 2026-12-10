@@ -1216,6 +1216,8 @@
   .ed-rol button span{ font-family:system-ui,sans-serif; font-size:11.5px; color:var(--dim); letter-spacing:0; }
   .ed-rol button.on{ border-color:var(--accent); background:rgba(46,195,107,.12); }
   .ed-rol.yatay{ grid-template-columns:repeat(3,1fr); }
+.ed-rol.ed-soz{ grid-template-columns:1fr 1fr; }
+.ed-soz-ust{ margin:16px 0 0; }
   .ed-rol.yatay button{ align-items:center; }
   #edAra{ width:100%; margin-top:6px; }
   .ed-sonuc{ max-height:36vh; overflow:auto; display:flex; flex-direction:column; gap:5px; margin-top:8px; }
@@ -4344,6 +4346,7 @@ function uPlayerBits(pl, up){
   return { ovr, pos, num, name, level, xp, aCount, eqCount, tCount };
 }
 function uCardsHTML(){
+  _szBasYukle();   // 1207
   return UDATA.rows.map((p,i)=>{
     const id=uUid(p);
     const realName=p.name||p.display_name||p.username||'(isimsiz)';
@@ -4409,7 +4412,7 @@ function uCardsHTML(){
           <div class="u-f u-fe" data-e="profil" data-i="${i}"><div class="l">Ülke</div><div class="v">${flag} ${uEsc(ctry.name)}</div></div>
           ${p.age?`<div class="u-f u-fe" data-e="profil" data-i="${i}"><div class="l">Yaş Aralığı</div><div class="v">${uEsc(String(p.age).replace('-',' – '))}</div></div>`:''}
           <div class="u-f u-fe" data-e="takim" data-i="${i}"><div class="l">Takım</div><div class="v">${teamFlag}${uEsc(team)}</div></div>
-          <div class="u-f${hasTeam?' u-fe':''}" data-e="rol" data-i="${i}"><div class="l">Takımdaki Rol</div><div class="v">${uEsc(roleTR)}</div></div>
+          <div class="u-f${hasTeam?' u-fe':''}" data-e="rol" data-i="${i}"><div class="l">Takımdaki Rol</div><div class="v">${uEsc(roleTR)}</div>${hasTeam?_szKartX(_pl):''}</div>
           <div class="u-f u-fe" data-e="mevki" data-i="${i}"><div class="l">Mevki</div><div class="v">${uEsc(posTxt)}</div></div>
           <div class="u-f u-fe" data-e="avatar" data-i="${i}"><div class="l">Avatar</div><div class="v">${avS?`<img src="${avS}" alt="">`:''}${_pl.avatar_id?(((AV_SEC.find(a=>a.id===_pl.avatar_id)||{}).c==='F')?'Kadın':'Erkek'):'—'}</div></div>
           <div class="u-f"><div class="l">User ID</div><div class="v">${uEsc(String(id||'—'))}</div></div>
@@ -6903,6 +6906,92 @@ function edMevkiYazi(pl){
   const so=(SUB_POS_ADM[g]||[]).find(o=>o[0]===sub);
   return (MAIN_POS_ADM.find(o=>o[0]===g)||[g,g])[1]+(so?(' · '+so[0]+' '+so[1]):'');
 }
+// 1207 — sözleşme: kullanıcı kartında (Takımdaki Rol) görünür, aynı pencereden düzenlenir.
+//   W: o güne kadar başlamış son transfer dönemi (tick-matches _wHesap ile aynı) · bitiş bir transfer döneminin ilk günü · en çok 3½ sezon
+let _SZ_BAS=null, _szBasYuk=null;
+function _szBasYukle(){
+  if(_SZ_BAS!=null) return Promise.resolve();
+  if(!_szBasYuk) _szBasYuk=api('list',{ table:'world_state', limit:1, sayim:'yok' }).then(r=>{
+    const d=r&&r.rows&&r.rows[0]&&r.rows[0].data, t=d?Date.parse(d.gameStartDate):NaN;
+    if(t>0){ const b=new Date(t); _SZ_BAS=Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate()); if($('uList')) uPaintList(); }
+  }).catch(()=>{}).finally(()=>{ _szBasYuk=null; });
+  return _szBasYuk;
+}
+function _szGun(){
+  if(_SZ_BAS==null) return null;
+  const n=new Date(), g=Math.floor((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())-_SZ_BAS)/864e5);
+  if(g<0) return { s:1, d:1, W:1 };
+  const s=Math.floor(g/40)+1, d=g%40+1;
+  return { s, d, W:d>=34?2*s+1:d>=16?2*s:2*s-1 };
+}
+const _szEtiket=E=>Math.floor(E/2)+(E%2===1?'. sezon sonu':'. sezon ara transfer');
+const _szTarih=E=>{ const s=E%2===1?(E-1)/2:E/2; return new Date(_SZ_BAS+((s-1)*40+(E%2===1?33:15))*864e5).toLocaleDateString('tr',{ timeZone:'UTC' }); };
+const _szSure=h=>(Math.floor(h/2)||'')+(h%2?'½':'')+' sezon';
+function _szAktif(c, W){
+  if(!c||typeof c!=='object'||typeof c.endsW!=='number') return false;
+  if(c.canLeaveFreely===true||c.sozlesmesiz===true) return false;
+  if(typeof c.unpaidInstallments==='number'&&c.unpaidInstallments>=2) return false;
+  if(typeof c.donenAt==='number'&&c.donenAt<Date.now()-864e5) return false;
+  return c.endsW>W;
+}
+function _szDurum(pl){   // null: kaptan ya da takımsız (gösterilmez)
+  const ut=(pl&&pl.user_team_data&&typeof pl.user_team_data==='object')?pl.user_team_data:{};
+  if(!pl||!(pl.team_name||ut.teamName)||String(ut.role||pl.role||'').toLowerCase()==='captain') return null;
+  if(pl.alt_yapi) return { tur:'diger', yazi:'Alt Yapı' };
+  if(pl.rezerv) return { tur:'diger', yazi:'Rezerv' };
+  if(ut.kiralik) return { tur:'diger', yazi:'Kiralık' };
+  const g=_szGun(); if(!g) return null;
+  if(!_szAktif(ut.contract, g.W)) return { tur:'yok', W:g.W, E:0, yazi:'Sözleşmesiz' };
+  const E=ut.contract.endsW;
+  return { tur:'var', W:g.W, E, yazi:_szEtiket(E), kalan:_szSure(E-g.W)+' kaldı', tarih:_szTarih(E) };
+}
+function _szKartX(pl){
+  const d=_szDurum(pl); if(!d) return '';
+  return `<div class="x">Sözleşme: ${uEsc(d.tur==='var'?d.yazi+' · '+d.kalan:d.yazi)}</div>`;
+}
+async function edSozAc(){
+  const k=$('edSozK'), ed=ED; if(!k) return; ed.soz=null; k.innerHTML='';
+  if(!ed.pl||ed.pl.is_bot) return;
+  try{
+    const [r]=await Promise.all([ api('list',{ table:'players', cols:'id,user_id,name,team_name,country_code,role,num,is_bot,alt_yapi,rezerv,user_team_data', search:ed.pl.name||'', searchCol:'name', limit:50, sayim:'yok' }), _szBasYukle() ]);
+    if(ED!==ed) return;
+    const row=(r.rows||[]).find(x=>x.user_id===ed.id&&!x.is_bot), d=row?_szDurum(row):null;
+    if(!d) return;
+    if(d.tur==='diger'){ k.innerHTML=`<div class="ed-alt ed-soz-ust">Sözleşme: <b>${uEsc(d.yazi)}</b></div>`; return; }
+    ed.soz={ row, W:d.W, ilk:d.E, sec:d.E };
+    k.innerHTML=`<div class="ed-alt ed-soz-ust">Sözleşme · şu an: <b>${uEsc(d.yazi)}</b>${d.tur==='var'?' · '+uEsc(d.kalan)+' ('+uEsc(d.tarih)+')':''}</div><div class="ed-rol ed-soz" id="edSozB"></div>`;
+    edSozCiz();
+  }catch(e){ if(ED===ed) k.innerHTML=`<div class="ed-alt ed-soz-ust">Sözleşme okunamadı: ${uEsc(e.message)}</div>`; }
+}
+function edSozCiz(){
+  const s=ED&&ED.soz, kutu=$('edSozB'); if(!s||!kutu) return;
+  const L=[0]; for(let h=1; h<=7; h++) L.push(s.W+h);
+  if(s.ilk>s.W+7) L.push(s.ilk);
+  kutu.innerHTML=L.map(E=>`<button class="${s.sec===E?'on':''}" data-e="${E}"><b>${E?_szSure(E-s.W):'Sözleşmesiz'}</b><span>${E?uEsc(_szEtiket(E)+' · '+_szTarih(E)):'Bitiş yok'}</span></button>`).join('');
+  kutu.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ s.sec=+b.dataset.e; edSozCiz(); });
+}
+async function edSozYaz(){
+  const s=ED.soz;
+  const r=await api('list',{ table:'players', cols:'id,user_id,team_name,country_code,role,num,is_bot,user_team_data', search:ED.pl.name||'', searchCol:'name', limit:50, sayim:'yok' });
+  const row=(r.rows||[]).find(x=>x.user_id===ED.id&&!x.is_bot);
+  if(!row||row.team_name!==s.row.team_name||row.country_code!==s.row.country_code) throw new Error('Oyuncunun takımı değişti, sözleşme yazılmadı.');
+  const g=_szGun(); if(!g) throw new Error('Sezon okunamadı, sözleşme yazılmadı.');
+  const ut=(row.user_team_data&&typeof row.user_team_data==='object')?{ ...row.user_team_data }:{ teamName:row.team_name, countryCode:row.country_code, role:row.role||'member', num:row.num };
+  const eski=(ut.contract&&typeof ut.contract==='object')?ut.contract:{}, c={ ...eski }, E=s.sec;
+  if(E>0){
+    if(!(E>g.W&&(E<=g.W+7||E===s.ilk))) throw new Error('Süre geçersiz (en çok 3½ sezon).');
+    ['sozlesmesiz','canLeaveFreely','dusenSozlesme','donenAt','gecis1054'].forEach(x=>delete c[x]);
+    if(!(Number(c.unpaidInstallments)<2)) c.unpaidInstallments=0;
+    // oyundaki yenileme gibi: imza bugün, süre bugünden bitişe (maaş defteri korunur)
+    Object.assign(c,{ endsW:E, endsSeason:Math.floor(E/2), endsYari:E%2===1?'sonu':'ara', halves:E-g.W, durationSeasons:(E-g.W)/2,
+                      signedW:g.W, signedSeason:g.s, signedDay:g.d, signedAt:Date.now(), joinedVia:'yonetim' });
+  } else {
+    ['endsW','endsSeason','endsYari','halves','durationSeasons','signedW','signedSeason','signedDay','donenAt','gecis1054'].forEach(x=>delete c[x]);
+    Object.assign(c,{ sozlesmesiz:true, canLeaveFreely:true });
+  }
+  ut.contract=c;
+  await api('update',{ table:'players', pk:pkObj(row,'players'), values:{ user_team_data:ut } });
+}
 let ED=null;
 function edAc(tur,i){
   const p=UDATA.rows[i]; if(!p) return; const id=uUid(p); const pl=UDATA.plMap[id];
@@ -6922,7 +7011,7 @@ function edAc(tur,i){
   if(tur==='sil'){ $('edAlt').innerHTML=''; edSilCiz(); }
   if(tur==='mevki'){ ED.sec=String(pl.sub_pos||'').toUpperCase()||null; $('edAlt').innerHTML='Şu an: <b>'+uEsc(edMevkiYazi(pl))+'</b>. Yan mevkiyi seç; ana mevki ona göre ayarlanır. Yetenekler korunur.'; edMevkiCiz(); }
   if(tur==='avatar'){ ED.sec=pl.avatar_id||null; const a=AV_SEC.find(x=>x.id===ED.sec); ED.cins=a?a.c:'M'; $('edAlt').innerHTML='Şu an: <b>'+uEsc(pl.avatar_id||'avatar yok')+'</b>'; edAvatarCiz(); }
-  if(tur==='rol'){ $('edAlt').innerHTML='<b>'+uEsc(pl.team_name)+'</b> takımında. Kaptan seçilirse takımın kaptanı üye olur; kaptan değişirse kaptanlık yardımcı kaptana, yoksa en güçlü oyuncuya geçer.'; edRolCiz($('edGovde'), false); }
+  if(tur==='rol'){ $('edAlt').innerHTML='<b>'+uEsc(pl.team_name)+'</b> takımında. Kaptan seçilirse takımın kaptanı üye olur; kaptan değişirse kaptanlık yardımcı kaptana, yoksa en güçlü oyuncuya geçer.'; $('edGovde').innerHTML='<div id="edRolK"></div><div id="edSozK"></div>'; edRolCiz($('edRolK'), false); edSozAc(); }   // 1207
   if(tur==='takim'){ $('edAlt').innerHTML='Şu an: <b>'+uEsc(pl.team_name||'Takımsız')+'</b>. Yeni takımda mevkisine uyan en zayıf botun yerini alır; eski takımda kaptansa kaptanlık devredilir.'; edTakimCiz(); }
   $('edModal').style.display='flex';
 }
@@ -7037,7 +7126,9 @@ async function edKaydet(){
       await api('update',{ table:'players', pk:pkObj(pl,'players'), values:{ avatar_id:ED.sec } });
       pl.avatar_id=ED.sec;
     } else if(tur==='rol'){
-      await api('oyuncu_rol',{ user_id:id, role:ED.rol }); await edYenile();
+      await api('oyuncu_rol',{ user_id:id, role:ED.rol });
+      if(ED.soz&&ED.soz.sec!==ED.soz.ilk) await edSozYaz();   // 1207
+      await edYenile();
     } else if(tur==='takim'){
       if(!ED.takim){ $('edErr').textContent='Listeden bir takım seç.'; return; }
       await api('oyuncu_takim',{ user_id:id, cc:ED.takim.cc, team:ED.takim.name, role:ED.rol }); await edYenile();
