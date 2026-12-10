@@ -9109,6 +9109,10 @@ tryResume();
 .ts-son > svg{ width:14px; height:14px; flex:none; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
 .ts-son .th-cip{ height:20px; padding:0 7px; border-radius:6px; font-size:11.5px; background:#fff; }
 .ts-son .sa{ margin-left:auto; font-weight:600; color:var(--dim); }
+.th-sat.sonlu > .ts-s{ cursor:pointer; }
+.ts-cv{ display:inline-flex; vertical-align:-2px; margin-left:6px; color:var(--dim2); transition:transform .15s; }
+.ts-cv svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.ts-cv.acik{ transform:rotate(90deg); color:var(--accent); }
 </style>
 <script id="th1188-js">
 // ═══ 1188 — TEST HESAPLARI: listedeki hesaplara oyundaki antrenman yolundan tek tuşla antrenman ═══
@@ -9126,7 +9130,7 @@ const TH_GRUP = [['GK', 'KL', '#34c759'], ['DEF', 'DF', '#3d8bff'], ['MID', 'OS'
 const TH_RENK = { GK: '#34c759', DEF: '#3d8bff', MID: '#f0b03c', FWD: '#ef4444' };
 const TH_HATA = { yetersiz_enerji: 'Enerji bitti', yetersiz_bakiye: 'Cüzdanda yeterli euro yok', es_zamanli_sinir: 'Antrenman merkezi dolu (oyunda süren antrenman var)',
   zaten_aktif: 'Bu yetenekte süren antrenman var', test_degil: 'Hesap test listesinde değil', yetenek_yok: 'Uygun yetenek kalmadı', no_row: 'Oyuncu kaydı yok' };
-const TH = { liste: [], bul: [], sure: 9, is: {}, son: {}, yuk: false };
+const TH = { liste: [], bul: [], sure: 9, is: {}, son: {}, kapali: {}, yuk: false };
 try { const s = Number(localStorage.getItem('csc_th_sure')); if ([3, 6, 9].includes(s)) TH.sure = s; } catch (e) {}
 const thN = n => Number(n) || 0;
 const thTR = n => Math.round(thN(n)).toLocaleString('tr-TR');
@@ -9214,13 +9218,19 @@ function thSatir(h) {
       + (son.xp ? `<span class="th-cip">+${thTR(son.xp)} XP</span>` : '') + (son.euro ? `<span class="th-cip">−€${thTR(son.euro)}</span>` : '')
       + (son.sv0 != null && son.sv0 !== h.sv ? `<span class="th-cip">Sv ${thN(son.sv0)} → ${thN(h.sv)}</span>` : '')
       + (son.hata && son.hata !== TH_HATA.yetersiz_enerji ? `<span class="th-cip kir">${uEsc(son.hata)}</span>` : '') : '';
-    alt = `<div class="ts-son${uyari ? ' uyari' : ''}">${uyari ? TH_IK.uyari : TH_IK.ok}${son.adet ? `${son.adet} antrenman · ${son.enerji} enerji` : son.toplanan ? `${son.toplanan} antrenman toplandı` : uEsc(son.hata || 'Antrenman yapılamadı')}${cip}<span class="sa">${son.saat}</span></div>`;
+    if (!TH.kapali[id]) alt = `<div class="ts-son${uyari ? ' uyari' : ''}">${uyari ? TH_IK.uyari : TH_IK.ok}${son.adet ? `${son.adet} antrenman · ${son.enerji} enerji` : son.toplanan ? `${son.toplanan} antrenman toplandı` : uEsc(son.hata || 'Antrenman yapılamadı')}${cip}<span class="sa">${son.saat}</span></div>`;
   }
-  return `<div class="th-sat" id="thK_${id}"><div class="ts-s"><span class="ts-fl">${ccFlag(h.cc)}</span><span class="ts-ad"><b>${uEsc(h.ad || '—')}</b><span>${uEsc(h.takim || 'Takımsız')}</span></span>`
+  const cv = son ? `<i class="ts-cv${TH.kapali[id] ? '' : ' acik'}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i>` : '';   // 1209 — sonuç şeridi satıra tıklayınca kapanır/açılır
+  return `<div class="th-sat${son ? ' sonlu' : ''}" id="thK_${id}"><div class="ts-s"${son ? ` onclick="thSonAc(event,'${id}')"` : ''}><span class="ts-fl">${ccFlag(h.cc)}</span><span class="ts-ad"><b>${uEsc(h.ad || '—')}</b><span>${uEsc(h.takim || 'Takımsız')}</span>${cv}</span>`
     + `<span class="c"><span class="ts-mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span></span><span class="r ts-n">${thN(h.sv)}</span><span class="r ts-n">${thN(h.ovr)}</span>`
     + `<span class="ts-en"><span class="th-cubuk"><i style="width:${pct}%"></i></span><em>${thTR(en)} <small>/ ${thTR(maks)}</small></em></span>`
     + `<span class="r ts-n">${thTR(h.bugun)}</span><span class="r ts-n">${thTR(h.hafta)}</span><span class="r ts-n">${thPara(h.eur)}</span><span class="ts-dg">${dg}</span>${islem}`
     + `<button class="th-x" title="Listeden çıkar"${is ? ' disabled' : ''} onclick="thCikar('${id}')">${TH_IK.x}</button></div>${alt}</div>`;
+}
+function thSonAc(e, id) {
+  if (e && e.target && e.target.closest('button,input')) return;
+  if (!TH.son[id]) return;
+  TH.kapali[id] = !TH.kapali[id]; thKartYenile(id);
 }
 function thKart(h) {
   if (TH.ince) return thSatir(h);
@@ -9272,7 +9282,7 @@ async function thCalis(id, tumu) {
   const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
   const son = { adet: 0, enerji: 0, euro: 0, xp: 0, say: {}, sv0: h.sv, hata: null, saat: '', toplanan: 0 };
   // 1189 — süresi bitmiş ama toplanmamış antrenmanlar önce toplanır (tesis yuvalarını boşaltır)
-  TH.is[id] = { n: 0, top, topla: true }; delete TH.son[id]; thKartYenile(id);
+  TH.is[id] = { n: 0, top, topla: true }; delete TH.son[id]; delete TH.kapali[id]; thKartYenile(id);
   try {
     const t = await fbRpc('admin_test_topla', { p_uid: id });
     if (t && t.ok) { son.toplanan = thN(t.adet); son.xp += thN(t.xp); if (t.sv != null) h.sv = t.sv; h.bugun = thN(h.bugun) + son.toplanan; h.hafta = thN(h.hafta) + son.toplanan; }
