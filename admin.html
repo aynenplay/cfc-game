@@ -4280,8 +4280,9 @@ function uTextCols(){
   const pref = ['display_name','username','name','email'].filter(c=>cols.includes(c));
   return pref.length?pref:(cols.length?cols:['email']);
 }
+let U_GERI=null;   // 1212 — Kullanıcılar'a başka sayfadan gelindiyse Geri oraya döner
 async function openUsers(){
-  CUR='__users__'; USTATE={ offset:0, limit:20, search:'', searchCol:'', sekme:'liste' }; UDATA.pLoaded=false; UDATA.sozlesme=null; UDATA.silinen=null; AK_SEC=null; AK_OFS=0;
+  U_GERI=null; CUR='__users__'; USTATE={ offset:0, limit:20, search:'', searchCol:'', sekme:'liste' }; UDATA.pLoaded=false; UDATA.sozlesme=null; UDATA.silinen=null; AK_SEC=null; AK_OFS=0;
   $('dashBtn').classList.remove('active');
   $('nav').querySelectorAll('.sub').forEach(b=>b.classList.toggle('active', b.dataset.t==='__users__'));
   const act=$('nav').querySelector('.sub.active'); if(act) act.closest('.cat').classList.add('open');
@@ -4450,7 +4451,7 @@ function renderUsers(){
     </div>`;
   $('main').innerHTML = head + `<div class="u-izg"><div class="u-sol"><div class="u-sek fadein" id="uSek"><button data-s="liste">Liste</button><button data-s="uyruk">Uyruklar</button><button data-s="kaptan">Kaptanlar</button><button data-s="aktif">Aktiflik</button><button data-s="silinen">Silinenler</button><button data-s="engel">Engellenenler</button><button data-s="misafir">Misafirler</button></div>`
     + `<div class="ak-kart u-don fadein" id="uDon" style="display:none"></div><div class="u-oz fadein" id="uOz"></div><div class="u-list fadein" id="uList"></div><div id="uPage"></div><div class="u-rk fadein" id="uRk"></div><div class="fadein" id="uEk"></div></div><div class="u-sag" id="uDetay"></div></div>`;   // 941d
-  $('uBack').onclick=openDash;
+  $('uBack').onclick=()=>(U_GERI||openDash)();   // 1212 — geldiği sayfaya döner
   $('uSek').querySelectorAll('button').forEach(b=>b.onclick=()=>uSekme(b.dataset.s));
   const inp=$('uSval');
   inp.addEventListener('input', uOnSearch);
@@ -9054,6 +9055,8 @@ tryResume();
 .th-b.kmp:disabled{ cursor:default; }
 .th-b.kmp.bek:disabled{ opacity:.6; }
 .ts-kmp{ display:flex; justify-content:center; }
+.th-git{ cursor:pointer; }
+.th-git:hover{ text-decoration:underline; text-underline-offset:3px; }
 .th-surer{ margin-top:auto; border-radius:12px; background:var(--panel2); border:1px solid var(--line); padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
 .th-surer .bas{ display:flex; align-items:center; font-size:13.5px; font-weight:700; color:var(--txt); }
 .th-surer .bas span{ margin-left:auto; font-weight:800; }
@@ -9231,7 +9234,7 @@ function thSatir(h) {
     if (!TH.kapali[id]) alt = `<div class="ts-son${uyari ? ' uyari' : ''}">${uyari ? TH_IK.uyari : TH_IK.ok}${son.adet ? `${son.adet} antrenman · ${son.enerji} enerji` : son.toplanan ? `${son.toplanan} antrenman toplandı` : uEsc(son.hata || 'Antrenman yapılamadı')}${cip}<span class="sa">${son.saat}</span></div>`;
   }
   const cv = son ? `<i class="ts-cv${TH.kapali[id] ? '' : ' acik'}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i>` : '';   // 1209 — sonuç şeridi satıra tıklayınca kapanır/açılır
-  return `<div class="th-sat${son ? ' sonlu' : ''}" id="thK_${id}"><div class="ts-s"${son ? ` onclick="thSonAc(event,'${id}')"` : ''}><span class="ts-fl">${ccFlag(h.cc)}</span><span class="ts-ad"><b>${uEsc(h.ad || '—')}</b><span>${uEsc(h.takim || 'Takımsız')}</span>${cv}</span>`
+  return `<div class="th-sat${son ? ' sonlu' : ''}" id="thK_${id}"><div class="ts-s"${son ? ` onclick="thSonAc(event,'${id}')"` : ''}><span class="ts-fl">${ccFlag(h.cc)}</span><span class="ts-ad"><b class="th-git" title="Kullanıcıyı aç" onclick="event.stopPropagation();thOyuncuAc('${id}')">${uEsc(h.ad || '—')}</b><span>${uEsc(h.takim || 'Takımsız')}</span>${cv}</span>`
     + `<span class="c"><span class="ts-mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span></span><span class="r ts-n">${thN(h.sv)}</span><span class="r ts-n">${thN(h.ovr)}</span>`
     + `<span class="ts-en"><span class="th-cubuk"><i style="width:${pct}%"></i></span><em>${thTR(en)} <small>/ ${thTR(maks)}</small></em></span>`
     + `<span class="r ts-n">${thTR(h.bugun)}</span><span class="r ts-n">${thTR(h.hafta)}</span><span class="r ts-n">${thPara(h.eur)}</span><span class="ts-dg">${dg}</span>${islem}<span class="ts-kmp">${thKampB(h)}</span>`
@@ -9263,7 +9266,7 @@ function thKart(h) {
     : `<div class="th-alt">${thKampB(h)}<div class="th-ozel"><input id="thE_${id}" type="number" min="1" inputmode="numeric" placeholder="Enerji" onkeydown="if(event.key==='Enter')thCalis('${id}',false)"><button class="th-b" onclick="thCalis('${id}',false)">Kullan</button></div>
         <button class="th-b yesil" onclick="thCalis('${id}',true)">${TH_IK.sim}Tüm Enerjiyi Kullan</button></div>`;
   return `<div class="th-kart" id="thK_${id}">
-    <div class="th-kb"><span class="th-av">${ccFlag(h.cc)}</span><div class="th-ad"><b>${uEsc(h.ad || '—')}</b><small>${uEsc(h.takim || 'Takımsız')}</small></div>
+    <div class="th-kb"><span class="th-av">${ccFlag(h.cc)}</span><div class="th-ad"><b class="th-git" title="Kullanıcıyı aç" onclick="thOyuncuAc('${id}')">${uEsc(h.ad || '—')}</b><small>${uEsc(h.takim || 'Takımsız')}</small></div>
       <div class="th-sag"><span class="th-cip mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span><span class="th-cip">${sv}</span><span class="th-cip">OVR ${thN(h.ovr)}</span>
         <button class="th-x" title="Listeden çıkar"${is ? ' disabled' : ''} onclick="thCikar('${id}')">${TH_IK.x}</button></div></div>
     <div class="th-en"><div class="th-en-ust">Enerji<b>${thTR(en)} <small>/ ${thTR(maks)}</small></b></div><div class="th-cubuk"><i style="width:${pct}%"></i></div>
@@ -9373,6 +9376,20 @@ async function thKamp(id) {
   if (d && d.ok) TH.kmpD[id] = { ben: Number(d.kademe) || 1 };
   else if (TH.kamp[id].hata === 'Kamp yok' || TH.kamp[id].hata === 'Kamp bitti') { TH.kmpD[id] = { yok: true }; delete TH.kamp[id]; }
   thKartYenile(id);
+}
+// 1212 — ada basınca Kullanıcılar sayfasında o kullanıcı açılır (arama kutusunda adı, ayrıntısı açık)
+async function thOyuncuAc(id) {
+  const h = TH.liste.find(x => x.id === id); if (!h) return;
+  U_GERI = thAc; CUR = '__users__'; USTATE = { offset: 0, limit: 20, search: h.ad || '', searchCol: '', sekme: 'liste' };
+  UDATA.pLoaded = false; UDATA.sozlesme = null; UDATA.silinen = null; AK_SEC = null; AK_OFS = 0;
+  $('dashBtn').classList.remove('active');
+  $('nav').querySelectorAll('.sub').forEach(b => b.classList.toggle('active', b.dataset.t === '__users__'));
+  const act = $('nav').querySelector('.sub.active'); if (act) act.closest('.cat').classList.add('open');
+  document.body.classList.remove('navopen');
+  $('main').innerHTML = '<div class="msg">Yükleniyor…</div>';
+  await loadUsers();
+  const c = document.querySelector('#uList .u-card[data-uid="' + CSS.escape(String(id)) + '"]');
+  if (c) { uKartAc(c); if (!_uGenis()) c.scrollIntoView({ block: 'start' }); }
 }
 async function thCikar(id) {
   const h = TH.liste.find(x => x.id === id); if (!h || TH.is[id]) return;
