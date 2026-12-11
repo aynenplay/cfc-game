@@ -9459,3 +9459,13 @@ Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otoma
       function (m) { var T = tr(m[1]); return '• Если проиграешь: получишь второй шанс в плей-офф 2 ' + T + '.'; }]
   );
 })();
+
+/* ─── Dalga 1210 · düello ücreti yüzde 25 indirildi: (seviye + 4) × 15 €, en az 75 € ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["ru"] = window.I18N["ru"] || {};
+  Object.assign(S, {
+  "Senin düello ücretin: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Твоя плата за дуэль: (уровень + 4) × 15 €, минимум 75 €. Пригласивший платит при приглашении, принявший — при принятии.",
+  "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Твоя плата такая же, как в пенальти-дуэли: (уровень + 4) × 15 €, минимум 75 €. Пригласивший платит при приглашении, принявший — при принятии."
+});
+})();

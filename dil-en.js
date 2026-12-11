@@ -9818,3 +9818,13 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
       function (m) { var T = tr(m[1]); return '• If you lose: you get a second chance in the ' + T + ' Play-off 2.'; }]
   );
 })();
+
+/* ─── Dalga 1210 · düello ücreti yüzde 25 indirildi: (seviye + 4) × 15 €, en az 75 € ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["en"] = window.I18N["en"] || {};
+  Object.assign(S, {
+  "Senin düello ücretin: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Your duel fee: (level + 4) × 15 €, at least 75 €. The inviter pays when inviting, the other player when accepting.",
+  "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Your fee is the same as the penalty duel: (level + 4) × 15 €, at least 75 €. The inviter pays when inviting, the other player when accepting."
+});
+})();

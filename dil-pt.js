@@ -9416,3 +9416,13 @@ Object.assign(window.I18N.pt, {"Karşılaştırma": "Comparação", "Otomatik ba
       function (m) { var T = tr(m[1]); return '• Se perder: você terá uma segunda chance no Play-off 2 da ' + T + '.'; }]
   );
 })();
+
+/* ─── Dalga 1210 · düello ücreti yüzde 25 indirildi: (seviye + 4) × 15 €, en az 75 € ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["pt"] = window.I18N["pt"] || {};
+  Object.assign(S, {
+  "Senin düello ücretin: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Sua taxa de duelo: (nível + 4) × 15 €, no mínimo 75 €. Quem convida paga ao convidar e quem aceita, ao aceitar.",
+  "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Sua taxa é a mesma do duelo de pênaltis: (nível + 4) × 15 €, no mínimo 75 €. Quem convida paga ao convidar e quem aceita, ao aceitar."
+});
+})();
