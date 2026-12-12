@@ -9440,3 +9440,83 @@ Object.assign(window.I18N.es, {"Karşılaştırma": "Comparación", "Otomatik ba
   "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Tu tarifa es la misma que en el duelo de penaltis: (nivel + 4) × 15 €, mínimo 75 €. Quien invita paga al invitar y quien acepta, al aceptar."
 });
 })();
+
+/* ─── Dalga 1214 · Turnuva Enleri, bireysel ödül rozetleri, turnuva ödülü mesajı ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["es"] = window.I18N["es"] || {};
+  var Y = {
+ "Enler": "Los mejores",
+ "Turnuvanın Oyuncusu": "Jugador del Torneo",
+ "Turnuvanın 11'i": "Once Ideal del Torneo",
+ "Gol Kralı": "Máximo Goleador",
+ "Altın Eldiven": "Guante de Oro",
+ "Finalist": "Finalista",
+ "Yarı Finalist": "Semifinalista",
+ "Turnuvayı en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Se otorga al jugador que termina el torneo con la mayor Puntuación de Rendimiento.",
+ "Turnuvada en çok gol atan oyuncuya verilir.": "Se otorga al jugador que marca más goles en el torneo.",
+ "Turnuvada kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Se otorga a los 11 jugadores con la mayor Puntuación de Rendimiento en su posición.",
+ "Turnuvanın en başarılı kalecisine verilir.": "Se otorga al mejor portero del torneo.",
+ "Finale çıkan takımın gerçek oyuncularına verilir.": "Se otorga a los jugadores reales de los equipos que llegan a la final.",
+ "Yarı finale çıkan takımın gerçek oyuncularına verilir.": "Se otorga a los jugadores reales de los equipos que llegan a semifinales.",
+ "Play-off": "Play-off",
+ "Play-off 2": "Play-off 2",
+ "Grup": "Grupo",
+ "Son 32": "Dieciseisavos",
+ "Son 16": "Octavos",
+ "Çeyrek": "Cuartos",
+ "Yarı F.": "Semis",
+ "Final": "Final",
+ "Sezon": "Temporada",
+ "Henüz maç oynanmadı.": "Aún no se ha jugado ningún partido.",
+ "İcraat Puanı": "Puntuación de Rendimiento",
+ "Maç": "Partidos",
+ "Dakika": "Minutos",
+ "Gol": "Goles",
+ "Asist": "Asistencias",
+ "Reyting": "Valoración",
+ "Maçın Adamı": "Jugador del Partido",
+ "Tur": "Ronda",
+ "Rakip": "Rival",
+ "Skor": "Resultado",
+ "Rey.": "Val.",
+ "asist": "asistencia",
+ "gol": "goles",
+ "maç": "partidos",
+ "dk": "min",
+ "dk'da 1 gol": "min por gol",
+ "Kur.": "Par.",
+ "Gol yemeden": "Porterías a cero",
+ "Kurtarış": "Paradas",
+ "Yenilen gol": "Goles encajados",
+ "Ort. reyting": "Val. media",
+ "Turnuva Ödülleri": "Premios del Torneo",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış, geçilen tur ve şampiyonluktan hesaplanır.": "La Puntuación de Rendimiento se calcula con la valoración, goles, asistencias, jugador del partido, porterías a cero, paradas, rondas superadas y el título.",
+ "Ödüller final bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Los premios llegan a tu bandeja de entrada al terminar la final; con Recoger pasan a tu cartera.",
+ "reyting": "valoración",
+ "maç gol yemedi": "porterías a cero",
+ "kurtarış": "paradas",
+ "finale çıktı": "llegó a la final",
+ "yarı finale çıktı": "llegó a semifinales",
+ "Tebrikler! Turnuvadaki performansınla aşağıdaki ödülleri kazandın.": "¡Enhorabuena! Con tu rendimiento en el torneo has ganado los siguientes premios.",
+ "Turnuva ödüllerin": "Tus premios del torneo",
+ "Toplam": "Total",
+ "Toplandı": "Recogido",
+ "Topla": "Recoger",
+ "Bağlantı yok, tekrar dene.": "Sin conexión, inténtalo de nuevo.",
+ "Bu ödülü zaten topladın.": "Ya has recogido esta recompensa.",
+ "Ödül bulunamadı.": "Recompensa no encontrada.",
+ "Ödeme yapılamadı, tekrar dene.": "El pago falló, inténtalo de nuevo.",
+ "TURNUVA ÖDÜLÜ": "PREMIO DEL TORNEO",
+ "Elmas": "Diamantes",
+ "Euro": "Euro",
+ "HESABA GEÇTİ": "ABONADO",
+ "Bireysel Ödüller": "Premios individuales",
+ "ödül": "premios",
+ "ÖDÜL VİTRİNİ": "VITRINA DE PREMIOS"
+};
+  Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  window.I18N_PATTERNS["es"] = window.I18N_PATTERNS["es"] || [];
+  window.I18N_PATTERNS["es"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Temporada $2 · Tus premios del torneo"]);
+})();

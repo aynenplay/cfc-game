@@ -9828,3 +9828,83 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
   "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Your fee is the same as the penalty duel: (level + 4) × 15 €, at least 75 €. The inviter pays when inviting, the other player when accepting."
 });
 })();
+
+/* ─── Dalga 1214 · Turnuva Enleri, bireysel ödül rozetleri, turnuva ödülü mesajı ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["en"] = window.I18N["en"] || {};
+  var Y = {
+ "Enler": "Best",
+ "Turnuvanın Oyuncusu": "Player of the Tournament",
+ "Turnuvanın 11'i": "Tournament Best XI",
+ "Gol Kralı": "Top Scorer",
+ "Altın Eldiven": "Golden Glove",
+ "Finalist": "Finalist",
+ "Yarı Finalist": "Semi-finalist",
+ "Turnuvayı en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Awarded to the player who finishes the tournament with the highest Performance Score.",
+ "Turnuvada en çok gol atan oyuncuya verilir.": "Awarded to the player who scores the most goals in the tournament.",
+ "Turnuvada kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Awarded to the 11 players with the highest Performance Score in their position.",
+ "Turnuvanın en başarılı kalecisine verilir.": "Awarded to the best goalkeeper of the tournament.",
+ "Finale çıkan takımın gerçek oyuncularına verilir.": "Awarded to the real players of the teams that reach the final.",
+ "Yarı finale çıkan takımın gerçek oyuncularına verilir.": "Awarded to the real players of the teams that reach the semi-finals.",
+ "Play-off": "Play-off",
+ "Play-off 2": "Play-off 2",
+ "Grup": "Group",
+ "Son 32": "Last 32",
+ "Son 16": "Last 16",
+ "Çeyrek": "Quarter",
+ "Yarı F.": "Semi",
+ "Final": "Final",
+ "Sezon": "Season",
+ "Henüz maç oynanmadı.": "No matches played yet.",
+ "İcraat Puanı": "Performance Score",
+ "Maç": "Matches",
+ "Dakika": "Minutes",
+ "Gol": "Goals",
+ "Asist": "Assists",
+ "Reyting": "Rating",
+ "Maçın Adamı": "Man of the Match",
+ "Tur": "Round",
+ "Rakip": "Opponent",
+ "Skor": "Score",
+ "Rey.": "Rtg.",
+ "asist": "assist",
+ "gol": "goals",
+ "maç": "matches",
+ "dk": "min",
+ "dk'da 1 gol": "min per goal",
+ "Kur.": "Sav.",
+ "Gol yemeden": "Clean sheets",
+ "Kurtarış": "Saves",
+ "Yenilen gol": "Goals conceded",
+ "Ort. reyting": "Avg. rating",
+ "Turnuva Ödülleri": "Tournament Awards",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış, geçilen tur ve şampiyonluktan hesaplanır.": "Performance Score is calculated from rating, goals, assists, man of the match, clean sheets, saves, rounds reached and the title.",
+ "Ödüller final bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Awards arrive in your inbox when the final ends; Collect moves them to your wallet.",
+ "reyting": "rating",
+ "maç gol yemedi": "clean sheets",
+ "kurtarış": "saves",
+ "finale çıktı": "reached the final",
+ "yarı finale çıktı": "reached the semi-finals",
+ "Tebrikler! Turnuvadaki performansınla aşağıdaki ödülleri kazandın.": "Congratulations! Your performance in the tournament earned you the awards below.",
+ "Turnuva ödüllerin": "Your tournament awards",
+ "Toplam": "Total",
+ "Toplandı": "Collected",
+ "Topla": "Collect",
+ "Bağlantı yok, tekrar dene.": "No connection, try again.",
+ "Bu ödülü zaten topladın.": "You have already collected this reward.",
+ "Ödül bulunamadı.": "Reward not found.",
+ "Ödeme yapılamadı, tekrar dene.": "Payment failed, try again.",
+ "TURNUVA ÖDÜLÜ": "TOURNAMENT AWARD",
+ "Elmas": "Diamonds",
+ "Euro": "Euro",
+ "HESABA GEÇTİ": "CREDITED",
+ "Bireysel Ödüller": "Individual Awards",
+ "ödül": "awards",
+ "ÖDÜL VİTRİNİ": "AWARD SHOWCASE"
+};
+  Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  window.I18N_PATTERNS["en"] = window.I18N_PATTERNS["en"] || [];
+  window.I18N_PATTERNS["en"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Season $2 · Your Tournament Awards"]);
+})();

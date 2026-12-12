@@ -9469,3 +9469,83 @@ Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otoma
   "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Твоя плата такая же, как в пенальти-дуэли: (уровень + 4) × 15 €, минимум 75 €. Пригласивший платит при приглашении, принявший — при принятии."
 });
 })();
+
+/* ─── Dalga 1214 · Turnuva Enleri, bireysel ödül rozetleri, turnuva ödülü mesajı ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["ru"] = window.I18N["ru"] || {};
+  var Y = {
+ "Enler": "Лучшие",
+ "Turnuvanın Oyuncusu": "Игрок турнира",
+ "Turnuvanın 11'i": "Символическая сборная турнира",
+ "Gol Kralı": "Лучший бомбардир",
+ "Altın Eldiven": "Золотая перчатка",
+ "Finalist": "Финалист",
+ "Yarı Finalist": "Полуфиналист",
+ "Turnuvayı en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Вручается игроку, завершившему турнир с самым высоким баллом эффективности.",
+ "Turnuvada en çok gol atan oyuncuya verilir.": "Вручается игроку, забившему больше всех голов на турнире.",
+ "Turnuvada kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Вручается 11 игрокам с самым высоким баллом эффективности на своей позиции.",
+ "Turnuvanın en başarılı kalecisine verilir.": "Вручается лучшему вратарю турнира.",
+ "Finale çıkan takımın gerçek oyuncularına verilir.": "Вручается реальным игрокам команд, вышедших в финал.",
+ "Yarı finale çıkan takımın gerçek oyuncularına verilir.": "Вручается реальным игрокам команд, вышедших в полуфинал.",
+ "Play-off": "Плей-офф",
+ "Play-off 2": "Плей-офф 2",
+ "Grup": "Группа",
+ "Son 32": "1/16",
+ "Son 16": "1/8",
+ "Çeyrek": "1/4",
+ "Yarı F.": "1/2",
+ "Final": "Финал",
+ "Sezon": "Сезон",
+ "Henüz maç oynanmadı.": "Матчей пока не было.",
+ "İcraat Puanı": "Балл эффективности",
+ "Maç": "Матчи",
+ "Dakika": "Минуты",
+ "Gol": "Голы",
+ "Asist": "Передачи",
+ "Reyting": "Рейтинг",
+ "Maçın Adamı": "Игрок матча",
+ "Tur": "Раунд",
+ "Rakip": "Соперник",
+ "Skor": "Счёт",
+ "Rey.": "Рейт.",
+ "asist": "передача",
+ "gol": "голов",
+ "maç": "матчей",
+ "dk": "мин",
+ "dk'da 1 gol": "мин на гол",
+ "Kur.": "Сейв.",
+ "Gol yemeden": "Сухие матчи",
+ "Kurtarış": "Сейвы",
+ "Yenilen gol": "Пропущено",
+ "Ort. reyting": "Ср. рейтинг",
+ "Turnuva Ödülleri": "Награды турнира",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış, geçilen tur ve şampiyonluktan hesaplanır.": "Балл эффективности складывается из рейтинга, голов, передач, наград «Игрок матча», сухих матчей, сейвов, пройденных раундов и титула.",
+ "Ödüller final bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Награды приходят во входящие после финала; кнопка «Забрать» переводит их в кошелёк.",
+ "reyting": "рейтинг",
+ "maç gol yemedi": "сухих матчей",
+ "kurtarış": "сейвов",
+ "finale çıktı": "вышла в финал",
+ "yarı finale çıktı": "вышла в полуфинал",
+ "Tebrikler! Turnuvadaki performansınla aşağıdaki ödülleri kazandın.": "Поздравляем! За игру на турнире ты получил следующие награды.",
+ "Turnuva ödüllerin": "Твои награды турнира",
+ "Toplam": "Итого",
+ "Toplandı": "Получено",
+ "Topla": "Забрать",
+ "Bağlantı yok, tekrar dene.": "Нет соединения, попробуй снова.",
+ "Bu ödülü zaten topladın.": "Ты уже забрал эту награду.",
+ "Ödül bulunamadı.": "Награда не найдена.",
+ "Ödeme yapılamadı, tekrar dene.": "Оплата не прошла, попробуй снова.",
+ "TURNUVA ÖDÜLÜ": "НАГРАДА ТУРНИРА",
+ "Elmas": "Алмазы",
+ "Euro": "Евро",
+ "HESABA GEÇTİ": "ЗАЧИСЛЕНО",
+ "Bireysel Ödüller": "Личные награды",
+ "ödül": "наград",
+ "ÖDÜL VİTRİNİ": "ВИТРИНА НАГРАД"
+};
+  Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  window.I18N_PATTERNS["ru"] = window.I18N_PATTERNS["ru"] || [];
+  window.I18N_PATTERNS["ru"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Сезон $2 · Твои награды турнира"]);
+})();

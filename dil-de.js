@@ -7829,3 +7829,83 @@ Object.assign(window.I18N.de, {"Karşılaştırma": "Vergleich", "Otomatik başl
   "Senin ücretin penaltı düellosuyla aynı: (seviye + 4) × 15 €, en az 75 €. Davet eden davet ederken, kabul eden kabul ederken öder.": "Deine Gebühr ist dieselbe wie beim Elfmeter-Duell: (Level + 4) × 15 €, mindestens 75 €. Der Einladende zahlt beim Einladen, der andere beim Annehmen."
 });
 })();
+
+/* ─── Dalga 1214 · Turnuva Enleri, bireysel ödül rozetleri, turnuva ödülü mesajı ─── */
+(function () {
+  window.I18N = window.I18N || {};
+  var S = window.I18N["de"] = window.I18N["de"] || {};
+  var Y = {
+ "Enler": "Die Besten",
+ "Turnuvanın Oyuncusu": "Spieler des Turniers",
+ "Turnuvanın 11'i": "Elf des Turniers",
+ "Gol Kralı": "Torschützenkönig",
+ "Altın Eldiven": "Goldener Handschuh",
+ "Finalist": "Finalist",
+ "Yarı Finalist": "Halbfinalist",
+ "Turnuvayı en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Wird an den Spieler vergeben, der das Turnier mit der höchsten Leistungspunktzahl beendet.",
+ "Turnuvada en çok gol atan oyuncuya verilir.": "Wird an den Spieler mit den meisten Toren im Turnier vergeben.",
+ "Turnuvada kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Wird an die 11 Spieler mit der höchsten Leistungspunktzahl auf ihrer Position vergeben.",
+ "Turnuvanın en başarılı kalecisine verilir.": "Wird an den besten Torhüter des Turniers vergeben.",
+ "Finale çıkan takımın gerçek oyuncularına verilir.": "Wird an die echten Spieler der Finalteams vergeben.",
+ "Yarı finale çıkan takımın gerçek oyuncularına verilir.": "Wird an die echten Spieler der Halbfinalteams vergeben.",
+ "Play-off": "Play-off",
+ "Play-off 2": "Play-off 2",
+ "Grup": "Gruppe",
+ "Son 32": "Letzte 32",
+ "Son 16": "Achtelfinale",
+ "Çeyrek": "Viertel",
+ "Yarı F.": "Halbf.",
+ "Final": "Finale",
+ "Sezon": "Saison",
+ "Henüz maç oynanmadı.": "Noch keine Spiele gespielt.",
+ "İcraat Puanı": "Leistungspunkte",
+ "Maç": "Spiele",
+ "Dakika": "Minuten",
+ "Gol": "Tore",
+ "Asist": "Vorlagen",
+ "Reyting": "Bewertung",
+ "Maçın Adamı": "Spieler des Spiels",
+ "Tur": "Runde",
+ "Rakip": "Gegner",
+ "Skor": "Ergebnis",
+ "Rey.": "Bew.",
+ "asist": "Vorlage",
+ "gol": "Tore",
+ "maç": "Spiele",
+ "dk": "Min.",
+ "dk'da 1 gol": "Min. pro Tor",
+ "Kur.": "Par.",
+ "Gol yemeden": "Zu-null-Spiele",
+ "Kurtarış": "Paraden",
+ "Yenilen gol": "Gegentore",
+ "Ort. reyting": "Ø Bewertung",
+ "Turnuva Ödülleri": "Turnierauszeichnungen",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış, geçilen tur ve şampiyonluktan hesaplanır.": "Die Leistungspunkte ergeben sich aus Bewertung, Toren, Vorlagen, Spieler des Spiels, Zu-null-Spielen, Paraden, erreichten Runden und dem Titel.",
+ "Ödüller final bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Die Auszeichnungen kommen nach dem Finale in deinen Posteingang; mit Einsammeln gehen sie in deine Geldbörse.",
+ "reyting": "Bewertung",
+ "maç gol yemedi": "Zu-null-Spiele",
+ "kurtarış": "Paraden",
+ "finale çıktı": "hat das Finale erreicht",
+ "yarı finale çıktı": "hat das Halbfinale erreicht",
+ "Tebrikler! Turnuvadaki performansınla aşağıdaki ödülleri kazandın.": "Glückwunsch! Mit deiner Leistung im Turnier hast du die folgenden Auszeichnungen gewonnen.",
+ "Turnuva ödüllerin": "Deine Turnierauszeichnungen",
+ "Toplam": "Gesamt",
+ "Toplandı": "Eingesammelt",
+ "Topla": "Einsammeln",
+ "Bağlantı yok, tekrar dene.": "Keine Verbindung, versuche es erneut.",
+ "Bu ödülü zaten topladın.": "Du hast diese Belohnung bereits eingesammelt.",
+ "Ödül bulunamadı.": "Belohnung nicht gefunden.",
+ "Ödeme yapılamadı, tekrar dene.": "Zahlung fehlgeschlagen, versuche es erneut.",
+ "TURNUVA ÖDÜLÜ": "TURNIERAUSZEICHNUNG",
+ "Elmas": "Diamanten",
+ "Euro": "Euro",
+ "HESABA GEÇTİ": "GUTGESCHRIEBEN",
+ "Bireysel Ödüller": "Einzelauszeichnungen",
+ "ödül": "Auszeichnungen",
+ "ÖDÜL VİTRİNİ": "AUSZEICHNUNGSVITRINE"
+};
+  Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  window.I18N_PATTERNS["de"] = window.I18N_PATTERNS["de"] || [];
+  window.I18N_PATTERNS["de"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Saison $2 · Deine Turnierauszeichnungen"]);
+})();
