@@ -26610,8 +26610,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.613b7d62.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.613b7d62.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.1baa4854.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.1baa4854.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -36882,6 +36882,31 @@ function _oyGogusYazi(img, M, mk, w, h) {
   tx.drawImage(img, cx - ww / 2, cy - hh / 2, ww, hh);
   return tx.getImageData(0, 0, w, h).data;
 }
+// 1218 — milli forma: göğsün ortasında forma numarası. Gövde ekseni _oyGogusYazi ile aynı ölçüden (eğik yazı kayması yok),
+//   dikeyde CSC yazısının yeri; boyu arma genişliğine bağlı. Maske beyaz: _oyGogusYazi gibi yazı rengiyle boyanır.
+function _oyGogusNo(no, M, mk, w, h) {
+  let yb = -1;
+  for (let y = h - 1; y >= 0 && yb < 0; y--) for (let x = 0; x < w; x++) if (mk[(y * w + x) * 4] > 127) { yb = y; break; }
+  if (yb < 0) return null;
+  let top = 0, say = 0;
+  for (let y = Math.round(yb - M.a[2] * 1.2); y <= yb - M.a[2] * .3; y++) {
+    let l = -1, r = -1;
+    for (let x = 0; x < w; x++) if (mk[(y * w + x) * 4] > 127) { if (l < 0) l = x; r = x; }
+    if (l >= 0) { top += (l + r) / 2; say++; }
+  }
+  if (!say) return null;
+  const cx = top / say + M.a[2] * .18, cy = M.a[1] + M.a[2] * 1.25, hh = M.a[2] * 1.15;   // yaka ortası hizası · armanın hemen altı
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.font = '900 100px "Barlow Condensed"';
+  let m = x.measureText(no);
+  const fs = 100 * hh / Math.max(1, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+  x.font = '900 ' + fs.toFixed(2) + 'px "Barlow Condensed"';
+  m = x.measureText(no);
+  x.fillStyle = '#fff';
+  x.fillText(no, cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, cy - (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2);
+  return x.getImageData(0, 0, w, h).data;
+}
 function _oyYaziRenk(kit) {
   if (!kit) return '#1b264a';   // takımsız beyaz forma: lacivert
   const a = _oyHex(kit.shirt), b = _oyHex(kit.short);
@@ -36932,7 +36957,7 @@ async function _oySahneCiz(cv, o, onb) {
   }
   const M = OY_META.o[o.kod];
   const [oda, odaM, oy, oyM, logo, yazi] = await Promise.all([_oyResim(_oyUrl('oda.webp')), o.kit ? _oyResim(_oyUrl('oda-m.webp')) : null,
-    _oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? _oyResim(o.logo) : null, _oyResim(_oyUrl('csc-yazi.webp'))]);
+    _oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? _oyResim(o.logo) : null, o.milli ? null : _oyResim(_oyUrl('csc-yazi.webp'))]);   // 1218
   if (!oda || !oy || !oyM) return false;
   if (o.kit && o.no) await document.fonts.load('900 40px "Barlow Condensed"');
   const s = document.createElement('canvas'); s.width = OY_META.oda.w; s.height = OY_META.oda.h;
@@ -36955,7 +36980,7 @@ async function _oySahneCiz(cv, o, onb) {
   const L = _OY_LIN, kit = o.kit;
   let cl = null, beyaz = null, cS = null, cF = null, cN = null, nm = null;
   const lin = h => _oyHex(h).map(v => L[v]);
-  const yz = yazi ? _oyGogusYazi(yazi, M, mk, w, h) : null, cY = yz ? lin(_oyYaziRenk(kit)) : null;
+  const yz = o.milli ? (o.no ? _oyGogusNo(o.no, M, mk, w, h) : null) : (yazi ? _oyGogusYazi(yazi, M, mk, w, h) : null), cY = yz ? lin(_oyYaziRenk(kit)) : null;   // 1218
   if (kit) {
     cl = [lin(kit.shirt), lin(kit.short), lin(kit.socks)];
     beyaz = [kit.shirt, kit.short, kit.socks].map(r => String(r).toLowerCase() === '#ffffff');
@@ -37160,7 +37185,7 @@ function _oyNoRenk(kit) {
 // Odadaki forma: Ev / Dep kulüp formaları, Milli milli forma; kaleci kaleci formasıyla (forma + tozluk, şort setin)
 function _oyForma(tk, me, alt) {
   const kaleci = subPosGroupOf(alt) === 'GK';
-  const giy = (set, gk) => kaleci ? { shirt: gk.shirt, short: set.short, socks: gk.shirt } : set;
+  const giy = (set, gk) => kaleci ? { shirt: gk.shirt, short: gk.shirt, socks: gk.shirt } : set;   // 1218
   if (_oySet === 'M') {
     const cc = (typeof ntOwnCountry === 'function') ? ntOwnCountry() : null;
     const st = ntFormaSetleri(cc).setA;
@@ -37476,7 +37501,7 @@ function _oyZMilli() {
 }
 function _oyZForma(tk, vp, alt) {
   const kaleci = subPosGroupOf(alt) === 'GK';
-  const giy = (set, gk) => kaleci ? { shirt: gk.shirt, short: set.short, socks: gk.shirt } : set;
+  const giy = (set, gk) => kaleci ? { shirt: gk.shirt, short: gk.shirt, socks: gk.shirt } : set;   // 1218
   if (_oyZ.set === 'M' && vp.nationality) {
     const cc = vp.nationality, st = ntFormaSetleri(cc).setA;
     return { kit: giy(st, ntKaleciKiti(cc)), asili: st.shirt, formaNo: vp.num != null ? String(vp.num) : '', gogusCc: cc, gogus: null };
@@ -37524,7 +37549,7 @@ async function oyZiyaretTazele() {
   _oyCiz(v);
   const gogus = v.gogusCc ? await _oyBayrakArma(v.gogusCc) : v.gogus;
   if (_oyZ !== z) return;
-  const sahne = { kod: v.kod, kit: v.kit, no: v.kit ? v.formaNo : '', logo: v.kit ? gogus : null, numRenk: v.kit ? _oyNoRenk(v.kit) : null, asili: v.kit ? v.asili : null };
+  const sahne = { kod: v.kod, kit: v.kit, no: v.kit ? v.formaNo : '', logo: v.kit ? gogus : null, numRenk: v.kit ? _oyNoRenk(v.kit) : null, asili: v.kit ? v.asili : null, ...(v.kit && v.gogusCc ? { milli: true } : {}) };   // 1218
   const imza = JSON.stringify(sahne);
   if (imza !== _oySahneImza && await _oySahneCiz(document.getElementById('oyKartSahne'), sahne) && _oyZ === z) _oySahneImza = imza;
   // Kariyer sayıları ve kupalar (5 dk önbellek: _pmkKupalar)
@@ -37557,7 +37582,7 @@ async function oyKartTazele() {
     const v = _oyVeri();
     _oyCiz(v);
     const gogus = v.gogusCc ? await _oyBayrakArma(v.gogusCc) : v.gogus;
-    const sahne = { kod: v.kod, kit: v.kit, no: v.kit ? v.formaNo : '', logo: v.kit ? gogus : null, numRenk: v.kit ? _oyNoRenk(v.kit) : null, asili: v.kit ? v.asili : null };
+    const sahne = { kod: v.kod, kit: v.kit, no: v.kit ? v.formaNo : '', logo: v.kit ? gogus : null, numRenk: v.kit ? _oyNoRenk(v.kit) : null, asili: v.kit ? v.asili : null, ...(v.kit && v.gogusCc ? { milli: true } : {}) };   // 1218
     const imza = JSON.stringify(sahne);
     if (imza !== _oySahneImza) {
       if (_oyAcilisSurer()) _oySahneSonra();   // 816
