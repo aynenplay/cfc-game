@@ -9542,7 +9542,10 @@ Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otoma
  "HESABA GEÇTİ": "ЗАЧИСЛЕНО",
  "Bireysel Ödüller": "Личные награды",
  "ödül": "наград",
- "ÖDÜL VİTRİNİ": "ВИТРИНА НАГРАД"
+ "ÖDÜL VİTRİNİ": "ВИТРИНА НАГРАД",
+ "Turnuva sonuçlandıktan sonra sonuçlar burada açıklanacak.": "Результаты будут объявлены здесь после завершения турнира.",
+ "Önceki Sezon": "Прошлый сезон",
+ "Bu Sezon": "Этот сезон"
 };
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
   window.I18N_PATTERNS = window.I18N_PATTERNS || {};

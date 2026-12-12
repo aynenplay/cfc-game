@@ -9499,7 +9499,10 @@ Object.assign(window.I18N.pt, {"Karşılaştırma": "Comparação", "Otomatik ba
  "HESABA GEÇTİ": "CREDITADO",
  "Bireysel Ödüller": "Prêmios individuais",
  "ödül": "prêmios",
- "ÖDÜL VİTRİNİ": "VITRINE DE PRÊMIOS"
+ "ÖDÜL VİTRİNİ": "VITRINE DE PRÊMIOS",
+ "Turnuva sonuçlandıktan sonra sonuçlar burada açıklanacak.": "Os resultados serão anunciados aqui quando o torneio terminar.",
+ "Önceki Sezon": "Temporada anterior",
+ "Bu Sezon": "Esta temporada"
 };
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
   window.I18N_PATTERNS = window.I18N_PATTERNS || {};
