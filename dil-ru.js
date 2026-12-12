@@ -9545,10 +9545,30 @@ Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otoma
  "ÖDÜL VİTRİNİ": "ВИТРИНА НАГРАД",
  "Turnuva sonuçlandıktan sonra sonuçlar burada açıklanacak.": "Результаты будут объявлены здесь после завершения турнира.",
  "Önceki Sezon": "Прошлый сезон",
- "Bu Sezon": "Этот сезон"
+ "Bu Sezon": "Этот сезон",
+ "Sezonun Oyuncusu": "Игрок сезона",
+ "Sezonun 11'i": "Символическая сборная сезона",
+ "Ligi en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Вручается игроку, завершившему лигу с самым высоким баллом эффективности.",
+ "Ligde en çok gol atan oyuncuya verilir.": "Вручается игроку, забившему больше всех голов в лиге.",
+ "Ligde kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Вручается 11 игрокам с самым высоким баллом эффективности на своей позиции в лиге.",
+ "Ligin en başarılı kalecisine verilir.": "Вручается лучшему вратарю лиги.",
+ "Lig Ödülleri": "Награды лиги",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış ve lig sıralamasından hesaplanır.": "Балл эффективности складывается из рейтинга, голов, передач, наград «Игрок матча», сухих матчей, сейвов и места в лиге.",
+ "Ödüller son lig maçı bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Награды приходят во входящие после последнего матча лиги; кнопка «Забрать» переводит их в кошелёк.",
+ "Tebrikler! Ligdeki performansınla aşağıdaki ödülleri kazandın.": "Поздравляем! За игру в лиге ты получил следующие награды.",
+ "Lig ödüllerin": "Твои награды лиги",
+ "LİG ÖDÜLÜ": "НАГРАДА ЛИГИ",
+ "Lig tamamlandıktan sonra sonuçlar burada açıklanacak.": "Результаты будут объявлены здесь после завершения лиги.",
+ "Hafta": "Неделя",
+ "Son 64": "1/32",
+ "Son 128": "1/64"
 };
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
   window.I18N_PATTERNS = window.I18N_PATTERNS || {};
   window.I18N_PATTERNS["ru"] = window.I18N_PATTERNS["ru"] || [];
   window.I18N_PATTERNS["ru"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Сезон $2 · Твои награды турнира"]);
+  window.ENL_DIL_FIN = "Финалист";   // turnuva ödülü: finale çıkan (şampiyon dahil)
+  window.ENL_DIL_LIG = ["", "Суперлига", "2-й дивизион", "3-й дивизион", "4-й дивизион", "5-й дивизион", "6-й дивизион"];   // 1215 — Enler: lig adları
+  window.I18N_PATTERNS["ru"].push([/^(.+) Sezon (\d+) · Lig Ödüllerin$/, function (m) { var i = ["", "Süper Lig", "1. Lig", "2. Lig", "3. Lig", "4. Lig", "5. Lig"].indexOf(m[1]); return (i > 0 ? window.ENL_DIL_LIG[i] : m[1]) + ' Сезон ' + m[2] + ' · Твои награды лиги'; }]);
+
 })();

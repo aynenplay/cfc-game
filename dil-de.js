@@ -7905,10 +7905,30 @@ Object.assign(window.I18N.de, {"Karşılaştırma": "Vergleich", "Otomatik başl
  "ÖDÜL VİTRİNİ": "AUSZEICHNUNGSVITRINE",
  "Turnuva sonuçlandıktan sonra sonuçlar burada açıklanacak.": "Die Ergebnisse werden hier bekanntgegeben, sobald das Turnier beendet ist.",
  "Önceki Sezon": "Vorherige Saison",
- "Bu Sezon": "Diese Saison"
+ "Bu Sezon": "Diese Saison",
+ "Sezonun Oyuncusu": "Spieler der Saison",
+ "Sezonun 11'i": "Elf der Saison",
+ "Ligi en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Wird an den Spieler vergeben, der die Liga mit der höchsten Leistungspunktzahl beendet.",
+ "Ligde en çok gol atan oyuncuya verilir.": "Wird an den Spieler mit den meisten Toren in der Liga vergeben.",
+ "Ligde kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Wird an die 11 Spieler mit der höchsten Leistungspunktzahl auf ihrer Position in der Liga vergeben.",
+ "Ligin en başarılı kalecisine verilir.": "Wird an den besten Torhüter der Liga vergeben.",
+ "Lig Ödülleri": "Ligaauszeichnungen",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış ve lig sıralamasından hesaplanır.": "Die Leistungspunkte ergeben sich aus Bewertung, Toren, Vorlagen, Spieler des Spiels, Zu-null-Spielen, Paraden und der Ligaplatzierung.",
+ "Ödüller son lig maçı bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Die Auszeichnungen kommen nach dem letzten Ligaspiel in deinen Posteingang; mit Einsammeln gehen sie in deine Geldbörse.",
+ "Tebrikler! Ligdeki performansınla aşağıdaki ödülleri kazandın.": "Glückwunsch! Mit deiner Leistung in der Liga hast du die folgenden Auszeichnungen gewonnen.",
+ "Lig ödüllerin": "Deine Ligaauszeichnungen",
+ "LİG ÖDÜLÜ": "LIGAAUSZEICHNUNG",
+ "Lig tamamlandıktan sonra sonuçlar burada açıklanacak.": "Die Ergebnisse werden hier bekanntgegeben, sobald die Liga beendet ist.",
+ "Hafta": "Woche",
+ "Son 64": "Letzte 64",
+ "Son 128": "Letzte 128"
 };
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
   window.I18N_PATTERNS = window.I18N_PATTERNS || {};
   window.I18N_PATTERNS["de"] = window.I18N_PATTERNS["de"] || [];
   window.I18N_PATTERNS["de"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Saison $2 · Deine Turnierauszeichnungen"]);
+  window.ENL_DIL_FIN = "Finalist";   // turnuva ödülü: finale çıkan (şampiyon dahil)
+  window.ENL_DIL_LIG = ["", "Superliga", "1. Liga", "2. Liga", "3. Liga", "4. Liga", "5. Liga"];   // 1215 — Enler: lig adları
+  window.I18N_PATTERNS["de"].push([/^(.+) Sezon (\d+) · Lig Ödüllerin$/, function (m) { var i = ["", "Süper Lig", "1. Lig", "2. Lig", "3. Lig", "4. Lig", "5. Lig"].indexOf(m[1]); return (i > 0 ? window.ENL_DIL_LIG[i] : m[1]) + ' Saison ' + m[2] + ' · Deine Ligaauszeichnungen'; }]);
+
 })();

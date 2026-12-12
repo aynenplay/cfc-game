@@ -9904,10 +9904,30 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
  "ÖDÜL VİTRİNİ": "AWARD SHOWCASE",
  "Turnuva sonuçlandıktan sonra sonuçlar burada açıklanacak.": "Results will be announced here once the tournament is over.",
  "Önceki Sezon": "Previous Season",
- "Bu Sezon": "This Season"
+ "Bu Sezon": "This Season",
+ "Sezonun Oyuncusu": "Player of the Season",
+ "Sezonun 11'i": "Team of the Season",
+ "Ligi en yüksek İcraat Puanı ile bitiren oyuncuya verilir.": "Awarded to the player who finishes the league with the highest Performance Score.",
+ "Ligde en çok gol atan oyuncuya verilir.": "Awarded to the player who scores the most goals in the league.",
+ "Ligde kendi mevkisinde en yüksek İcraat Puanını alan 11 oyuncuya verilir.": "Awarded to the 11 players with the highest Performance Score in their position in the league.",
+ "Ligin en başarılı kalecisine verilir.": "Awarded to the best goalkeeper of the league.",
+ "Lig Ödülleri": "League Awards",
+ "İcraat Puanı; reyting, gol, asist, maçın adamı, gol yemeden biten maç, kurtarış ve lig sıralamasından hesaplanır.": "Performance Score is calculated from rating, goals, assists, man of the match, clean sheets, saves and the league standings.",
+ "Ödüller son lig maçı bitince gelen kutuna gelir, Topla ile cüzdanına geçer.": "Awards arrive in your inbox when the last league match ends; Collect moves them to your wallet.",
+ "Tebrikler! Ligdeki performansınla aşağıdaki ödülleri kazandın.": "Congratulations! Your performance in the league earned you the awards below.",
+ "Lig ödüllerin": "Your league awards",
+ "LİG ÖDÜLÜ": "LEAGUE AWARD",
+ "Lig tamamlandıktan sonra sonuçlar burada açıklanacak.": "Results will be announced here once the league is over.",
+ "Hafta": "Week",
+ "Son 64": "Last 64",
+ "Son 128": "Last 128"
 };
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
   window.I18N_PATTERNS = window.I18N_PATTERNS || {};
   window.I18N_PATTERNS["en"] = window.I18N_PATTERNS["en"] || [];
   window.I18N_PATTERNS["en"].push([/^(.+) Sezon (\d+) · Turnuva Ödüllerin$/, "$1 Season $2 · Your Tournament Awards"]);
+  window.ENL_DIL_FIN = "Finalist";   // turnuva ödülü: finale çıkan (şampiyon dahil)
+  window.ENL_DIL_LIG = ["", "Super League", "1st League", "2nd League", "3rd League", "4th League", "5th League"];   // 1215 — Enler: lig adları
+  window.I18N_PATTERNS["en"].push([/^(.+) Sezon (\d+) · Lig Ödüllerin$/, function (m) { var i = ["", "Süper Lig", "1. Lig", "2. Lig", "3. Lig", "4. Lig", "5. Lig"].indexOf(m[1]); return (i > 0 ? window.ENL_DIL_LIG[i] : m[1]) + ' Season ' + m[2] + ' · Your League Awards'; }]);
+
 })();
