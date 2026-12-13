@@ -1976,7 +1976,7 @@ input::placeholder,textarea::placeholder{ color:#9b998f; }
 .fs-sec .fs-say > .fs-n{ display:inline-flex !important; width:auto !important; flex:none !important; align-items:baseline; gap:5px; white-space:nowrap; padding:0; margin:0; background:none; border:0; }
 .fs-say b{ font-family:var(--disp); font-size:15px; font-weight:800; color:var(--txt); }
 .fs-say b.fs-yes{ color:var(--accent); } .fs-say b.fs-no{ color:var(--red); }
-.fs-iki{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:16px; align-items:start; }
+.fs-iki{ display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:16px; align-items:start; }
 .fs-blk{ display:flex; flex-direction:column; gap:8px; min-width:0; }
 .fs-aday{ display:flex; flex-direction:column; gap:6px; }
 .fs-aday .ul-a{ grid-template-columns:30px minmax(0,1fr) 90px 26px; }
@@ -2029,6 +2029,18 @@ input::placeholder,textarea::placeholder{ color:#9b998f; }
   .fs-s .fs-oy{ grid-column:3; grid-row:2; }
   .fs-s .fs-ver{ grid-column:2; grid-row:3; }
   .fs-s .fs-kal{ grid-column:3; grid-row:3; }
+}
+/* 1222 — aday satırında admin oy düzeltmesi − / + */
+.fs-aday .ul-a.fs-a{ grid-template-columns:30px minmax(0,1fr) 56px 24px 26px 62px; gap:8px; }
+.fs-adj{ font-size:11px; font-weight:800; text-align:right; white-space:nowrap; }
+.fs-adj.p{ color:#1e7fd8; } .fs-adj.m{ color:var(--red); }
+.fs-pm{ display:flex; gap:4px; }
+.fs-pm button{ width:29px; height:28px; padding:0; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--txt); font-family:var(--body); font-size:17px; font-weight:700; line-height:1; }
+.fs-pm button[data-fs-arti]{ color:var(--accent); border-color:rgba(15,157,88,.35); }
+.fs-pm button[data-fs-eksi]{ color:var(--red); border-color:rgba(215,38,61,.35); }
+.fs-pm button:disabled{ opacity:.3; cursor:default; }
+@media (max-width:600px){
+  .fs-aday .ul-a.fs-a{ grid-template-columns:26px minmax(0,1fr) 34px 22px 24px 62px; gap:7px; }
 }
 </style>
 </head>
@@ -6232,21 +6244,25 @@ async function fsYukle(ac, r){
     const oyl=Array.isArray(d.oylar)?d.oylar:[];
     const oyMap={}; oyl.forEach(o=>{ if(o && o.voter!=null && !oyMap[o.voter]) oyMap[o.voter]=o; });
     const K=(Array.isArray(d.kaptanlar)?d.kaptanlar:[]).map(k=>({ ...k, oy:oyMap[k.anahtar]||null }));
-    ac._fs={ r, d, ad, oyl, K, f:(ac._fs&&ac._fs.f)||'tum' };
+    const dz=(d.duzelt && typeof d.duzelt==='object')?d.duzelt:{};   // 1222
+    ac._fs={ r, d, ad, oyl, K, dz, f:(ac._fs&&ac._fs.f)||'tum' };
     fsCiz(ac);
   }catch(e){ sec.innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; delete sec.dataset.yuklendi; }
 }
 function fsCiz(ac){
   const sec=ac.querySelector('.fs-sec'), S=ac._fs; if(!sec||!S) return;
-  const { r, d, ad, oyl, K } = S, cc=r.cc;
+  const { r, d, ad, oyl, K } = S, cc=r.cc, dz=S.dz||{};
   const faz=UL_FAZ[d.faz]||[d.faz||'Seçim yok','#8a93a3'], acik=d.faz==='open'||d.faz==='voting';
   const v=K.filter(k=>k.oy).length;
-  const n={}; ad.forEach(a=>n[a]=0); oyl.forEach(o=>{ n[o.aday]=(n[o.aday]||0)+1; });
+  const n=fsSayilar(S), duz=d.faz==='open';   // 1222 — kaptan oyları + admin düzeltmesi
   const top=Object.values(n).reduce((a,b)=>a+b,0)||1, enc=Math.max(0,...Object.values(n));
   const logo=k=>{ const z=fedAnahtar(k,cc); return tkLogo(z.cc,z.ad); };
   const adaylar=ad.slice().sort((x,y)=>(n[y]||0)-(n[x]||0) || fedAnahtar(x,cc).ad.localeCompare(fedAnahtar(y,cc).ad,'tr'))
-    .map(a=>`<div class="ul-a${n[a]&&n[a]===enc?' lid':''}"><span class="tk-lg">${logo(a)}</span><b>${uEsc(fedKulupAd(a,cc))}</b>`
-      + `<span class="ul-bar"><i style="width:${Math.round((n[a]||0)/top*100)}%"></i></span><em>${n[a]||0}</em></div>`).join('');
+    .map((a,i)=>{ const f=Number(dz[a])||0;
+      return `<div class="ul-a fs-a${n[a]&&n[a]===enc?' lid':''}"><span class="tk-lg">${logo(a)}</span><b>${uEsc(fedKulupAd(a,cc))}</b>`
+      + `<span class="ul-bar"><i style="width:${Math.round((n[a]||0)/top*100)}%"></i></span>`
+      + `<small class="fs-adj${f>0?' p':f<0?' m':''}">${f?(f>0?'+':'−')+Math.abs(f):''}</small><em>${n[a]||0}</em>`
+      + `<span class="fs-pm"><button data-fs-eksi="${uEsc(a)}"${duz&&n[a]?'':' disabled'} aria-label="Oy azalt">−</button><button data-fs-arti="${uEsc(a)}"${duz?'':' disabled'} aria-label="Oy artır">+</button></span></div>`; }).join('');
   const L=K.map((k,i)=>({ k, i })).filter(x=>S.f==='tum' || (S.f==='var' ? x.k.oy : !x.k.oy))
     .sort((a,b)=>(!!b.k.oy-!!a.k.oy) || (a.k.oy ? String(b.k.oy.zaman).localeCompare(String(a.k.oy.zaman)) : Date.parse(b.k.son||0)-Date.parse(a.k.son||0)));
   const satir=({k,i})=>{
@@ -6269,6 +6285,7 @@ function fsCiz(ac){
   sec.querySelectorAll('[data-fs-f]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); S.f=b.dataset.fsF; fsCiz(ac); });
   sec.querySelectorAll('[data-fs-ver]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); fsOyVer(ac, K[+b.dataset.fsVer]); });
   sec.querySelectorAll('[data-fs-kal]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); fsOyKaldir(ac, K[+b.dataset.fsKal]); });
+  sec.querySelectorAll('[data-fs-arti],[data-fs-eksi]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); fsDuzelt(ac, b); });
 }
 function fsKim(k, cc){
   const g=fsGecen(k.son);
@@ -6277,7 +6294,7 @@ function fsKim(k, cc){
 const FS_HATA={ secim_kapali:'Seçim açık değil.', aday_degil:'Bu kulüp aday değil.', kaptan_degil:'Bu oyuncu artık bu federasyonun gerçek kaptanı değil.', zaten_oy:'Bu kaptanın oyu zaten var.', federasyon_yok:'Federasyon bulunamadı.' };
 function fsOyVer(ac, k){
   const S=ac._fs; if(!S||!k||k.oy) return;
-  const cc=S.r.cc, n={}; S.oyl.forEach(o=>{ n[o.aday]=(n[o.aday]||0)+1; });
+  const cc=S.r.cc, n=fsSayilar(S);
   let sec=null;
   const sirali=S.ad.slice().sort((x,y)=>(n[y]||0)-(n[x]||0) || fedAnahtar(x,cc).ad.localeCompare(fedAnahtar(y,cc).ad,'tr'));
   $('isKutu').innerHTML=`<h3>Oy ver</h3>${fsKim(k,cc)}<div class="fs-sec-ls">`
@@ -6311,9 +6328,28 @@ function fsOyKaldir(ac, k){
     }catch(e){ $('fsHata').textContent=e.message; b.disabled=false; b.textContent='Oyu kaldır'; }
   };
 }
+// 1222 — aday sayısı = kaptan oyları + admin düzeltmesi (0'ın altına inmez) · − / + düzeltme
+function fsSayilar(S){
+  const n={}; (S.ad||[]).forEach(a=>n[a]=0);
+  (S.oyl||[]).forEach(o=>{ n[o.aday]=(n[o.aday]||0)+1; });
+  Object.keys(S.dz||{}).forEach(a=>{ n[a]=Math.max(0,(n[a]||0)+(Number(S.dz[a])||0)); });
+  return n;
+}
+async function fsDuzelt(ac, b){
+  const S=ac._fs; if(!S||b.disabled) return;
+  const arti=b.hasAttribute('data-fs-arti'), aday=arti?b.dataset.fsArti:b.dataset.fsEksi, once=fsSayilar(S)[aday]||0;
+  ac.querySelectorAll('.fs-pm button').forEach(x=>x.disabled=true);
+  try{
+    const s=await fbRpc('admin_fed_oy_duzelt',{ p_cc:S.r.cc, p_aday:aday, p_fark:arti?1:-1 });
+    if(!s || s.ok===false) throw new Error(({ sifir_alti:'Oy 0\'ın altına inemez.', ...FS_HATA })[s&&s.error]||(s&&s.error)||'Kaydedilemedi');
+    S.dz={ ...(S.dz||{}), [aday]:Number(s.fark)||0 };
+    const fark=(fsSayilar(S)[aday]||0)-once; if(fark) fsSatirOy(S.r.cc, fark, true);
+    fsCiz(ac);
+  }catch(e){ alert(e.message); fsCiz(ac); }
+}
 // Liste satırındaki OY sayısı ve önbellek (ayrıntı kapanmadan güncellensin)
-function fsSatirOy(cc, f){
-  const x=(UO.veri||[]).find(o=>o.cc===cc); if(x){ x.oy=tkN(x.oy)+f; if(x.oy_gercek!=null) x.oy_gercek=tkN(x.oy_gercek)+f; }
+function fsSatirOy(cc, f, sadeceOy){
+  const x=(UO.veri||[]).find(o=>o.cc===cc); if(x){ x.oy=tkN(x.oy)+f; if(x.oy_gercek!=null && !sadeceOy) x.oy_gercek=tkN(x.oy_gercek)+f; }
   const b=document.querySelector(`.ul-r[data-cc="${cc}"] .ul-oy`); if(!b||!x) return;
   b.classList.toggle('s0', !tkN(x.oy)); b.innerHTML=`<b>${tkN(x.oy)}</b><small>${tkN(x.oy)?tkN(x.oy_gercek)+' gerçek':''}</small>`;
 }
