@@ -133,7 +133,7 @@ window._cftDilBelirle = function(){
 //  görmez. Sözlük inmezse oyun Türkçe açılır — asla boş ekran kalmaz.
 // ═══════════════════════════════════════════════════════════════════
 window._i18nSozlukVar = {};
-window._i18nSozlukSurum = '1215';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
+window._i18nSozlukSurum = '1225';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
 
 window._i18nPerdeAc = function(){
   try {
@@ -26610,8 +26610,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.e2e230e4.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.e2e230e4.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.d89851de.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.d89851de.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -33345,6 +33345,7 @@ body.tk-canli #page-team #team-formation #formationLockNote{display:none !import
     if (typeof MS === 'undefined' || !MS || !MS._tacticControlsActive) return;
     if (!gBekleyen) gBekleyen = { dizilis: false };
     if (tur === 'dizilis') gBekleyen.dizilis = true;
+    if (tur === 'bireysel') gBekleyen.bireysel = true;   // 1225 — bireysel talimat
     if (gTimer) clearTimeout(gTimer);
     gTimer = setTimeout(gonder, 450);
     bantCiz();
@@ -33374,6 +33375,7 @@ body.tk-canli #page-team #team-formation #formationLockNote{display:none !import
     if (typeof edgeCall !== 'function') return;
     const body = { strategy: { ...activeStrategy } };
     if (b.dizilis) { const d = dizilisPaketi(); if (d) { body.formation = d.f; body.lineup = d.l; } }
+    if (b.bireysel && Array.isArray(MS._btKuyruk) && MS._btKuyruk.length) body.bireysel = MS._btKuyruk.splice(0);   // 1225
     ucus = true;
     try {
       const r = await edgeCall('match_taktik', { match_key: MS.match_key }, { body });
@@ -33382,8 +33384,8 @@ body.tk-canli #page-team #team-formation #formationLockNote{display:none !import
         MS._mkHedefN = Math.max(MS._mkHedefN || 0, MS._mkPlanN || 0) + 1;
         flash('✓ Taktik ' + r.data.gecerli + '. dakikadan itibaren geçerli');
       }
-      else flash(HATA[r && r.data && r.data.error] || 'Taktik gönderilemedi — tekrar dene');
-    } catch (e) { flash('Taktik gönderilemedi — bağlantını kontrol et'); }
+      else { if (body.bireysel && typeof btGonderimHata === 'function') btGonderimHata(body.bireysel); flash(HATA[r && r.data && r.data.error] || 'Taktik gönderilemedi — tekrar dene'); }
+    } catch (e) { if (body.bireysel && typeof btGonderimHata === 'function') btGonderimHata(body.bireysel); flash('Taktik gönderilemedi — bağlantını kontrol et'); }
     ucus = false;
   }
   function macTaktikBekliyor() { return !!gTimer || ucus; }
@@ -34284,6 +34286,7 @@ function planYaz(hedef, kaynak) {
   function mkCanliEsle(row, faz) {
     try {
       if (!row || typeof MS === 'undefined' || !MS || !MS.match_key || row.match_key !== MS.match_key) return;
+      try { if (typeof btCanliEsle === 'function') btCanliEsle(row, MS._isNational ? MS._ntTaraf : benimTaraf()); } catch (e) {}   // 1225 — bireysel talimatlar
       if (faz === 'ilk') { kadroKur(row); kontrolAc(); return; }
       yerleriUygula(row);
       aynaKur(row);
@@ -34442,6 +34445,7 @@ function planYaz(hedef, kaynak) {
       if (!kok || kok.offsetParent === null || !oyEl || !oyEl.children.length) return;
       if (typeof _msCanControlTactics === 'function' && !_msCanControlTactics()) return;
       const mb = document.getElementById('moBal'); if (mb && mb.classList.contains('acik')) return;
+      const bb = document.getElementById('btBal'); if (bb && bb.classList.contains('acik')) return;   // 1225
       const dk = Math.floor((MS._displayMin || MS.minute) || 0);
       if (dk === _mzKdDk) return;
       _mzKdDk = dk;
@@ -34480,7 +34484,7 @@ function planYaz(hedef, kaynak) {
       <div class="${bas}-name" data-noi18n>${E(kisa)}</div>
       <div class="${bas}-bottom"><div class="${bas}-pos">${E(etk)}</div></div>
       ${iz.length ? `<div class="mz-iz">${iz.join('')}</div>` : ''}
-      ${dis ? '<span class="fpn-uyari">!</span>' : ''}${rt}${o.sakat ? `<span class="mz-sk">${ICON.sakat}</span>` : ''}
+      ${dis ? '<span class="fpn-uyari">!</span>' : ''}${rt}${o.sakat ? `<span class="mz-sk">${ICON.sakat}</span>` : ''}${(!o.yedek && o.slot && typeof btKart === 'function') ? btKart(q, o.slot.s, 'c') : ''}
       ${(typeof _dzKdSeg === 'function') ? _dzKdSeg(kd, bas + '-kd') : ''}
     </div>`;
   }
@@ -35954,6 +35958,41 @@ async function _sfSozlesmeGonder() {
 .mo-ad{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 8px;border-radius:8px;background:#0d1117;border:1px solid rgba(255,255,255,.18);
   font:800 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;white-space:nowrap;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.5);display:none;pointer-events:none}
 .mo-ad.acik{display:block}
+/* 1225 — bireysel talimat: kartın sağ üst köşesindeki düğme + sekmeli baloncuk (Özcan 13.12: oyuncu başına en fazla 1 talimat) */
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .bt-d{position:absolute;top:-8px;right:-8px;z-index:7;width:20px;height:20px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#161a22;border:1.5px solid var(--tc,#00e676);color:var(--tc,#00e676);box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .bt-d::before{content:'';position:absolute;inset:-7px}
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .bt-d svg{width:12px;height:12px;display:block;pointer-events:none}
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .bt-d.bos{border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.7)}
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .fpn-circle:has(.fpn-status) .bt-d,#tacSub-lineup.dz .fpn-circle:has(.mz-rt) .bt-d{top:14px}
+:is(#team-formation,#nt-formation,#tacSub-lineup).dz .dz-hayalet .bt-d,#tacSub-lineup.dz .fpn.mz-sakat .bt-d{display:none}
+#btBal{position:fixed;left:0;top:0;z-index:100001;display:none;width:min(320px,calc(100vw - 16px));box-sizing:border-box;padding:6px;border-radius:12px;
+  background:linear-gradient(180deg,#202631,#161a22);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(0,0,0,.55);color:#e8eaf0;user-select:none;-webkit-user-select:none}
+#btBal.acik{display:block}
+#btBal .bt-ok{position:absolute;left:var(--ox,50%);bottom:-6px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:#161a22;border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+#btBal.alt .bt-ok{bottom:auto;top:-6px;background:#202631;border:0;border-left:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(255,255,255,.16)}
+#btBal .bt-ust{display:flex;justify-content:space-between;align-items:center;min-height:22px;padding:2px 4px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+#btBal .bt-ad{font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btBal .bt-ad em{font-style:normal;margin-left:4px;padding:1px 4px;border-radius:4px;font-size:11px;color:#46d17a;background:rgba(70,209,122,.13)}
+#btBal .bt-ad em.bt-p-DEF{color:#66b3ff;background:rgba(102,179,255,.13)} #btBal .bt-ad em.bt-p-FWD{color:#ff8c66;background:rgba(255,140,102,.13)}
+#btBal .bt-sif{flex:none;font:800 11px 'Barlow Condensed',sans-serif;color:#ff8a80;letter-spacing:.4px;padding:3px 2px 3px 8px;cursor:pointer}
+#btBal .bt-tab{display:flex;justify-content:space-between;gap:2px;padding:7px 2px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+#btBal .bt-tab i{position:relative;flex:1;max-width:36px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8e95a6;cursor:pointer}
+#btBal .bt-tab i svg{width:17px;height:17px;pointer-events:none}
+#btBal .bt-tab i.on{color:var(--tc);background:rgba(255,255,255,.07);box-shadow:inset 0 -2px 0 var(--tc)}
+#btBal .bt-tab i.dolu:after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--tc)}
+#btBal .bt-bas{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;padding:6px 4px 4px}
+#btBal .bt-op{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#btBal .bt-op b{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 6px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font:700 11.5px/1.15 'Barlow',sans-serif;color:#cfd3dd;cursor:pointer}
+#btBal .bt-op b svg{flex:none;width:16px;height:16px;color:var(--tc);pointer-events:none}
+#btBal .bt-op b span{min-width:0}
+#btBal .bt-op b.on{border-color:var(--tc);background:rgba(255,255,255,.08);color:#fff}
+#btBal.ro .bt-op b{cursor:default}
+#btBal .bt-mk{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:7px 4px 2px}
+#btBal .bt-mk small{font:800 10px 'Barlow Condensed',sans-serif;letter-spacing:.8px;color:#8e95a6;text-transform:uppercase;margin-right:2px}
+#btBal .bt-mk em{font-style:normal;color:#8e95a6}
+#btBal .bt-mk u{text-decoration:none;min-width:26px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.3);font:900 12px 'Barlow Condensed',sans-serif;color:#ffb3c0;cursor:pointer}
+#btBal .bt-mk u.on{background:#ff5c7a;color:#1a0006;border-color:#ff5c7a}
 .mo.alt .mo-ad{bottom:auto;top:calc(100% + 8px)}
 .sf-sure{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sf-sure button{height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
