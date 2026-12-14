@@ -7018,7 +7018,7 @@ Object.assign(window.I18N.pt, {"Futbolcu Odası": "Sala do jogador", "Milliyet":
 /* ── 715 · Futbolcu Odası Ev/Dep forma ── */
 Object.assign(window.I18N.pt, { "Ev": "Casa", "Dep": "Fora" });
 /* ── 716 · Forma ücreti ── */
-Object.assign(window.I18N.pt, { "Ücretsiz Kaydet": "Salvar grátis", "İlk değişim ücretsiz · sonrakiler 200 elmas, kasadan düşülür": "A primeira troca é grátis · as seguintes custam 200 diamantes do caixa", "✅ Forma renkleri güncellendi": "✅ Cores do uniforme atualizadas" });
+Object.assign(window.I18N.pt, { "Ücretsiz Kaydet": "Salvar grátis", "İlk değişim ücretsiz · sonrakiler 25 elmas, kasadan düşülür": "A primeira troca é grátis · as seguintes custam 25 diamantes do caixa", "✅ Forma renkleri güncellendi": "✅ Cores do uniforme atualizadas" });
 
 /* ── 719 · Hesap engeli: giriş mesajı · engel sebepleri · sohbet satırı ── */
 Object.assign(window.I18N.pt, { "Hakaret / küfür / kötü dil": "Insultos / palavrões / linguagem ofensiva", "Hile / bug istismarı": "Trapaça / exploração de bugs", "Spam / reklam": "Spam / publicidade", "Çoklu hesap kullanımı": "Uso de várias contas", "Uygunsuz isim / avatar / içerik": "Nome / avatar / conteúdo impróprio", "Takım & sohbet tacizi": "Assédio na equipe e no chat", "Şike / adil olmayan oyun": "Manipulação de resultados / jogo desleal" });
@@ -9544,3 +9544,5 @@ Object.assign(window.I18N.pt, {"Karşılaştırma": "Comparação", "Otomatik ba
   var Y = {"Dağıtım": "Reposição", "Yön": "Direção", "Kale": "Gol", "Uzun oyna": "Jogar longo", "Elle başlat": "Repor com as mãos", "Hızlı başlat": "Repor rápido", "Sola oyna": "Jogar pela esquerda", "Ortaya oyna": "Jogar pelo meio", "Sağa oyna": "Jogar pela direita", "Çizgide kal": "Ficar na linha", "Kalesinden çık": "Sair do gol"};
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
 })();
+// 1228 — milli analiz: mevki başına en iyi 10
+Object.assign(window.I18N.pt, { "Her mevkiden en iyi 10": "Os 10 melhores por posição" });

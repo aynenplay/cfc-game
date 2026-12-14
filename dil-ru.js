@@ -7054,7 +7054,7 @@ Object.assign(window.I18N.ru, {"Futbolcu Odası": "Комната игрока",
 /* ── 715 · Futbolcu Odası Ev/Dep forma ── */
 Object.assign(window.I18N.ru, { "Ev": "Дома", "Dep": "Выезд" });
 /* ── 716 · Forma ücreti ── */
-Object.assign(window.I18N.ru, { "Ücretsiz Kaydet": "Сохранить бесплатно", "İlk değişim ücretsiz · sonrakiler 200 elmas, kasadan düşülür": "Первая смена бесплатна · далее 200 алмазов из казны", "✅ Forma renkleri güncellendi": "✅ Цвета формы обновлены" });
+Object.assign(window.I18N.ru, { "Ücretsiz Kaydet": "Сохранить бесплатно", "İlk değişim ücretsiz · sonrakiler 25 elmas, kasadan düşülür": "Первая смена бесплатна · далее 25 алмазов из казны", "✅ Forma renkleri güncellendi": "✅ Цвета формы обновлены" });
 
 /* ── 719 · Hesap engeli: giriş mesajı · engel sebepleri · sohbet satırı ── */
 Object.assign(window.I18N.ru, { "Hakaret / küfür / kötü dil": "Оскорбления / мат / грубые выражения", "Hile / bug istismarı": "Читерство / использование багов", "Spam / reklam": "Спам / реклама", "Çoklu hesap kullanımı": "Использование нескольких аккаунтов", "Uygunsuz isim / avatar / içerik": "Неприемлемое имя / аватар / контент", "Takım & sohbet tacizi": "Травля в команде и чате", "Şike / adil olmayan oyun": "Договорные матчи / нечестная игра" });
@@ -9587,3 +9587,5 @@ Object.assign(window.I18N.ru, {"Karşılaştırma": "Сравнение", "Otoma
   var Y = {"Dağıtım": "Ввод мяча", "Yön": "Направление", "Kale": "Ворота", "Uzun oyna": "Играть длинно", "Elle başlat": "Вводить рукой", "Hızlı başlat": "Быстрый ввод", "Sola oyna": "Играть влево", "Ortaya oyna": "Играть через центр", "Sağa oyna": "Играть вправо", "Çizgide kal": "Оставаться на линии", "Kalesinden çık": "Выходить из ворот"};
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
 })();
+// 1228 — milli analiz: mevki başına en iyi 10
+Object.assign(window.I18N.ru, { "Her mevkiden en iyi 10": "Лучшие 10 на каждой позиции" });

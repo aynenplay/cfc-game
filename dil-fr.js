@@ -7084,7 +7084,7 @@ Object.assign(window.I18N.fr, {"Futbolcu Odası": "Salle du joueur", "Milliyet":
 /* ── 715 · Futbolcu Odası Ev/Dep forma ── */
 Object.assign(window.I18N.fr, { "Ev": "Dom.", "Dep": "Ext." });
 /* ── 716 · Forma ücreti ── */
-Object.assign(window.I18N.fr, { "Ücretsiz Kaydet": "Enregistrer gratuitement", "İlk değişim ücretsiz · sonrakiler 200 elmas, kasadan düşülür": "Premier changement gratuit · ensuite 200 diamants pris dans la caisse", "✅ Forma renkleri güncellendi": "✅ Couleurs du maillot mises à jour" });
+Object.assign(window.I18N.fr, { "Ücretsiz Kaydet": "Enregistrer gratuitement", "İlk değişim ücretsiz · sonrakiler 25 elmas, kasadan düşülür": "Premier changement gratuit · ensuite 25 diamants pris dans la caisse", "✅ Forma renkleri güncellendi": "✅ Couleurs du maillot mises à jour" });
 
 /* ── 719 · Hesap engeli: giriş mesajı · engel sebepleri · sohbet satırı ── */
 Object.assign(window.I18N.fr, { "Hakaret / küfür / kötü dil": "Insultes / jurons / langage grossier", "Hile / bug istismarı": "Triche / exploitation de bugs", "Spam / reklam": "Spam / publicité", "Çoklu hesap kullanımı": "Utilisation de plusieurs comptes", "Uygunsuz isim / avatar / içerik": "Nom / avatar / contenu inapproprié", "Takım & sohbet tacizi": "Harcèlement dans l'équipe et le chat", "Şike / adil olmayan oyun": "Matchs truqués / jeu déloyal" });
@@ -9614,3 +9614,5 @@ Object.assign(window.I18N.fr, {"Karşılaştırma": "Comparaison", "Otomatik ba�
   var Y = {"Dağıtım": "Relance", "Yön": "Direction", "Kale": "But", "Uzun oyna": "Jouer long", "Elle başlat": "Relancer à la main", "Hızlı başlat": "Relancer vite", "Sola oyna": "Jouer à gauche", "Ortaya oyna": "Jouer dans l'axe", "Sağa oyna": "Jouer à droite", "Çizgide kal": "Rester sur sa ligne", "Kalesinden çık": "Sortir de sa cage"};
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
 })();
+// 1228 — milli analiz: mevki başına en iyi 10
+Object.assign(window.I18N.fr, { "Her mevkiden en iyi 10": "Les 10 meilleurs par poste" });

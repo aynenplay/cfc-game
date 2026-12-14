@@ -7413,7 +7413,7 @@ Object.assign(window.I18N.en, {"Futbolcu Odası": "Player Room", "Milliyet": "Na
 /* ── 715 · Futbolcu Odası Ev/Dep forma ── */
 Object.assign(window.I18N.en, { "Ev": "Home", "Dep": "Away" });
 /* ── 716 · Forma ücreti ── */
-Object.assign(window.I18N.en, { "Ücretsiz Kaydet": "Save for Free", "İlk değişim ücretsiz · sonrakiler 200 elmas, kasadan düşülür": "First change is free · later changes cost 200 diamonds from the treasury", "✅ Forma renkleri güncellendi": "✅ Kit colours updated" });
+Object.assign(window.I18N.en, { "Ücretsiz Kaydet": "Save for Free", "İlk değişim ücretsiz · sonrakiler 25 elmas, kasadan düşülür": "First change is free · later changes cost 25 diamonds from the treasury", "✅ Forma renkleri güncellendi": "✅ Kit colours updated" });
 
 /* ── 719 · Hesap engeli: giriş mesajı · engel sebepleri · sohbet satırı ── */
 Object.assign(window.I18N.en, { "Hakaret / küfür / kötü dil": "Insults / swearing / bad language", "Hile / bug istismarı": "Cheating / bug exploitation", "Spam / reklam": "Spam / advertising", "Çoklu hesap kullanımı": "Using multiple accounts", "Uygunsuz isim / avatar / içerik": "Inappropriate name / avatar / content", "Takım & sohbet tacizi": "Team & chat harassment", "Şike / adil olmayan oyun": "Match fixing / unfair play" });
@@ -9946,3 +9946,5 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
   var Y = {"Dağıtım": "Distribution", "Yön": "Direction", "Kale": "Goal", "Uzun oyna": "Play long", "Elle başlat": "Throw it out", "Hızlı başlat": "Distribute quickly", "Sola oyna": "Play left", "Ortaya oyna": "Play central", "Sağa oyna": "Play right", "Çizgide kal": "Stay on line", "Kalesinden çık": "Come off line"};
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
 })();
+// 1228 — milli analiz: mevki başına en iyi 10
+Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each position" });

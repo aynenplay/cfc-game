@@ -7032,7 +7032,7 @@ Object.assign(window.I18N.es, {"Futbolcu Odası": "Sala del jugador", "Milliyet"
 /* ── 715 · Futbolcu Odası Ev/Dep forma ── */
 Object.assign(window.I18N.es, { "Ev": "Local", "Dep": "Visit." });
 /* ── 716 · Forma ücreti ── */
-Object.assign(window.I18N.es, { "Ücretsiz Kaydet": "Guardar gratis", "İlk değişim ücretsiz · sonrakiler 200 elmas, kasadan düşülür": "El primer cambio es gratis · los siguientes cuestan 200 diamantes de la caja", "✅ Forma renkleri güncellendi": "✅ Colores de la equipación actualizados" });
+Object.assign(window.I18N.es, { "Ücretsiz Kaydet": "Guardar gratis", "İlk değişim ücretsiz · sonrakiler 25 elmas, kasadan düşülür": "El primer cambio es gratis · los siguientes cuestan 25 diamantes de la caja", "✅ Forma renkleri güncellendi": "✅ Colores de la equipación actualizados" });
 
 /* ── 719 · Hesap engeli: giriş mesajı · engel sebepleri · sohbet satırı ── */
 Object.assign(window.I18N.es, { "Hakaret / küfür / kötü dil": "Insultos / palabrotas / lenguaje ofensivo", "Hile / bug istismarı": "Trampas / abuso de errores", "Spam / reklam": "Spam / publicidad", "Çoklu hesap kullanımı": "Uso de varias cuentas", "Uygunsuz isim / avatar / içerik": "Nombre / avatar / contenido inapropiado", "Takım & sohbet tacizi": "Acoso en el equipo y el chat", "Şike / adil olmayan oyun": "Amaño de partidos / juego desleal" });
@@ -9558,3 +9558,5 @@ Object.assign(window.I18N.es, {"Karşılaştırma": "Comparación", "Otomatik ba
   var Y = {"Dağıtım": "Distribución", "Yön": "Dirección", "Kale": "Portería", "Uzun oyna": "Juego largo", "Elle başlat": "Sacar con la mano", "Hızlı başlat": "Sacar rápido", "Sola oyna": "Jugar por la izquierda", "Ortaya oyna": "Jugar por el centro", "Sağa oyna": "Jugar por la derecha", "Çizgide kal": "Quedarse bajo palos", "Kalesinden çık": "Salir de la portería"};
   Object.keys(Y).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(S, k)) S[k] = Y[k]; });
 })();
+// 1228 — milli analiz: mevki başına en iyi 10
+Object.assign(window.I18N.es, { "Her mevkiden en iyi 10": "Los 10 mejores por posición" });
