@@ -9321,7 +9321,7 @@ tryResume();
 .ts-ust .th-seg button{ padding:5px 11px; font-size:12.5px; }
 .ts-tab{ background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
 .ts-tab .th-bos{ border:0; border-radius:0; }
-.ts-s{ display:grid; grid-template-columns:30px minmax(120px,1fr) 46px 40px 44px 136px 48px 52px 66px 136px 294px 84px 28px; align-items:center; column-gap:10px; padding:0 12px; height:46px; font-size:13px; }
+.ts-s{ display:grid; grid-template-columns:30px minmax(120px,1fr) 46px 40px 44px 58px 136px 48px 52px 66px 136px 294px 84px 28px; align-items:center; column-gap:10px; padding:0 12px; height:46px; font-size:13px; }
 .th-sat{ border-top:1px solid var(--line2); }
 .th-sat:hover{ background:#fcfbf7; }
 .ts-s.bas{ height:30px; background:var(--panel2); font-size:10.5px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--dim2); }
@@ -9359,6 +9359,17 @@ tryResume();
 .ts-cv{ display:inline-flex; vertical-align:-2px; margin-left:6px; color:var(--dim2); transition:transform .15s; }
 .ts-cv svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 .ts-cv.acik{ transform:rotate(90deg); color:var(--accent); }
+/* 1234 — Test Hesapları · gizli yetenek bonusu (Yok · %5–%50) */
+.th-bns{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+.th-bns .th-mvb.yok{ grid-column:span 2; }
+.th-bns .th-mvb.on{ background:#7c4dff; color:#fff; border-color:transparent; }
+.th-bns .th-mvb.on.yok{ background:#9aa0ae; }
+.th-cip.bns{ background:#7c4dff; color:#fff; border:0; }
+.ts-bn{ height:24px; min-width:48px; padding:0 8px; border-radius:6px; border:1px solid var(--line); background:#fff; font:800 11.5px var(--body); color:var(--dim2); cursor:pointer; font-variant-numeric:tabular-nums; }
+.ts-bn.on{ background:#7c4dff; border-color:transparent; color:#fff; }
+.ts-bn-pop{ position:fixed; z-index:60; width:300px; padding:10px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 30px rgba(20,20,30,.16); }
+.ts-bn-pop .th-bns{ gap:6px; }
+.ts-bn-pop .th-mvb{ height:28px; border-radius:7px; font-size:12px; }
 </style>
 <script id="th1188-js">
 // ═══ 1188 — TEST HESAPLARI: listedeki hesaplara oyundaki antrenman yolundan tek tuşla antrenman ═══
@@ -9376,7 +9387,7 @@ const TH_GRUP = [['GK', 'KL', '#34c759'], ['DEF', 'DF', '#3d8bff'], ['MID', 'OS'
 const TH_RENK = { GK: '#34c759', DEF: '#3d8bff', MID: '#f0b03c', FWD: '#ef4444' };
 const TH_HATA = { yetersiz_enerji: 'Enerji bitti', yetersiz_bakiye: 'Cüzdanda yeterli euro yok', es_zamanli_sinir: 'Antrenman merkezi dolu (oyunda süren antrenman var)',
   zaten_aktif: 'Bu yetenekte süren antrenman var', test_degil: 'Hesap test listesinde değil', yetenek_yok: 'Uygun yetenek kalmadı', no_row: 'Oyuncu kaydı yok' };
-const TH = { liste: [], bul: [], sure: 9, is: {}, son: {}, kapali: {}, kamp: {}, kmpD: {}, yuk: false };
+const TH = { liste: [], bul: [], sure: 9, is: {}, son: {}, kapali: {}, kamp: {}, kmpD: {}, yuk: false, bonus: {} };
 try { const s = Number(localStorage.getItem('csc_th_sure')); if ([3, 6, 9].includes(s)) TH.sure = s; } catch (e) {}
 const thN = n => Number(n) || 0;
 const thTR = n => Math.round(thN(n)).toLocaleString('tr-TR');
@@ -9417,8 +9428,9 @@ window.addEventListener('resize', () => {
 });
 async function thYukle() {
   try {
-    const r = await fbRpc('admin_test_liste', {});
+    const [r, b] = await Promise.all([fbRpc('admin_test_liste', {}), fbRpc('admin_test_bonus_liste', {}).catch(() => ({}))]);   // 1234
     TH.liste = Array.isArray(r) ? r : []; TH.yuklendi = true;
+    TH.bonus = b && typeof b === 'object' && !Array.isArray(b) ? b : {};
     thCiz();
     thKampTara();   // 1212
   } catch (e) {
@@ -9445,7 +9457,7 @@ function thGruplar(h) {
   return g.length ? g : [TH_RENK[h.grup] ? h.grup : 'MID'];
 }
 function thBaslik() {
-  return '<div class="ts-s bas"><span></span><span>Hesap</span><span class="c">Mevki</span><span class="r">Sv</span><span class="r">OVR</span><span>Enerji</span>'
+  return '<div class="ts-s bas"><span></span><span>Hesap</span><span class="c">Mevki</span><span class="r">Sv</span><span class="r">OVR</span><span class="c">Bonus</span><span>Enerji</span>'
     + '<span class="r">Bugün</span><span class="r">7 gün</span><span class="r">Cüzdan</span><span>Mevki dağılımı</span><span class="r">Antrenman</span><span class="c">Kamp</span><span></span></div>';
 }
 function thSatir(h) {
@@ -9470,6 +9482,7 @@ function thSatir(h) {
   const cv = son ? `<i class="ts-cv${TH.kapali[id] ? '' : ' acik'}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i>` : '';   // 1209 — sonuç şeridi satıra tıklayınca kapanır/açılır
   return `<div class="th-sat${son ? ' sonlu' : ''}" id="thK_${id}"><div class="ts-s"${son ? ` onclick="thSonAc(event,'${id}')"` : ''}><span class="ts-fl">${ccFlag(h.cc)}</span><span class="ts-ad"><b class="th-git" title="Kullanıcıyı aç" onclick="event.stopPropagation();thOyuncuAc('${id}')">${uEsc(h.ad || '—')}</b><span>${uEsc(h.takim || 'Takımsız')}</span>${cv}</span>`
     + `<span class="c"><span class="ts-mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span></span><span class="r ts-n">${thN(h.sv)}</span><span class="r ts-n">${thN(h.ovr)}</span>`
+    + `<span class="c">${thBnDugme(h)}</span>`
     + `<span class="ts-en"><span class="th-cubuk"><i style="width:${pct}%"></i></span><em>${thTR(en)} <small>/ ${thTR(maks)}</small></em></span>`
     + `<span class="r ts-n">${thTR(h.bugun)}</span><span class="r ts-n">${thTR(h.hafta)}</span><span class="r ts-n">${thPara(h.eur)}</span><span class="ts-dg">${dg}</span>${islem}<span class="ts-kmp">${thKampB(h)}</span>`
     + `<button class="th-x" title="Listeden çıkar"${is ? ' disabled' : ''} onclick="thCikar('${id}')">${TH_IK.x}</button></div>${alt}</div>`;
@@ -9501,12 +9514,45 @@ function thKart(h) {
         <button class="th-b yesil" onclick="thCalis('${id}',true)">${TH_IK.sim}Tüm Enerjiyi Kullan</button></div>`;
   return `<div class="th-kart" id="thK_${id}">
     <div class="th-kb"><span class="th-av">${ccFlag(h.cc)}</span><div class="th-ad"><b class="th-git" title="Kullanıcıyı aç" onclick="thOyuncuAc('${id}')">${uEsc(h.ad || '—')}</b><small>${uEsc(h.takim || 'Takımsız')}</small></div>
-      <div class="th-sag"><span class="th-cip mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span><span class="th-cip">${sv}</span><span class="th-cip">OVR ${thN(h.ovr)}</span>
+      <div class="th-sag"><span class="th-cip mv" style="background:${TH_RENK[h.grup] || '#8a877e'}">${uEsc(h.mevki || '—')}</span><span class="th-cip">${sv}</span>${thBn(id) ? `<span class="th-cip bns">+%${thBn(id)}</span>` : ''}<span class="th-cip">OVR ${thN(h.ovr)}</span>
         <button class="th-x" title="Listeden çıkar"${is ? ' disabled' : ''} onclick="thCikar('${id}')">${TH_IK.x}</button></div></div>
     <div class="th-en"><div class="th-en-ust">Enerji<b>${thTR(en)} <small>/ ${thTR(maks)}</small></b></div><div class="th-cubuk"><i style="width:${pct}%"></i></div>
       <div class="th-ist"><span>Bugün <b>${thTR(h.bugun)}</b></span><span>7 gün <b>${thTR(h.hafta)}</b></span><span>Cüzdan <b>${thPara(h.eur)}</b></span></div></div>
     <div class="th-dag"><div class="th-et">Mevki dağılımı</div><div class="th-mvs">${chips}</div><div class="th-serit">${serit}</div></div>
+    <div class="th-dag"><div class="th-et">Yetenek bonusu</div>${thBnSecim(id)}</div>
     ${sonuc}${alt}</div>`;
+}
+// 1234 — gizli yetenek bonusu: test hesabının 45 yeteneği yalnız 3D motorda (lig maçı) ×(1 + %) · oyunda gösterilmez
+const TH_BN = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+function thBn(id) { const v = thN(TH.bonus && TH.bonus[id]); return v > 0 ? v : 0; }
+function thBnSecim(id) {
+  const v = thBn(id);
+  return '<div class="th-bns">' + TH_BN.map(x => `<button class="th-mvb${x ? '' : ' yok'}${x === v ? ' on' : ''}" onclick="thBonus('${id}',${x})">${x ? '%' + x : 'Yok'}</button>`).join('') + '</div>';
+}
+function thBnDugme(h) {
+  const v = thBn(h.id);
+  return `<button class="ts-bn${v ? ' on' : ''}" onclick="event.stopPropagation();thBnAc(this,'${h.id}')">${v ? '+%' + v : 'Yok'}</button>`;
+}
+function thBnKapat() { const p = document.getElementById('thBnPop'); if (p) p.remove(); document.removeEventListener('mousedown', thBnDis, true); }
+function thBnDis(e) { const p = document.getElementById('thBnPop'); if (p && !p.contains(e.target) && !(e.target.closest && e.target.closest('.ts-bn'))) thBnKapat(); }
+function thBnAc(btn, id) {
+  const acik = document.getElementById('thBnPop'), ayni = acik && acik.dataset.id === id;
+  thBnKapat(); if (ayni) return;
+  const p = document.createElement('div'); p.id = 'thBnPop'; p.className = 'ts-bn-pop'; p.dataset.id = id; p.innerHTML = thBnSecim(id);
+  p.addEventListener('click', e => e.stopPropagation());
+  document.body.appendChild(p);
+  const r = btn.getBoundingClientRect(), w = p.offsetWidth, hh = p.offsetHeight;
+  p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  p.style.top = (r.bottom + 6 + hh > window.innerHeight - 8 ? r.top - hh - 6 : r.bottom + 6) + 'px';
+  setTimeout(() => document.addEventListener('mousedown', thBnDis, true), 0);
+}
+window.addEventListener('scroll', thBnKapat, true);
+async function thBonus(id, v) {
+  v = thN(v); if (!TH_BN.includes(v)) return;
+  const eski = thBn(id); if (eski === v) { thBnKapat(); return; }
+  TH.bonus[id] = v; thBnKapat(); thKartYenile(id);
+  try { const r = await fbRpc('admin_test_bonus', { p_uid: id, p_oran: v }); if (!r || !r.ok) throw new Error((r && r.error) || 'kaydedilemedi'); }
+  catch (e) { TH.bonus[id] = eski; thKartYenile(id); alert('Bonus kaydedilemedi: ' + e.message); }
 }
 async function thGrup(id, k) {
   const h = TH.liste.find(x => x.id === id); if (!h || TH.is[id]) return;
@@ -9628,7 +9674,7 @@ async function thOyuncuAc(id) {
 async function thCikar(id) {
   const h = TH.liste.find(x => x.id === id); if (!h || TH.is[id]) return;
   if (!confirm((h.ad || 'Hesap') + ' test listesinden çıkarılsın mı?')) return;
-  try { await fbRpc('admin_test_cikar', { p_uid: id }); TH.liste = TH.liste.filter(x => x.id !== id); delete TH.son[id]; thCiz(); }
+  try { await fbRpc('admin_test_cikar', { p_uid: id }); TH.liste = TH.liste.filter(x => x.id !== id); delete TH.son[id]; delete TH.bonus[id]; thCiz(); }
   catch (e) { alert('Çıkarılamadı: ' + e.message); }
 }
 let _thAraT = null, _thAraNo = 0;
