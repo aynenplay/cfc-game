@@ -460,6 +460,17 @@
     font-family:var(--disp); font-weight:800; font-size:11px; line-height:16px; text-align:center; }
   .nvb:empty{ display:none; }
   .cat.guv > .cathead, .cat.guv.open > .cathead{ color:var(--red); }
+  /* 1236 · İadeler (Google Play · App Store) */
+  .fbsekme button b.krm{ background:var(--red); color:#fff; }
+  .fbsekme button.on b.krm{ background:var(--red); color:#fff; }
+  .ia-mg{ padding:2px 8px; border-radius:6px; font-family:var(--disp); font-weight:800; font-size:11.5px; letter-spacing:.2px; }
+  .ia-mg.gp{ background:rgba(46,195,107,.16); color:#2ec36b; }
+  .ia-mg.as{ background:rgba(66,165,245,.16); color:#42a5f5; }
+  .ia-tekrar{ padding:2px 8px; border-radius:6px; background:rgba(226,59,90,.16); color:var(--red); font-family:var(--disp); font-weight:800; font-size:11.5px; }
+  .ia-mg, .ia-tekrar{ white-space:nowrap; }
+  @media (max-width:640px){ .ia-item .top{ flex-wrap:wrap; row-gap:6px; } .ia-item .top .when{ margin-left:0; width:100%; } }
+  .ia-ok{ color:#2ec36b !important; }
+  .ia-kalan{ color:var(--red) !important; }
   .sp-item .top b.sp-ad{ font-family:var(--disp); font-weight:800; font-size:15px; }
   .sp-kurallar{ display:flex; flex-direction:column; gap:6px; }
   .sp-k{ display:grid; grid-template-columns:minmax(150px,230px) 1fr; gap:10px; align-items:baseline; padding:7px 10px; border-radius:8px; background:rgba(255,255,255,.03); }
@@ -8448,13 +8459,16 @@ function _opSatir(ic, ad, alt, sag) {
 }
 const _opBaslikMini = (t) => `<div class="opbas">${t}</div>`;
 // ═══ 867 · Şüpheli işlemler — admin_supheli görünümü (son 72 saat, kurallar SQL'de) ═══
-let SP = { rows:[], f:'tum', sekme:'aktif', arsiv:[] };   // 868 — arsiv: İncelendi kayıtları
+let SP = { rows:[], f:'tum', sekme:'aktif', arsiv:[], iade:[], iaf:'yeni' };   // 1236 — iade: Google Play · App Store iadeleri   // 868 — arsiv: İncelendi kayıtları
 let _spZaman = null;
 async function supheliSay(){
   clearTimeout(_spZaman); _spZaman = setTimeout(supheliSay, 300000);
   try{
-    const r = await api('list', { table:'admin_supheli', cols:'user_id', limit:1000, sayim:'yok' });
-    const n = new Set((r.rows||[]).map(x=>x.user_id)).size;
+    const [r, ia] = await Promise.all([
+      api('list', { table:'admin_supheli', cols:'user_id', limit:1000, sayim:'yok' }),
+      fbRpc('admin_iade_say', {}).catch(()=>0)   // 1236 — incelenmemiş iadeler
+    ]);
+    const n = new Set((r.rows||[]).map(x=>x.user_id)).size + (Number(ia)||0);
     ['spSay','spSayK'].forEach(id=>{ const e=$(id); if(e) e.textContent = n ? String(n) : ''; });
   }catch(e){}
 }
@@ -8471,11 +8485,12 @@ async function openSupheli(){
   document.body.classList.remove('navopen');
   $('main').innerHTML = _opBaslik('Şüpheli İşlemler','yükleniyor…') + '<div id="spAlan" class="fbsayfa fadein"><div class="fbempty">Yükleniyor…</div></div>';
   try{
-    const [r, a] = await Promise.all([
+    const [r, a, ia] = await Promise.all([
       api('list', { table:'admin_supheli', orderBy:'son', orderDir:'desc', limit:1000, sayim:'yok' }),
-      api('list', { table:'supheli_inceleme', orderBy:'incelendi_at', orderDir:'desc', limit:1000, sayim:'yok' }).catch(()=>({ rows:[] }))
+      api('list', { table:'supheli_inceleme', orderBy:'incelendi_at', orderDir:'desc', limit:1000, sayim:'yok' }).catch(()=>({ rows:[] })),
+      fbRpc('admin_iade_liste', {}).catch(()=>[])   // 1236
     ]);
-    SP.rows = r.rows || []; SP.arsiv = a.rows || [];
+    SP.rows = r.rows || []; SP.arsiv = a.rows || []; SP.iade = Array.isArray(ia) ? ia : [];
   }catch(e){
     $('spAlan').innerHTML = '<div class="fbsetup"><b>Şüpheli işlem panosu kurulmadı.</b><br>Supabase SQL editöründe <code>csc-867.sql</code>\'i çalıştır.</div>';
     $('main').querySelector('.titlebox .cnt').textContent = ''; return;
@@ -8495,11 +8510,14 @@ function spCiz(){
   const AG = new Map();
   SP.arsiv.forEach(x=>{ const k=x.user_id+'|'+x.incelendi_at; if(!AG.has(k)) AG.set(k, []); AG.get(k).push(x); });
   const arsiv = [...AG.values()];
-  const sekme=(k,ad,n)=>`<button class="${SP.sekme===k?'on':''}" data-sps="${k}">${ad}<b>${n}</b></button>`;
+  const sekme=(k,ad,n,krm)=>`<button class="${SP.sekme===k?'on':''}" data-sps="${k}">${ad}<b class="${krm&&n?'krm':''}">${n}</b></button>`;
+  const iaYeni = SP.iade.filter(x=>!x.incelendi_at).length;   // 1236
   $('main').querySelector('.titlebox .cnt').textContent = say.tum ? say.tum+' kişi · son 72 saat' : 'son 72 saat';
-  const bas = `<div class="fbhead"><div class="fbsekme" style="margin-left:0">${sekme('aktif','Aktif',say.tum)}${sekme('arsiv','İncelendi',arsiv.length)}</div>`
-    + (SP.sekme==='aktif' ? `<span class="ayrac"></span>${chip('tum','Tümü')}${chip('yuksek','Yüksek')}${chip('orta','Orta')}` : '') + `</div>`;
-  if (SP.sekme==='arsiv') {
+  const bas = `<div class="fbhead"><div class="fbsekme" style="margin-left:0">${sekme('aktif','Aktif',say.tum)}${sekme('iade','İadeler',iaYeni,true)}${sekme('arsiv','İncelendi',arsiv.length)}</div>`
+    + (SP.sekme==='aktif' ? `<span class="ayrac"></span>${chip('tum','Tümü')}${chip('yuksek','Yüksek')}${chip('orta','Orta')}` : '')
+    + (SP.sekme==='iade' ? `<span class="ayrac"></span>${['yeni','incelendi'].map(k=>`<button class="chip ${SP.iaf===k?'active':''}" data-iaf="${k}">${k==='yeni'?'Yeni':'İncelendi'} (${k==='yeni'?iaYeni:SP.iade.length-iaYeni})</button>`).join('')}` : '') + `</div>`;
+  if (SP.sekme==='iade') { alan.innerHTML = bas + iaCiz(); iaBagla(alan); }
+  else if (SP.sekme==='arsiv') {
     alan.innerHTML = bas + (arsiv.length ? `<div class="fblist">${arsiv.map(L=>{
         const a=L[0], k=a.kayit||{}, sev=L.some(x=>(x.kayit||{}).seviye==='yuksek')?'yuksek':'orta', [sAd,sRenk,sZemin]=SP_SEV[sev];
         const kim = '@'+_fbEsc(k.username||'?') + (k.takim?' · '+_fbEsc(k.takim):' · Takımsız');
@@ -8521,6 +8539,7 @@ function spCiz(){
       : '<div class="fbempty">Şüpheli işlem yok.</div>');
   alan.querySelectorAll('[data-spf]').forEach(b=>b.onclick=()=>{ SP.f=b.dataset.spf; spCiz(); });
   alan.querySelectorAll('[data-sps]').forEach(b=>b.onclick=()=>{ SP.sekme=b.dataset.sps; spCiz(); });
+  alan.querySelectorAll('[data-iaf]').forEach(b=>b.onclick=()=>{ SP.iaf=b.dataset.iaf; spCiz(); });
   alan.querySelectorAll('[data-spg]').forEach(b=>b.onclick=async()=>{   // 868 — arşivden geri al: kayıt yeniden aktif listeye düşer
     const [uid, zm] = b.dataset.spg.split('|');
     b.disabled=true; b.textContent='…';
@@ -8538,6 +8557,71 @@ function spCiz(){
       await api('insert', { table:'supheli_inceleme', values: yeni });
       SP.rows=SP.rows.filter(x=>x.user_id!==uid); SP.arsiv=yeni.concat(SP.arsiv); spCiz(); supheliSay();
     }catch(e){ b.disabled=false; b.textContent='İncelendi'; alert('Kaydedilemedi: '+e.message); }
+  });
+}
+
+// ═══ 1236 · İadeler — elmas alıp parasını geri alanlar (Google Play iptal edilen satın almalar · App Store REFUND bildirimi) ═══
+const IA_SEBEP = { 0:'Diğer', 1:'Pişmanlık', 2:'Ürün gelmedi', 3:'Ürün kusurlu', 4:'Yanlışlıkla satın alma', 5:'Dolandırıcılık', 6:'Arkadaş dolandırıcılığı', 7:'Ters ibraz (chargeback)', 8:'Onaylanmamış satın alma' };
+const IA_KAYNAK = { 0:'Kullanıcı', 1:'Geliştirici', 2:'Google' };
+function _iaSebep(x){
+  if (x.provider === 'apple') return x.sebep === 1 ? 'Uygulama sorunu' : 'Diğer';
+  const k = IA_KAYNAK[x.kaynak], s = IA_SEBEP[x.sebep];
+  return [k, s].filter(Boolean).join(' · ') || 'Diğer';
+}
+function _iaPara(x){
+  const t = Number(x.tutar); if (!(t > 0) || !x.para) return '';
+  return t.toLocaleString('tr', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' ' + x.para;
+}
+function iaCiz(){
+  const sayU = {}; SP.iade.forEach(x=>{ if (x.user_id) sayU[x.user_id] = (sayU[x.user_id]||0) + 1; });
+  const L = SP.iade.filter(x=> SP.iaf==='yeni' ? !x.incelendi_at : !!x.incelendi_at)
+    .sort((a,b)=> ((sayU[b.user_id]||0)-(sayU[a.user_id]||0)) || (String(b.iade_at)>String(a.iade_at)?1:-1));
+  if (!L.length) return `<div class="fbempty">${SP.iaf==='yeni' ? 'Yeni iade yok.' : 'İncelenen iade yok.'}</div>`;
+  return `<div class="fblist">${L.map(x=>{
+    const kim = '@'+_fbEsc(x.username||'?') + (x.takim?' · '+_fbEsc(x.takim):' · Takımsız');
+    const mg = x.provider==='apple' ? '<span class="ia-mg as">App Store</span>' : '<span class="ia-mg gp">Google Play</span>';
+    const tk = (sayU[x.user_id]||0) > 1 ? `<span class="ia-tekrar">${sayU[x.user_id]}. iade</span>` : '';
+    const dia = Number(x.dia)||0, bak = (x.bakiye==null) ? '' : ' · bakiye '+_ekS(Number(x.bakiye)||0);
+    const elmas = x.elmas_geri_at
+      ? `<span class="ia-ok">${_ekS(Number(x.elmas_geri)||dia)} elmas geri alındı · ${_fbTime(x.elmas_geri_at)}</span>`
+      : `<span class="ia-kalan">${_ekS(dia)} elmas geri alınmadı${bak}</span>`;
+    const inc = !!x.incelendi_at;
+    return `<div class="fbitem sp-item ia-item" style="border-left-color:${inc?'var(--line)':'var(--red)'}${inc?';opacity:.86':''}">
+      <div class="top">${mg}${tk}<b class="sp-ad">${_fbEsc(x.oyuncu||x.username||'?')}</b><span class="fbstat">${kim}</span><span class="when">İade · ${_fbTime(x.iade_at)}</span></div>
+      <div class="sp-kurallar">
+        <div class="sp-k"><b>Paket</b><span>${_fbEsc((dia?_ekS(dia)+' Elmas · ':'')+(x.sku||''))}${_iaPara(x)?' · '+_fbEsc(_iaPara(x)):''}</span></div>
+        <div class="sp-k"><b>Satın alma</b><span>${_fbTime(x.satin_alma)} · ${_fbEsc(x.txn_id||'')}</span></div>
+        <div class="sp-k"><b>İade sebebi</b><span>${_fbEsc(_iaSebep(x))}</span></div>
+        <div class="sp-k"><b>Elmas</b>${elmas}</div>
+      </div>
+      <div class="foot"><div class="acts">
+        <button class="btn" data-spu="${_fbEsc(x.oyuncu||x.username||'')}">Kullanıcıyı Aç</button>
+        ${x.elmas_geri_at || !x.user_id ? '' : `<button class="btn red" data-iag="${_fbEsc(x.id)}">Elmasları Geri Al</button>`}
+        ${inc ? `<button class="btn" data-iai="${_fbEsc(x.id)}|geri">Geri Al</button>` : `<button class="btn green" data-iai="${_fbEsc(x.id)}|incelendi">İncelendi</button>`}
+      </div></div>
+    </div>`; }).join('')}</div>`;
+}
+function iaBagla(alan){
+  alan.querySelectorAll('[data-iai]').forEach(b=>b.onclick=async()=>{
+    const [id, is] = b.dataset.iai.split('|'); b.disabled=true; b.textContent='…';
+    try{
+      const r = await fbRpc('admin_iade_islem', { p_id:id, p_islem:is });
+      if (!r || r.ok !== true) throw new Error((r && r.error) || 'hata');
+      const x = SP.iade.find(y=>y.id===id); if (x) x.incelendi_at = is==='incelendi' ? new Date().toISOString() : null;
+      spCiz(); supheliSay();
+    }catch(e){ b.disabled=false; alert('Kaydedilemedi: '+e.message); spCiz(); }
+  });
+  alan.querySelectorAll('[data-iag]').forEach(b=>b.onclick=async()=>{
+    const id = b.dataset.iag, x = SP.iade.find(y=>y.id===id); if (!x) return;
+    if (!confirm('"'+(x.oyuncu||x.username||'')+'" hesabından '+_ekS(Number(x.dia)||0)+' elmas geri alınsın mı?')) return;
+    b.disabled=true; b.textContent='…';
+    try{
+      const r = await fbRpc('admin_iade_islem', { p_id:id, p_islem:'elmas' });
+      if (r && r.error === 'bakiye_yetersiz') { x.bakiye = r.bakiye; spCiz(); alert('Bakiye yetersiz: hesapta '+_ekS(Number(r.bakiye)||0)+' elmas var, '+_ekS(Number(x.dia)||0)+' elmas geri alınamaz.'); return; }
+      if (!r || r.ok !== true) throw new Error((r && r.error) || 'hata');
+      x.elmas_geri = r.alinan; x.elmas_geri_at = new Date().toISOString(); x.bakiye = r.bakiye;
+      spCiz();
+    }catch(e){ b.disabled=false; b.textContent='Elmasları Geri Al'; alert('Geri alınamadı: '+e.message); }
   });
 }
 
