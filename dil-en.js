@@ -9948,3 +9948,35 @@ Object.assign(window.I18N.en, {"Karşılaştırma": "Comparison", "Otomatik baş
 })();
 // 1228 — milli analiz: mevki başına en iyi 10
 Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each position" });
+
+/* ─── Dalga 1233 · Avrupa maç saati güncellendi (lig / National Cup saatleri sabit; yalnız Avrupa maçı) ───
+   Sunucu metni Türkçe yazar; her satır ve karttaki başlık burada oyuncunun diline çevrilir. */
+(function () {
+  var L = 'en';
+  window.I18N = window.I18N || {};
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  var S = window.I18N[L] = window.I18N[L] || {};
+  var P = window.I18N_PATTERNS[L] = window.I18N_PATTERNS[L] || [];
+  function tr(t) {
+    if (S[t] != null) return S[t];
+    try { if (typeof window.T === 'function') { var r = window.T(t); if (r != null) return r; } } catch (e) {}
+    return t;
+  }
+  var TRN = '(Championship League|Elite League|Convergence League)';
+  Object.assign(S, {
+      "Avrupa Maçınızın Saati Güncellendi": "Your European Match Time Has Been Updated",
+      "Avrupa Maçlarınızın Saati Güncellendi": "Your European Match Times Have Been Updated",
+      "Aynı gün oynanacak lig veya National Cup maçınız ile Avrupa maçınız arasında en az 2 saat bulunması ve maçların sağlıklı biçimde oynanabilmesi amacıyla Avrupa maç saatiniz yeniden düzenlenmiştir.": "To ensure at least 2 hours between your league or National Cup match and your European match on the same day, and so that all matches can be played properly, your European match time has been rescheduled.",
+      "Lig ve National Cup maçlarınızın saatlerinde herhangi bir değişiklik yapılmamıştır.": "No changes have been made to the times of your league and National Cup matches.",
+      "Güncel maç saatleri aşağıda, cihazınızın saatine göre gösterilmektedir.": "The updated match times are shown below in your device's local time.",
+      "Anlayışınız için teşekkür eder, başarılar dileriz.": "Thank you for your understanding, and we wish you every success.",
+      "🕒 Yeni Maç Saati": "🕒 New Match Time",
+      "🕒 Yeni Maç Saatleri": "🕒 New Match Times"
+  });
+  P.unshift(
+    [new RegExp('^(.+?) kulübünün ' + TRN + ' maç saati güncellenmiştir\\.$'),
+      function (m) { var k = m[1], T = tr(m[2]); return 'The kick-off time of ' + k + "'s " + T + ' match has been updated.'; }],
+    [new RegExp('^(.+?) kulübünün (\\d+) ' + TRN + ' maçının saati güncellenmiştir\\.$'),
+      function (m) { var k = m[1], n = m[2], T = tr(m[3]); return 'The kick-off times of ' + n + ' of ' + k + "'s " + T + ' matches have been updated.'; }]
+  );
+})();

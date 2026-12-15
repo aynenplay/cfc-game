@@ -9560,3 +9560,35 @@ Object.assign(window.I18N.es, {"Karşılaştırma": "Comparación", "Otomatik ba
 })();
 // 1228 — milli analiz: mevki başına en iyi 10
 Object.assign(window.I18N.es, { "Her mevkiden en iyi 10": "Los 10 mejores por posición" });
+
+/* ─── Dalga 1233 · Avrupa maç saati güncellendi (lig / National Cup saatleri sabit; yalnız Avrupa maçı) ───
+   Sunucu metni Türkçe yazar; her satır ve karttaki başlık burada oyuncunun diline çevrilir. */
+(function () {
+  var L = 'es';
+  window.I18N = window.I18N || {};
+  window.I18N_PATTERNS = window.I18N_PATTERNS || {};
+  var S = window.I18N[L] = window.I18N[L] || {};
+  var P = window.I18N_PATTERNS[L] = window.I18N_PATTERNS[L] || [];
+  function tr(t) {
+    if (S[t] != null) return S[t];
+    try { if (typeof window.T === 'function') { var r = window.T(t); if (r != null) return r; } } catch (e) {}
+    return t;
+  }
+  var TRN = '(Championship League|Elite League|Convergence League)';
+  Object.assign(S, {
+      "Avrupa Maçınızın Saati Güncellendi": "Se ha actualizado el horario de su partido europeo",
+      "Avrupa Maçlarınızın Saati Güncellendi": "Se han actualizado los horarios de sus partidos europeos",
+      "Aynı gün oynanacak lig veya National Cup maçınız ile Avrupa maçınız arasında en az 2 saat bulunması ve maçların sağlıklı biçimde oynanabilmesi amacıyla Avrupa maç saatiniz yeniden düzenlenmiştir.": "Para garantizar al menos 2 horas entre su partido de liga o de la National Cup y su partido europeo del mismo día, y para que todos los partidos se disputen correctamente, se ha reprogramado el horario de su partido europeo.",
+      "Lig ve National Cup maçlarınızın saatlerinde herhangi bir değişiklik yapılmamıştır.": "No se ha realizado ningún cambio en los horarios de sus partidos de liga y de la National Cup.",
+      "Güncel maç saatleri aşağıda, cihazınızın saatine göre gösterilmektedir.": "Los horarios actualizados se muestran a continuación según la hora de su dispositivo.",
+      "Anlayışınız için teşekkür eder, başarılar dileriz.": "Gracias por su comprensión; le deseamos mucho éxito.",
+      "🕒 Yeni Maç Saati": "🕒 Nuevo horario",
+      "🕒 Yeni Maç Saatleri": "🕒 Nuevos horarios"
+  });
+  P.unshift(
+    [new RegExp('^(.+?) kulübünün ' + TRN + ' maç saati güncellenmiştir\\.$'),
+      function (m) { var k = m[1], T = tr(m[2]); return 'Se ha actualizado el horario del partido de ' + T + ' de ' + k + '.'; }],
+    [new RegExp('^(.+?) kulübünün (\\d+) ' + TRN + ' maçının saati güncellenmiştir\\.$'),
+      function (m) { var k = m[1], n = m[2], T = tr(m[3]); return 'Se han actualizado los horarios de ' + n + ' partidos de ' + T + ' de ' + k + '.'; }]
+  );
+})();
