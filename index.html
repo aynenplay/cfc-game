@@ -26783,8 +26783,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.65ac309e.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.65ac309e.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.cd32ffe5.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.cd32ffe5.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -37226,6 +37226,17 @@ function _oyGogusKatman(M, mk, w, h, p, arma, sp, ol) {
   return out;
 }
 const _OY_SP_OL = { gw: 3.1, dy: 1.95, sx: 7 };   // onaylı yerleşim
+// başka kaynaktan (takım logoları) gelen resim CORS'lu yüklenir; olmazsa düz yükleme (o zaman arma sarılmaz, düz çizilir)
+const _oyResimCors = src => new Promise(ok => {
+  const i = new Image(); i.crossOrigin = 'anonymous';
+  i.onload = () => ok(i); i.onerror = () => _oyResim(src).then(ok);
+  i.src = /^data:/.test(src) ? src : src + (src.indexOf('?') < 0 ? '?' : '&') + 'c3=1';
+});
+// [katman, arma sarıldı mı] — arma pikseli okunamazsa (tuval kirlenir) armasız katman; sahne her durumda çizilir
+function _oyGogusSp(M, mk, w, h, p, arma, sp) {
+  if (arma) { try { const d = _oyGogusKatman(M, mk, w, h, p, arma, sp, _OY_SP_OL); return [d, !!d]; } catch (e) {} }
+  try { return [_oyGogusKatman(M, mk, w, h, p, null, sp, _OY_SP_OL), false]; } catch (e) { return [null, false]; }
+}
 // 1218 — milli forma: göğsün ortasında forma numarası. Gövde ekseni _oyGogusYazi ile aynı ölçüden (eğik yazı kayması yok),
 //   dikeyde CSC yazısının yeri; boyu arma genişliğine bağlı. Maske beyaz: _oyGogusYazi gibi yazı rengiyle boyanır.
 function _oyGogusNo(no, M, mk, w, h) {
@@ -37301,8 +37312,8 @@ async function _oySahneCiz(cv, o, onb) {
   }
   const M = OY_META.o[o.kod];
   const [oda, odaM, oy, oyM, logo, yazi, spImg] = await Promise.all([_oyResim(_oyUrl('oda.webp')), o.kit ? _oyResim(_oyUrl('oda-m.webp')) : null,
-    _oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? _oyResim(o.logo) : null, o.milli ? null : _oyResim(_oyUrl('csc-yazi.webp')),
-    o.sponsor && o.kit && !o.milli ? _oyResim(o.sponsor) : null]);   // 1218 · 1242 sponsor
+    _oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? (o.sponsor && o.kit && !o.milli ? _oyResimCors(o.logo) : _oyResim(o.logo)) : null, o.milli ? null : _oyResim(_oyUrl('csc-yazi.webp')),
+    o.sponsor && o.kit && !o.milli ? _oyResim(o.sponsor) : null]);   // 1218 · 1242 sponsor (arma CORS'lu: gövdeye sarılırken pikseli okunur)
   if (!oda || !oy || !oyM) return false;
   if (o.kit && o.no) await document.fonts.load('900 40px "Barlow Condensed"');
   const s = document.createElement('canvas'); s.width = OY_META.oda.w; s.height = OY_META.oda.h;
@@ -37325,7 +37336,7 @@ async function _oySahneCiz(cv, o, onb) {
   const L = _OY_LIN, kit = o.kit;
   let cl = null, beyaz = null, cS = null, cF = null, cN = null, nm = null;
   const lin = h => _oyHex(h).map(v => L[v]);
-  const spD = spImg ? _oyGogusKatman(M, mk, w, h, p, logo, spImg, _OY_SP_OL) : null;   // 1242
+  const [spD, spArma] = spImg ? _oyGogusSp(M, mk, w, h, p, logo, spImg) : [null, false];   // 1242
   const yz = spD ? null : o.milli ? (o.no ? _oyGogusNo(o.no, M, mk, w, h) : null) : (yazi ? _oyGogusYazi(yazi, M, mk, w, h) : null), cY = yz ? lin(_oyYaziRenk(kit)) : null;   // 1218
   if (kit) {
     cl = [lin(kit.shirt), lin(kit.short), lin(kit.socks)];
@@ -37380,7 +37391,7 @@ async function _oySahneCiz(cv, o, onb) {
     p[i] = (r * .9 + ke) * 255; p[i + 1] = (g * .9 + ke * .78) * 255; p[i + 2] = (b * .9 + ke * .45) * 255;
   }
   ox.putImageData(d, 0, 0);
-  if (logo && !spD) {
+  if (logo && !spArma) {
     const lw = M.a[2], lh = lw * logo.height / logo.width, t = document.createElement('canvas');
     t.width = Math.ceil(lw); t.height = Math.ceil(lh);
     const tx = t.getContext('2d'); tx.drawImage(logo, 0, 0, lw, lh);
@@ -37940,6 +37951,7 @@ async function oyKartTazele() {
     const v = _oyVeri();
     _oyCiz(v);
     const gogus = v.gogusCc ? await _oyBayrakArma(v.gogusCc) : v.gogus;
+    if (_oyZ) return;   // 1242 — bu arada bir oyuncunun odası açıldı
     const sahne = { kod: v.kod, kit: v.kit, no: v.kit ? v.formaNo : '', logo: v.kit ? gogus : null, numRenk: v.kit ? _oyNoRenk(v.kit) : null, asili: v.kit ? v.asili : null, ...(v.kit && v.gogusCc ? { milli: true } : {}), ...(v.kit && !v.gogusCc && v.spGogus ? { sponsor: v.spGogus } : {}) };   // 1218 · 1242
     const imza = JSON.stringify(sahne);
     if (imza !== _oySahneImza) {
@@ -37948,7 +37960,7 @@ async function oyKartTazele() {
     }
     if (window.sb && (!_oyKr || Date.now() - _oyKr.t >= 300000)) {
       await _oyKariyer();
-      v.kr = _oyKr; _oyCiz(v);
+      if (!_oyZ) { v.kr = _oyKr; _oyCiz(v); }   // 1242
     }
   } finally { _oyCalisiyor = false; }
   if (_oyTekrar) { _oyTekrar = false; oyKartTazele(); }
@@ -47469,7 +47481,7 @@ let _n = 0; const _iv = setInterval(() => { if (kur() || ++_n > 120) clearInterv
   // Futbolcu Odası modeli, odasız: avatar + takım forması + numara + göğüs arması (_oySahneCiz boyaması)
   async function modelCiz(o) {
     const M = OY_META.o[o.kod]; if (!M) return null;
-    const [oy, oyM, logo, yazi, spImg] = await Promise.all([_oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? _oyResim(o.logo) : null, _oyResim(_oyUrl('csc-yazi.webp')),
+    const [oy, oyM, logo, yazi, spImg] = await Promise.all([_oyResim(_oyUrl(o.kod + '.webp')), _oyResim(_oyUrl(o.kod + '-m.webp')), o.logo ? (o.sponsor && o.kit ? _oyResimCors(o.logo) : _oyResim(o.logo)) : null, _oyResim(_oyUrl('csc-yazi.webp')),
       o.sponsor && o.kit ? _oyResim(o.sponsor) : null]);   // 1242
     if (!oy || !oyM) return null;
     if (o.kit && o.no) { try { await document.fonts.load('900 40px "Barlow Condensed"'); } catch (e) {} }
@@ -47479,7 +47491,7 @@ let _n = 0; const _iv = setInterval(() => { if (kur() || ++_n > 120) clearInterv
     const d = ox.getImageData(0, 0, w, h), p = d.data, mk = _oyPiksel(oyM), alt = w * h * 4, L = _OY_LIN, kit = o.kit;
     let cl = null, beyaz = null, cS = null, cF = null, cN = null, nm = null;
     const lin = x => _oyHex(x).map(v => L[v]);
-    const spD = spImg ? _oyGogusKatman(M, mk, w, h, p, logo, spImg, _OY_SP_OL) : null;   // 1242
+    const [spD, spArma] = spImg ? _oyGogusSp(M, mk, w, h, p, logo, spImg) : [null, false];   // 1242
     const yz = spD ? null : yazi ? _oyGogusYazi(yazi, M, mk, w, h) : null, cY = yz ? lin(_oyYaziRenk(kit)) : null;
     if (kit) {
       cl = [lin(kit.shirt), lin(kit.short), lin(kit.socks)]; beyaz = [kit.shirt, kit.short, kit.socks].map(x => String(x).toLowerCase() === '#ffffff');
@@ -47521,7 +47533,7 @@ let _n = 0; const _iv = setInterval(() => { if (kur() || ++_n > 120) clearInterv
       p[i] = (r * .9 + ke) * 255; p[i + 1] = (g * .9 + ke * .78) * 255; p[i + 2] = (b * .9 + ke * .45) * 255;
     }
     ox.putImageData(d, 0, 0);
-    if (logo && !spD) {
+    if (logo && !spArma) {
       const lw = M.a[2], lh = lw * logo.height / logo.width, t = document.createElement('canvas'); t.width = Math.ceil(lw); t.height = Math.ceil(lh);
       const tx = t.getContext('2d'); tx.drawImage(logo, 0, 0, lw, lh); tx.globalCompositeOperation = 'source-atop'; tx.fillStyle = 'rgba(0,0,0,.14)'; tx.fillRect(0, 0, t.width, t.height);
       ox.drawImage(t, Math.round(M.a[0] - lw / 2), Math.round(M.a[1] - lh / 2));
