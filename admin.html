@@ -330,6 +330,19 @@
   .sg-ust .sg-kim{ flex:1; }
   .sg-alt{ display:flex; align-items:center; gap:16px; margin-top:auto; padding-top:9px; border-top:1px solid rgba(255,255,255,.06); }
   .sg-alt .sg-is{ margin-left:auto; }
+  .sg-t.yb{ background:none; border:0; padding:0; cursor:pointer; }   /* 1249 — yorumlar */
+  .sg-t.yb:disabled{ cursor:default; }
+  .sg-t.yb:not(:disabled):hover, .sg-t.yb.on{ color:var(--accent); }
+  .sg-t.yb:not(:disabled):hover svg, .sg-t.yb.on svg{ stroke:var(--accent); }
+  .sg-yo{ display:flex; flex-direction:column; gap:6px; }
+  .sg-yo[hidden]{ display:none; }
+  .sg-y{ display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; border-radius:9px; background:var(--panel2); border:1px solid var(--line); font-size:12.5px; }
+  .sg-y b{ font-weight:800; white-space:nowrap; flex-shrink:0; }
+  .sg-y span{ flex:1; min-width:0; color:var(--txt); word-break:break-word; }
+  .sg-y time{ font-family:var(--mono); font-size:11px; color:var(--dim); white-space:nowrap; }
+  .sg-y .kbtn{ display:grid; place-items:center; flex-shrink:0; }
+  .sg-y .kbtn svg{ width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .sg-y.sikayetli{ border-color:rgba(226,59,90,.6); box-shadow:0 0 0 1px rgba(226,59,90,.25); }
   @media(max-width:900px){ .sg-liste{ grid-template-columns:1fr; } }
   /* 🆕 KOMPAKT ŞERİT */
   .k-wrap{ background-image:var(--carbon); border:1px solid var(--line); border-radius:12px;
@@ -2543,7 +2556,7 @@ async function fbIslem(id){
   const yorum=(/^Tür:\s?CSC Media yorumu\s*$/m.test(String(f.message)) && (kayit.match(/^yorum:(\d+)$/)||[])[1]) || '';   // 1249
   const hp=fbProfil(fbSikayetHedef(f.message));
   if(!hp && gonderi){ sgSikayetAc(kayit, f.id); return; }   // 734 — hesap bulunamazsa gönderi yine açılır
-  if(!hp && yorum){ openMedia({ yorum, fb:f.id }); return; }   // 1249
+  if(!hp && yorum){ sgYorumAc(yorum, f.id); return; }   // 1249
   if(!hp){ alert('Şikayet edilen hesap bulunamadı; silinmiş olabilir.'); return; }
   const al=k=>((String(f.message).match(new RegExp('^'+k+':\\s?(.*)$','m'))||[])[1]||'').trim();
   IS={ f, hp, kayit:gonderi?kayit:'', yorum, sebep:al('Sebep') || (String(f.message).indexOf('[Engelleme]')===0 ? 'Engelledi' : ''), tur:al('Tür'), konu:'uyari' };   // 1059
@@ -2569,7 +2582,7 @@ function isCiz(){
     if(s0==='mesaj'){ isMesajCiz(); return; }
     isKapat();
     if(s0==='gonderi') sgSikayetAc(IS.kayit, f.id);
-    else if(s0==='yorum') openMedia({ yorum:IS.yorum, fb:f.id });   // 1249
+    else if(s0==='yorum') sgYorumAc(IS.yorum, f.id);   // 1249
     else openBanModal(IS.hp, { sebep:IS.sebep, not:[IS.sebep, IS.tur].filter(Boolean).join(' · '),
       sonra: async()=>{ if((f.status||'yeni')!=='cozuldu') await api('update',{ table:'feedback', pk:{ id:f.id }, values:{ status:'cozuldu' } }); loadFeedback(); } });
   });
@@ -3956,6 +3969,7 @@ async function openTable(t) {
   await loadRows();
 }
 async function loadRows() {
+  if (CUR === 'social_posts') return sgYukle(false);   // 1249
   $('main').innerHTML='<div class="msg">Yükleniyor…</div>';
   try {
     const sosyal = CUR === 'social_posts';   // 734 — gönderiler en yeniden eskiye
@@ -4138,6 +4152,7 @@ const _sgIc = {
   bgn: '<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1 2.3 2.6L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
   bgm: '<svg viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 8c-1.7 0-2.6-1-2.3-2.6l.5-3.4H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/></svg>',
   pay: '<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  yo:  '<svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-6 4.5z"/></svg>',   // 1249
   dz:  '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>',
   sil: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>'
 };
@@ -4150,8 +4165,9 @@ function _sgKart(p) {
   return null;
 }
 const SG_ARA = 'post_data->>authorName';   // 738 — arama paylaşanın adıyla
-function renderSosyal(rows, count, tepki) {
+function renderSosyal(rows, count, tepki, yorum) {
   const say = {};
+  const yByPost = {}; (yorum || []).forEach(y => { (yByPost[String(y.post_id)] = yByPost[String(y.post_id)] || []).push(y); });   // 1249
   tepki.forEach(x => { const o = say[x.post_id] || (say[x.post_id] = { like:0, dislike:0 }); if (x.reaction === 'dislike') o.dislike++; else o.like++; });
 
   const head = `
@@ -4183,28 +4199,29 @@ function renderSosyal(rows, count, tepki) {
     const tur = SG_TUR[p.kind] || ['Gönderi', 'gn'];
     const kart = _sgKart(p);
     const t = say[r.id] || { like:0, dislike:0 };
-    const pay = Number(p.repostCount) || (Array.isArray(p.reposts) ? p.reposts.length : 0);
     const harf = String(ad).trim().split(/\s+/).map(x => x[0] || '').slice(0, 2).join('').toLocaleUpperCase('tr');
     const yazar = `<span class="sg-av">${p.authorAvatarId ? `<img src="${_sEsc(avSrc(p.authorAvatarId) || 'avatar/' + p.authorAvatarId + '.webp')}" alt="" onerror="this.remove()">` : ''}<i>${_sEsc(harf)}</i></span>
         <span class="sg-kim"><b>${_sEsc(ad)}</b><small>@${_sEsc(kul)} · ${_sgBayrak(cc)} ${_sEsc(p.authorTeam || 'Takımsız')}</small></span>`;
-    const tepkiHtml = `<span class="sg-t" title="Beğeni">${_sgIc.bgn}${t.like}</span><span class="sg-t" title="Beğenmeme">${_sgIc.bgm}${t.dislike}</span><span class="sg-t" title="Paylaşım">${_sgIc.pay}${pay}</span>`;
+    const yl = yByPost[String(r.id)] || [];   // 1249 — paylaşım yerine yorum; tıklayınca yorumlar açılır
+    const odakYo = !!(SG_SIKAYET && SG_SIKAYET.yorum != null && yl.some(y => String(y.id) === String(SG_SIKAYET.yorum)));
+    const tepkiHtml = `<span class="sg-t" title="Beğeni">${_sgIc.bgn}${t.like}</span><span class="sg-t" title="Beğenmeme">${_sgIc.bgm}${t.dislike}</span><button type="button" class="sg-t yb${odakYo ? ' on' : ''}" title="Yorumlar"${yl.length ? ` data-yac="1"` : ' disabled'}>${_sgIc.yo}${yl.length}</button>`;
+    const yo = yl.map(y => {
+      const yms = Date.parse(y.created_at || '') || 0;
+      return `<div class="sg-y${odakYo && String(SG_SIKAYET.yorum) === String(y.id) ? ' sikayetli' : ''}"><b>@${_sEsc(String(y.user_id || '').replace(/^user:/, ''))}</b><span>${_sEsc(y.metin || '')}</span><time>${yms ? _sgSaat(yms) : ''}</time><button class="kbtn red" data-ysil="${y.id}" title="Sil">${_sgIc.sil}</button></div>`;
+    }).join('');
     const isl = `<button class="kbtn" data-edit="${i}" title="Düzenle">${_sgIc.dz}</button><button class="kbtn red" data-del="${i}" title="Sil">${_sgIc.sil}</button>`;
     const metin = String(p.content || '').trim();
-    govde += `<div class="sg-kart${SG_SIKAYET && SG_SIKAYET.post === r.id ? ' sikayetli' : ''}">
+    govde += `<div class="sg-kart${SG_SIKAYET && SG_SIKAYET.post === r.id && SG_SIKAYET.yorum == null ? ' sikayetli' : ''}">
         <div class="sg-ust">${yazar}<span class="sg-tur ${tur[1]}">${tur[0]}</span><span class="sg-zm">${ms ? _sgSaat(ms) : ''}</span></div>
         ${metin ? `<div class="sg-metin">${_sEsc(metin)}</div>` : ''}
         ${kart ? `<div class="sg-ozet ${tur[1]}">${kart.map(x => `<span>${_sEsc(x)}</span>`).join('')}</div>` : ''}
         <div class="sg-alt">${tepkiHtml}<span class="sg-is">${isl}</span></div>
+        ${yo ? `<div class="sg-yo"${odakYo ? '' : ' hidden'}>${yo}</div>` : ''}
       </div>`;
   });
   if (acik) govde += '</div>';
 
-  const totalPages = Math.max(1, Math.ceil(count/STATE.limit));
-  const curPage = Math.floor(STATE.offset/STATE.limit)+1;
-  const page = `<div class="page">
-      <button class="btn" id="prev" ${STATE.offset<=0?'disabled':''}>‹ Önceki</button>
-      <span class="cnt">${curPage} / ${totalPages}</span>
-      <button class="btn" id="next" ${curPage>=totalPages?'disabled':''}>Sonraki ›</button></div>`;
+  const page = rows.length < count ? `<div class="page"><button class="btn" id="dahaBtn">Daha fazla</button></div>` : '';   // 1249 — 100'er
 
   const bos = (!SG_SIKAYET || STATE.searchCol === SG_ARA) ? 'Kayıt yok.' : (SG_SIKAYET.silindi ? 'Gönderi silindi; şikayet çözüldü olarak işaretlendi.' : 'Şikayet edilen gönderi bulunamadı; daha önce silinmiş olabilir.');
   $('main').innerHTML = head + (rows.length ? `<div class="sg-wrap sg-a fadein">${govde}</div>` + page : `<div class="msg">${bos}</div>`);
@@ -4213,11 +4230,50 @@ function renderSosyal(rows, count, tepki) {
   $('sval').addEventListener('keydown', e => { if (e.key==='Enter') $('sbtn').click(); });
   $('addBtn').onclick = () => openEditor('add', {});
   const bk=$('backBtn'); if(bk) bk.onclick = GRID_BACK || openDash;
-  const prev=$('prev'), next=$('next');
-  if (prev) prev.onclick = () => { STATE.offset=Math.max(0,STATE.offset-STATE.limit); loadRows(); };
-  if (next) next.onclick = () => { STATE.offset+=STATE.limit; loadRows(); };
+  const daha=$('dahaBtn');
+  if (daha) daha.onclick = () => { daha.disabled = true; daha.textContent = 'Yükleniyor…'; STATE.offset += 100; sgYukle(true); };
   $('main').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor('edit', rows[+b.dataset.edit]));
   $('main').querySelectorAll('[data-del]').forEach(b => b.onclick = () => _sgSil(rows[+b.dataset.del]));
+  $('main').querySelectorAll('[data-yac]').forEach(b => b.onclick = () => {   // 1249
+    const k = b.closest('.sg-kart').querySelector('.sg-yo'); if (!k) return;
+    k.hidden = !k.hidden; b.classList.toggle('on', !k.hidden);
+  });
+  $('main').querySelectorAll('[data-ysil]').forEach(b => b.onclick = () => _sgYorumSil(b.dataset.ysil, b));
+  const _sy = $('main').querySelector('.sg-y.sikayetli'); if (_sy) _sy.scrollIntoView({ block:'center' });
+}
+// 1249 — 100 gönderi okunur, "Daha fazla" ile eskiler eklenir; tepki ve yorumlar yalnız bu gönderilerin tarihinden yeniler okunur
+let SG_ROWS = [];
+async function sgYukle(ek) {
+  const sc = document.scrollingElement, y0 = sc ? sc.scrollTop : 0, m0 = $('main').scrollTop;
+  if (!ek) { $('main').innerHTML = '<div class="msg">Yükleniyor…</div>'; STATE.offset = 0; SG_ROWS = []; }
+  STATE.limit = 100;
+  try {
+    const d = await api('list', { table:'social_posts', limit:100, offset:STATE.offset,
+      search:STATE.search||undefined, searchCol:STATE.searchCol||undefined, orderBy:'ts', orderDir:'desc' });
+    SG_ROWS = SG_ROWS.concat(d.rows || []);
+    const zm = r => Math.min(...[Date.parse(r.created_at || ''), Date.parse(r.ts || '')].filter(x => x > 0), Date.now());
+    const sinir = SG_ROWS.length ? Math.min(...SG_ROWS.map(zm)) : Date.now();
+    const yeter = rows => !rows.length || (Date.parse(rows[rows.length - 1].created_at || '') || 0) < sinir;
+    const [t, y] = await Promise.all([
+      apiTum({ table:'social_likes', cols:'post_id,reaction,created_at', orderBy:'created_at', orderDir:'desc', sayim:'yok' }, yeter).catch(() => ({ rows:[] })),
+      apiTum({ table:'social_comments', cols:'id,post_id,user_id,metin,created_at', orderBy:'id', orderDir:'desc', sayim:'yok' }, yeter).catch(() => ({ rows:[] }))
+    ]);
+    renderSosyal(SG_ROWS, d.count || 0, t.rows || [], (y.rows || []).slice().reverse());
+    if (ek) { if (sc) sc.scrollTop = y0; $('main').scrollTop = m0; }
+  } catch(e) { $('main').innerHTML = `<div class="msg err">${e.message}</div>`; }
+}
+async function _sgYorumSil(id, b) {   // 1249
+  if (!confirm('Bu yorum kalıcı olarak silinecek. Onaylıyor musun?')) return;
+  try {
+    await api('delete', { table:'social_comments', pk:{ id: Number(id) } });
+    if (SG_SIKAYET && SG_SIKAYET.yorum != null && String(SG_SIKAYET.yorum) === String(id)) {
+      try { await api('update', { table:'feedback', pk:{ id: SG_SIKAYET.fb }, values:{ status:'cozuldu' } }); } catch(e) {}
+    }
+    const r = b && b.closest('.sg-y'), kart = b && b.closest('.sg-kart');
+    if (r) { const k = r.parentElement; r.remove(); if (k && !k.children.length) k.remove(); }
+    const yb = kart && kart.querySelector('.sg-t.yb');
+    if (yb) { const n = kart.querySelectorAll('.sg-y').length; yb.lastChild.nodeValue = String(n); if (!n) { yb.disabled = true; yb.removeAttribute('data-yac'); yb.classList.remove('on'); } }
+  } catch(e) { alert('Silinemedi: ' + e.message); }
 }
 async function _sgSil(row) {
   if (!confirm('Bu gönderi kalıcı olarak silinecek. Onaylıyor musun?')) return;
@@ -4232,9 +4288,16 @@ async function _sgSil(row) {
 }
 // Şikayetten (İşlem Yap) gelince: yalnız şikayet edilen gönderi açılır; Geri şikayetlere döner
 let SG_SIKAYET = null;
-async function sgSikayetAc(postId, fbId) {
-  CUR='social_posts'; STATE={ offset:0, limit:50, search:postId, searchCol:'id' }; GRID_BACK=openFeedback;
-  SG_SIKAYET = { post:postId, fb:fbId };
+async function sgYorumAc(yorumId, fbId) {   // 1249 — yorum şikayeti: yorumun gönderisi açılır, yorumlar açık ve şikayet edilen vurgulu
+  let y = null;
+  try { await apiTum({ table:'social_comments', cols:'id,post_id', orderBy:'id', orderDir:'desc', sayim:'yok' },
+          rows => { y = rows.find(x => String(x.id) === String(yorumId)) || null; return !!y; }); } catch(e) {}
+  if (!y) { alert('Şikayet edilen yorum bulunamadı; silinmiş olabilir.'); return; }
+  await sgSikayetAc(String(y.post_id), fbId, y.id);
+}
+async function sgSikayetAc(postId, fbId, yorumId) {
+  CUR='social_posts'; STATE={ offset:0, limit:100, search:postId, searchCol:'id' }; GRID_BACK=openFeedback;
+  SG_SIKAYET = { post:postId, fb:fbId, yorum: yorumId != null ? yorumId : null };   // 1249
   $('dashBtn').classList.remove('active');
   $('nav').querySelectorAll('.sub').forEach(b => b.classList.toggle('active', b.dataset.t==='social_posts'));
   const act = $('nav').querySelector('.sub.active'); if (act) act.closest('.cat').classList.add('open');
@@ -9237,70 +9300,36 @@ async function openTraining() {
 }
 
 /* ─────────────── GÖNDERİ DENETİMİ ─────────────── */
-async function openMedia(odak) {   // 1249 — odak: { yorum, fb } → şikayet edilen yorum, gönderisinin altında
+async function openMedia() {
   _opAktif('__medya__'); _opYukleniyor('Gönderi Denetimi');
-  let gonderi = [], pl = [], yorum = [];
-  try { yorum = (await apiTum({ table:'social_comments', orderBy:'id', orderDir:'asc' })).rows || []; } catch(e) {}
-  const oy = odak ? yorum.find(y => String(y.id) === String(odak.yorum)) : null;
-  if (odak) {
-    if (oy) try { gonderi = ((await api('list',{ table:'social_posts', limit:5, search:String(oy.post_id), searchCol:'id' })).rows || [])
-                          .filter(g => String(g.id) === String(oy.post_id)); } catch(e) {}
-  } else {
-    try { gonderi = (await api('list',{ table:'social_posts', limit:200,
-          orderBy:'created_at', orderDir:'desc' })).rows || []; } catch(e) {}
-  }
+  let gonderi = [], pl = [];
+  try { gonderi = (await api('list',{ table:'social_posts', limit:200,
+        orderBy:'created_at', orderDir:'desc' })).rows || []; } catch(e) {}
   try { pl = (await apiTum({ table:'players', orderBy:'user_id', orderDir:'asc' }, _gercekBitti)).rows || []; } catch(e) {}
   const adByUid = {}; pl.forEach(p => { if (p.user_id) adByUid[p.user_id] = p.name; });
-  // 1249 — gönderiye yapılan yorumlar gönderinin altında (silme butonuyla)
-  const yByPost = {}; yorum.forEach(y => { (yByPost[String(y.post_id)] = yByPost[String(y.post_id)] || []).push(y); });
 
   const sat = gonderi.map(g => {
     const yazar = (g.post_data && g.post_data.authorName) || adByUid[g.author_id || g.user_id] || String(g.author_id||g.user_id||'').replace(/^user:/, '');   // 1249
     const zaman = g.created_at ? new Date(g.created_at).toLocaleString('tr') : '—';
-    const metin = String(g.body || g.text || g.content || (g.post_data && g.post_data.content) || '').slice(0, 220);
-    const yo = (yByPost[String(g.id)] || []).map(y => {
-      const yy = adByUid[y.uid] || String(y.user_id || '').replace(/^user:/, '') || String(y.uid || '').slice(0,8);
-      const yz = y.created_at ? new Date(y.created_at).toLocaleString('tr') : '—';
-      return `<tr class="gd-yo${oy && y === oy ? ' gd-odak' : ''}">
-      <td style="white-space:nowrap"><span class="gd-ok">↳</span>${_fbEsc(yy)}</td>
-      <td style="white-space:normal">${_fbEsc(String(y.metin || '').slice(0, 220))}</td>
-      <td class="opmono" style="white-space:nowrap">${yz}</td>
-      <td class="opsag"><button class="btn red" data-ysil="${y.id}">Sil</button></td></tr>`;
-    }).join('');
+    const metin = String(g.body || g.text || g.content || (g.post_data && g.post_data.content) || '').slice(0, 220);   // 1249
     return `<tr>
       <td style="white-space:nowrap">${_fbEsc(yazar)}</td>
       <td style="color:var(--dim);font-size:12px">${_fbEsc(metin)}</td>
       <td class="opmono" style="white-space:nowrap">${zaman}</td>
-      <td class="opsag"><button class="btn red" data-gsil="${g.id}">Sil</button></td></tr>` + yo;
+      <td class="opsag"><button class="btn red" data-gsil="${g.id}">Sil</button></td></tr>`;
   }).join('');
 
-  const bas = odak
-    ? `<div class="titlebox fadein"><button class="backbtn" id="backBtn">‹ Geri</button><h2>Gönderi Denetimi</h2><span class="cnt">şikayet edilen yorum</span></div>`
-    : _opBaslik('Gönderi Denetimi', gonderi.length + ' gönderi · en yeniler');
-  $('main').innerHTML = bas
-    + (odak && !oy ? '<div class="msg">Şikayet edilen yorum bulunamadı; silinmiş olabilir.</div>'
-    : `<div class="tablewrap fadein"><div class="scroll"><table>
+  $('main').innerHTML = _opBaslik('Gönderi Denetimi', gonderi.length + ' gönderi · en yeniler')
+    + `<div class="tablewrap fadein"><div class="scroll"><table>
         <thead><tr><th>Yazar</th><th>İçerik</th><th>Zaman</th><th class="opsag">İşlem</th></tr></thead>
         <tbody>${sat || '<tr><td colspan="4">Gönderi yok.</td></tr>'}</tbody></table></div></div>`
-    + `<div class="opnot">Silme geri alınamaz. Gönderiye ait beğeni ve yorumlar da erişilemez hale gelir.</div>`);
-  if (odak) { const bk = $('backBtn'); if (bk) bk.onclick = openFeedback;
-              const o = $('main').querySelector('tr.gd-odak'); if (o) o.scrollIntoView({ block:'center' }); }
+    + `<div class="opnot">Silme geri alınamaz. Gönderiye ait beğeni ve yorumlar da erişilemez hale gelir.</div>`;
 
   $('main').querySelectorAll('button[data-gsil]').forEach(b => b.onclick = async () => {
     if (!confirm('Bu gönderi kalıcı olarak silinecek. Onaylıyor musun?')) return;
     b.disabled = true; b.textContent = '…';
     try { await api('delete', { table:'social_posts', pk:{ id: b.dataset.gsil } });
           b.closest('tr').style.opacity = '.35'; b.textContent = '✓ Silindi'; }
-    catch(e) { b.disabled = false; b.textContent = 'Hata'; alert(e.message); }
-  });
-  $('main').querySelectorAll('button[data-ysil]').forEach(b => b.onclick = async () => {   // 1249
-    if (!confirm('Bu yorum kalıcı olarak silinecek. Onaylıyor musun?')) return;
-    b.disabled = true; b.textContent = '…';
-    try { await api('delete', { table:'social_comments', pk:{ id: Number(b.dataset.ysil) } });
-          b.closest('tr').style.opacity = '.35'; b.textContent = '✓ Silindi';
-          if (odak && oy && String(oy.id) === b.dataset.ysil && odak.fb) {
-            try { await api('update', { table:'feedback', pk:{ id: odak.fb }, values:{ status:'cozuldu' } }); } catch(e) {}
-          } }
     catch(e) { b.disabled = false; b.textContent = 'Hata'; alert(e.message); }
   });
 }
@@ -9322,13 +9351,6 @@ async function tryResume(){
 }
 tryResume();
 </script>
-<style id="gd1249-css">
-/* 1249 — Gönderi Denetimi: yorumlar gönderinin altında */
-#main tr.gd-yo td{ background:rgba(46,195,107,.04); font-size:12.5px; }
-#main tr.gd-yo td:first-child{ padding-left:26px; }
-#main .gd-ok{ color:var(--dim); margin-right:7px; }
-#main tr.gd-yo.gd-odak td{ background:rgba(226,59,90,.10); }
-</style>
 <style id="th1188-css">
 /* 1188 — Test Hesapları (Test Mobil'in yerine) · telefonda da görünür */
 .ms-kisa.ynl-kap{ gap:10px; }
