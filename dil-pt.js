@@ -9578,3 +9578,18 @@ Object.assign(window.I18N.pt, { "Her mevkiden en iyi 10": "Os 10 melhores por po
       function (m) { var k = m[1], n = m[2], T = tr(m[3]); return 'Os horários de ' + n + ' partidas de ' + T + ' de ' + k + ' foram atualizados.'; }]
   );
 })();
+
+/* 1242 — Forma sponsoru */
+(function () {
+  var S = window.I18N && window.I18N.pt, P = window.I18N_PATTERNS && window.I18N_PATTERNS.pt;
+  if (S) Object.assign(S, {"Sponsor": "Patrocinador", "Sponsor Al ›": "Patrocinador ›", "Forma Sponsoru": "Patrocinador de camisa", "bitiş": "fim", "Maaş Desteği": "Apoio salarial", "Maç Ödülleri": "Prêmios de partida", "Oyuncu Primi": "Bônus aos jogadores", "Antrenman Süresi": "Duração do treino", "Sağlık Kiti": "Kit de saúde", "Kondisyon Kiti": "Kit de condição física", "Moral Kiti": "Kit de moral", "Günlük Elmas": "Diamantes diários", "Diğer Sponsorlar": "Outros patrocinadores", "Yenile": "Renovar", "Maaş desteği": "Apoio salarial", "Kitler": "Kits", "Takım sponsoru": "Patrocinador do time", "Forma göğsü": "Peito da camisa", "Sponsorumuz": "Nosso patrocinador", "Kasa elması": "Diamantes no caixa", "40 gün boyunca iptal ve iade yok · son 24 saatte yenilenebilir": "Sem cancelamento nem reembolso por 40 dias · renovável nas últimas 24 horas", "kalan süre silinir": "o tempo restante é perdido", "Fiyat güncellendi": "Preço atualizado", "Kasada yeterli elmas yok": "Diamantes insuficientes no caixa", "Takımın sponsoru var": "O time já tem patrocinador", "Yalnız kaptan ve yardımcılar alabilir": "Só o capitão e os vice-capitães podem comprar", "Sponsor alınamadı": "Não foi possível assinar o patrocínio", "Sponsor anlaşması imzalandı": "Contrato de patrocínio assinado", "Bilet katkısı": "Contribuição na bilheteria", "Oyuncu primi": "Bônus aos jogadores", "Toplam katkı": "Contribuição total", "Sponsor karşılar": "Pago pelo patrocinador", "her maaş gününde": "em cada dia de pagamento", "Beraberlik primi katkısı": "Contribuição no bônus de empate", "Galibiyet primi katkısı": "Contribuição no bônus de vitória", "Sponsor anlaşması": "Contrato de patrocínio", "Sponsor desteği": "Apoio do patrocinador", "Sponsor ödemesi": "Pagamento do patrocinador", "Bu taksit bordro": "Folha desta parcela"});
+  if (P) P.unshift(
+    [/^Sponsor Maaş Desteği — (.+)$/, "Apoio salarial do patrocinador — $1"],
+    [/^(.+?), (.+?) kasasına maaş desteği yatırdı\.$/, "$1 depositou apoio salarial no caixa do $2."],
+    [/^• Bu taksit bordro: (.+)$/, "• Folha desta parcela: $1"],
+    [/^• Maaş desteği %(\d+): (.+)$/, "• Apoio salarial $1%: $2"],
+    [/^• Sponsor primi \((.+?) · %(\d+)\): (.+)$/, "• Bônus do patrocinador ($1 · $2%): $3"],
+    [/^Sponsor primi: (.+)$/, "Bônus do patrocinador: $1"],
+    [/^Sponsor: (.+?) · 40 gün$/, "Patrocinador: $1 · 40 dias"]
+  );
+})();

@@ -9980,3 +9980,18 @@ Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each positi
       function (m) { var k = m[1], n = m[2], T = tr(m[3]); return 'The kick-off times of ' + n + ' of ' + k + "'s " + T + ' matches have been updated.'; }]
   );
 })();
+
+/* 1242 — Forma sponsoru */
+(function () {
+  var S = window.I18N && window.I18N.en, P = window.I18N_PATTERNS && window.I18N_PATTERNS.en;
+  if (S) Object.assign(S, {"Sponsor": "Sponsor", "Sponsor Al ›": "Get Sponsor ›", "Forma Sponsoru": "Shirt Sponsor", "bitiş": "ends", "Maaş Desteği": "Wage Support", "Maç Ödülleri": "Match Prizes", "Oyuncu Primi": "Player Bonus", "Antrenman Süresi": "Training Time", "Sağlık Kiti": "Medical Kit", "Kondisyon Kiti": "Fitness Kit", "Moral Kiti": "Morale Kit", "Günlük Elmas": "Daily Diamonds", "Diğer Sponsorlar": "Other Sponsors", "Yenile": "Renew", "Maaş desteği": "Wage support", "Kitler": "Kits", "Takım sponsoru": "Team sponsor", "Forma göğsü": "Shirt front", "Sponsorumuz": "Our sponsor", "Kasa elması": "Treasury diamonds", "40 gün boyunca iptal ve iade yok · son 24 saatte yenilenebilir": "No cancellation or refund for 40 days · renewable in the last 24 hours", "kalan süre silinir": "remaining time is lost", "Fiyat güncellendi": "Price updated", "Kasada yeterli elmas yok": "Not enough diamonds in the treasury", "Takımın sponsoru var": "The team already has a sponsor", "Yalnız kaptan ve yardımcılar alabilir": "Only the captain and vice-captains can buy", "Sponsor alınamadı": "Sponsor could not be signed", "Sponsor anlaşması imzalandı": "Sponsorship deal signed", "Bilet katkısı": "Ticket contribution", "Oyuncu primi": "Player bonus", "Toplam katkı": "Total contribution", "Sponsor karşılar": "Covered by sponsor", "her maaş gününde": "on every payday", "Beraberlik primi katkısı": "Draw bonus contribution", "Galibiyet primi katkısı": "Win bonus contribution", "Sponsor anlaşması": "Sponsorship deal", "Sponsor desteği": "Sponsor support", "Sponsor ödemesi": "Sponsor payment", "Bu taksit bordro": "Payroll this instalment"});
+  if (P) P.unshift(
+    [/^Sponsor Maaş Desteği — (.+)$/, "Sponsor Wage Support — $1"],
+    [/^(.+?), (.+?) kasasına maaş desteği yatırdı\.$/, "$1 paid wage support into the $2 treasury."],
+    [/^• Bu taksit bordro: (.+)$/, "• Payroll this instalment: $1"],
+    [/^• Maaş desteği %(\d+): (.+)$/, "• Wage support $1%: $2"],
+    [/^• Sponsor primi \((.+?) · %(\d+)\): (.+)$/, "• Sponsor bonus ($1 · $2%): $3"],
+    [/^Sponsor primi: (.+)$/, "Sponsor bonus: $1"],
+    [/^Sponsor: (.+?) · 40 gün$/, "Sponsor: $1 · 40 days"]
+  );
+})();

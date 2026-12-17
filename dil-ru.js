@@ -9621,3 +9621,18 @@ Object.assign(window.I18N.ru, { "Her mevkiden en iyi 10": "Лучшие 10 на 
       function (m) { var k = m[1], n = m[2], T = tr(m[3]); return 'Обновлено время матчей ' + T + ' клуба ' + k + ': ' + n + '.'; }]
   );
 })();
+
+/* 1242 — Forma sponsoru */
+(function () {
+  var S = window.I18N && window.I18N.ru, P = window.I18N_PATTERNS && window.I18N_PATTERNS.ru;
+  if (S) Object.assign(S, {"Sponsor": "Спонсор", "Sponsor Al ›": "Спонсор ›", "Forma Sponsoru": "Спонсор формы", "bitiş": "окончание", "Maaş Desteği": "Помощь с зарплатами", "Maç Ödülleri": "Премии за матч", "Oyuncu Primi": "Премия игрокам", "Antrenman Süresi": "Длительность тренировки", "Sağlık Kiti": "Набор здоровья", "Kondisyon Kiti": "Набор формы", "Moral Kiti": "Набор морали", "Günlük Elmas": "Алмазов в день", "Diğer Sponsorlar": "Другие спонсоры", "Yenile": "Продлить", "Maaş desteği": "Оплата зарплат", "Kitler": "Наборы", "Takım sponsoru": "Спонсор команды", "Forma göğsü": "Грудь формы", "Sponsorumuz": "Наш спонсор", "Kasa elması": "Алмазы в казне", "40 gün boyunca iptal ve iade yok · son 24 saatte yenilenebilir": "40 дней без отмены и возврата · продление в последние 24 часа", "kalan süre silinir": "оставшееся время сгорает", "Fiyat güncellendi": "Цена обновлена", "Kasada yeterli elmas yok": "В казне недостаточно алмазов", "Takımın sponsoru var": "У команды уже есть спонсор", "Yalnız kaptan ve yardımcılar alabilir": "Купить могут только капитан и вице-капитаны", "Sponsor alınamadı": "Не удалось подписать спонсора", "Sponsor anlaşması imzalandı": "Спонсорский контракт подписан", "Bilet katkısı": "Доплата к билетам", "Oyuncu primi": "Премия игрокам", "Toplam katkı": "Общий вклад", "Sponsor karşılar": "Оплачивает спонсор", "her maaş gününde": "в каждый день выплаты", "Beraberlik primi katkısı": "Доплата к премии за ничью", "Galibiyet primi katkısı": "Доплата к премии за победу", "Sponsor anlaşması": "Спонсорский контракт", "Sponsor desteği": "Поддержка спонсора", "Sponsor ödemesi": "Выплата спонсора", "Bu taksit bordro": "Фонд зарплат за платёж"});
+  if (P) P.unshift(
+    [/^Sponsor Maaş Desteği — (.+)$/, "Помощь спонсора с зарплатами — $1"],
+    [/^(.+?), (.+?) kasasına maaş desteği yatırdı\.$/, "$1 перечислил помощь с зарплатами в казну $2."],
+    [/^• Bu taksit bordro: (.+)$/, "• Фонд зарплат за платёж: $1"],
+    [/^• Maaş desteği %(\d+): (.+)$/, "• Помощь с зарплатами $1%: $2"],
+    [/^• Sponsor primi \((.+?) · %(\d+)\): (.+)$/, "• Премия спонсора ($1 · $2%): $3"],
+    [/^Sponsor primi: (.+)$/, "Премия спонсора: $1"],
+    [/^Sponsor: (.+?) · 40 gün$/, "Спонсор: $1 · 40 дней"]
+  );
+})();
