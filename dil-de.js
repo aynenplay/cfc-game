@@ -8002,3 +8002,9 @@ Object.assign(window.I18N.de, { "Her mevkiden en iyi 10": "Top 10 je Position" }
   var S = window.I18N && window.I18N.de;
   if (S) Object.assign(S, {"Maaş günlerinde bordronun bu oranı kasaya yatar · 40 günde 4 maaş günü": "An Zahltagen fließt dieser Anteil der Gehälter in die Kasse · 4 Zahltage in 40 Tagen", "/ maaş günü": "/ Zahltag", "İç saha maçlarında bilet gelirine ek, kasaya yatar": "Zusätzlich zu den Ticketeinnahmen bei Heimspielen, in die Kasse", "/ iç saha maçı": "/ Heimspiel", "Galibiyet ve beraberlik primine ek; iç sahada ve deplasmanda": "Zusätzlich zu Sieg- und Unentschieden-Prämien; heim und auswärts", "Lig maçı:": "Ligaspiel:", "galibiyet": "Sieg", "beraberlik": "Unentschieden", "Maaş günlerinde aktif oyunculara maaşlarının bu oranında prim, cüzdanlarına yatar": "An Zahltagen erhalten aktive Spieler eine Prämie in diesem Anteil ihres Gehalts, aufs Konto", "Senin primin": "Deine Prämie", "Takımdaki herkesin antrenmanı kısalır": "Das Training aller im Team wird kürzer", "sn": "s", "Antrenmandan kazanılan yetenek puanı artar": "Fähigkeitspunkte aus dem Training steigen", "Antrenmandan kazanılan XP artar": "XP aus dem Training steigen", "Kendi enerji ürününe ektir": "Kommt zu deinem eigenen Energie-Artikel hinzu", "İmzada takım deposuna eklenir: sağlık, kondisyon, moral": "Bei Unterzeichnung ins Teamlager: Medizin, Kondition, Moral", "40 gün boyunca her gün kasaya yatar": "40 Tage lang täglich in die Kasse"});
 })();
+
+/* 1257 — Hızlı Bitir: sunucu fiyatı farklı */
+(function () {
+  var S = window.I18N && window.I18N.de;
+  if (S) Object.assign(S, {"Fiyat güncellendi, tekrar dokun.": "Preis aktualisiert, tippe erneut."});
+})();
