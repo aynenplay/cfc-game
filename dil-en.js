@@ -10007,3 +10007,21 @@ Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each positi
   var S = window.I18N && window.I18N.en;
   if (S) Object.assign(S, {"Fiyat güncellendi, tekrar dokun.": "Price updated, tap again."});
 })();
+
+/* 1258 — Ayarlar › İsim / Uyruk değiştirme */
+(function () {
+  var S = window.I18N && window.I18N.en;
+  if (S) Object.assign(S, {"İsim Değiştir": "Change Name", "Uyruk Değiştir": "Change Nationality", "İsim Değişikliği": "Name Change", "Uyruk Değişikliği": "Nationality Change", "Şu anki isim": "Current name", "Yeni isim": "New name", "Şu anki uyruk": "Current nationality", "Yeni uyruk": "New nationality", "Yalnız harf": "Letters only", "1–3 kelime": "1–3 words", "Her kelime en az 2 harf": "At least 2 letters per word", "Baş harf büyük, gerisi küçük": "First letter capital, rest lowercase", "Değiştirdikten sonra 40 gün tekrar değiştiremezsin.": "After a change, you can't change it again for 40 days.", "40 gün boyunca ismini tekrar değiştiremezsin.": "You can't change your name again for 40 days.", "Yeni ismin oyunun her yerinde görünür.": "Your new name appears everywhere in the game.", "Takım sohbetine bildirim düşer.": "Your team chat will be notified.", "40 gün boyunca uyruğunu tekrar değiştiremezsin.": "You can't change your nationality again for 40 days.", "Yabancı kaptanlı kulüpler federasyonda oy kullanamaz ve aday olamaz.": "Clubs with a foreign captain cannot vote or run for office in the federation.", "Uyruğun şu an değiştirilemez": "Your nationality can't be changed right now", "Federasyon başkanıyken uyruk değiştiremezsin.": "You can't change your nationality while you are federation president.", "Federasyon başkan yardımcısıyken uyruk değiştiremezsin.": "You can't change your nationality while you are federation vice president.", "Son değişiklik": "Last change", "Açılır": "Unlocks", "Son milli maç": "Last international", "Tekrar dene": "Try again", "Oturum bulunamadı, yeniden giriş yap.": "Session not found, please sign in again.", "Profil bulunamadı.": "Profile not found.", "Yeni ismini yaz.": "Enter your new name.", "İsim yalnız harflerden oluşabilir.": "The name can only contain letters.", "İsim en fazla 3 kelime olabilir.": "The name can have at most 3 words.", "Her kelimenin baş harfi büyük, gerisi küçük olmalı.": "Each word must start with a capital letter, the rest lowercase.", "Her kelime en az 2 harf olmalı.": "Each word must have at least 2 letters.", "İsim en fazla 24 karakter olabilir.": "The name can be at most 24 characters.", "Bu isim kullanılamaz.": "This name can't be used.", "Bu isim başka bir oyuncuda kullanılıyor.": "This name is already used by another player.", "Geçersiz uyruk.": "Invalid nationality.", "Bu zaten şu anki uyruğun.": "This is already your nationality.", "Yeni isim şu anki isminle aynı.": "The new name is the same as your current name.", "İsmin değiştirildi.": "Your name has been changed.", "Uyruğun değiştirildi.": "Your nationality has been changed."});
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.en;
+  if (P) P.unshift(
+    [/^İsmini (\d+) gün sonra değiştirebilirsin$/, function (m) { return 'You can change your name in ' + m[1] + (m[1] === '1' ? ' day' : ' days'); }],
+    [/^Uyruğunu (\d+) gün sonra değiştirebilirsin$/, function (m) { return 'You can change your nationality in ' + m[1] + (m[1] === '1' ? ' day' : ' days'); }],
+    [/^(.+) milli takımında oynadığın için son milli maçından sonra 120 gün beklemelisin\.$/, "Because you played for the $1 national team, you must wait 120 days after your last international match."],
+    [/^(.+) milli takımında oynarsan, son milli maçından sonra 120 gün uyruk değiştiremezsin\.$/, "If you play for the $1 national team, you can't change your nationality for 120 days after your last international match."],
+    [/^(.+) milli kadrosundan çıkarılırsın\.$/, "You will be removed from the $1 national squad."],
+    [/^(.+) takımında yabancı oyuncu sayılırsın\.$/, "You will count as a foreign player at $1."],
+    [/^(.+) takımında yerli oyuncu sayılırsın\.$/, "You will count as a domestic player at $1."],
+    [/^(.+) takımında yabancı oyuncu sınırı dolu \((\d+)\/(\d+)\)\.$/, "$1 has reached its foreign player limit ($2/$3)."],
+    [/^(.+?) adını (.+) olarak değiştirdi\.$/, "$1 changed their name to $2."]
+  );
+})();
