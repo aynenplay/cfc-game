@@ -213,6 +213,12 @@
   .od-rap tfoot td b, .od-rap tfoot td.sn{ color:var(--gold); }
   .od-rap tfoot td.tc{ color:var(--gold); font-size:18px; }
   /* 1260 — ÜLKELER */
+  .od-uar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .od-uar > button{ height:38px; padding:0 13px; border-radius:10px; border:1px solid var(--goldln); background:var(--panel); color:var(--gold); font:700 13px/1 var(--body); cursor:pointer; }
+  .od-uar > button.on{ background:var(--goldB); border-color:var(--gold); color:#1a1400; }
+  .od-uar .od-ay{ margin-left:6px; }
+  .od-ust > .ou-sag{ margin-left:auto; }
+  .od-ay.pasif .od-ay-btn{ opacity:.55; }
   .od-rap.od-ulke table{ min-width:760px; }
   .od-ulke td.tc small{ font-family:var(--body); font-size:10.5px; font-weight:500; color:var(--dim); }
   .od-ulke td.ou-p{ font-family:var(--disp); font-size:15px; font-weight:800; min-width:96px; }
@@ -3090,8 +3096,8 @@ function _odAyPopCiz(){
         return `<button type="button" data-a="${k}" class="${k === OD_RAY ? 'on' : ''}"${v.has(k) ? '' : ' disabled'}>${ad}</button>`; }).join('') + '</div>'
     + '<div class="od-ay-alt"><span>Verisi olan aylar</span><button type="button" data-son="1">Son ay</button></div>';
   pop.querySelectorAll('[data-y]').forEach(x => x.onclick = (e) => { e.stopPropagation(); OD_RYIL = yl + (+x.dataset.y); _odAyPopCiz(); });
-  pop.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { OD_RAY = x.dataset.a; OD_AYAC = false; odCiz(); });
-  pop.querySelector('[data-son]').onclick = () => { OD_RAY = [...v].sort().pop(); OD_RYIL = null; OD_AYAC = false; odCiz(); };
+  pop.querySelectorAll('[data-a]').forEach(x => x.onclick = () => { OD_RAY = x.dataset.a; OD_UAR = null; OD_AYAC = false; odCiz(); });
+  pop.querySelector('[data-son]').onclick = () => { OD_RAY = [...v].sort().pop(); OD_UAR = null; OD_RYIL = null; OD_AYAC = false; odCiz(); };
 }
 function _odAyDisTik(e){ const k = $('odAy'); if (OD_AYAC && k && !k.contains(e.target)) { OD_AYAC = false; k.classList.remove('acik'); } }
 document.addEventListener('mousedown', _odAyDisTik);
@@ -3280,6 +3286,7 @@ function odAylikCiz(){
 //   Sayım kuralı RAPOR ile aynı (iade yok, test kutusu işaretli değilse sandbox yok) → toplam RAPOR'un ay toplamıyla aynı.
 //   Kayıtlı oyuncu sayıları admin_uyruk_sayim'dan, sekme ilk açılınca bir kez okunur. Satışı olmayan ülke listelenmez.
 let OD_UYRUK = null;
+let OD_UAR = null;   // 1261 — ÜLKELER dönemi: null = seçili ay · '3ay' = son 3 ay (bu ay dahil) · 'tum' = tüm zamanlar
 async function _odUyrukYukle(){
   const r = await api('list', { table:'admin_uyruk_sayim', orderBy:'n', orderDir:'desc', limit:1000, sayim:'yok' });
   const m = {}; (r.rows || []).forEach(x => { const c = String(x.cc || '').toUpperCase(); if (c) m[c] = (m[c] || 0) + (Number(x.n) || 0); });
@@ -3296,8 +3303,11 @@ function odUlkeCiz(){
   const bugun = uIstGun(), veri = _odVeriAylari();
   if (!OD_RAY || !veri.has(OD_RAY)) OD_RAY = bugun.slice(0, 7);
   const ym = OD_RAY, U = {};
+  const buAy = bugun.slice(0, 7), uc = new Date(Date.UTC(+buAy.slice(0, 4), +buAy.slice(5, 7) - 3, 1)).toISOString().slice(0, 7);   // 1261 — son 3 ayın ilki
+  const donemde = g => OD_UAR === 'tum' ? true : OD_UAR === '3ay' ? (g.slice(0, 7) >= uc && g.slice(0, 7) <= buAy) : g.startsWith(ym);
+  const donemAd = OD_UAR === 'tum' ? 'Tüm zamanlar' : OD_UAR === '3ay' ? 'Son 3 ay · ' + OD_AYKIS[+uc.slice(5, 7) - 1] + (uc.slice(0, 4) !== buAy.slice(0, 4) ? ' ' + uc.slice(0, 4) : '') + ' – ' + OD_AYKIS[+buAy.slice(5, 7) - 1] + ' ' + buAy.slice(0, 4) : _odAyAd(ym);
   _odKayit().forEach(x => {
-    if (!uIstGun(_odMs(x.created_at)).startsWith(ym)) return;
+    if (!donemde(uIstGun(_odMs(x.created_at)))) return;
     const k = (OD_ISIM[x.user_id] && OD_ISIM[x.user_id].uy) || '?';
     const d = U[k] = U[k] || { n:0, tl:0, kisi:new Set() };
     d.n++; d.tl += _odTl(x); d.kisi.add(x.user_id);
@@ -3315,30 +3325,33 @@ function odUlkeCiz(){
       + `<td class="ou-p ${sp >= op ? 'ust' : 'alt'}">${_odYuzde(sp)}${cubuk(sp, sp >= op ? 'var(--accent)' : 'var(--red)')}</td>`
       + `<td class="sn">${x.kisi}</td><td>${x.oy ? _odPara(x.tl / x.oy) : '<i>—</i>'}</td></tr>`;
   }).join('');
-  $('main').innerHTML = _opBaslik('Elmas Satışları', _odAyAd(ym) + ' · ' + L.length + ' ülke')
+  $('main').innerHTML = _opBaslik('Elmas Satışları', donemAd + ' · ' + L.length + ' ülke')
     + '<div class="bcbox fadein" style="padding:14px 15px">'
       + '<div class="od-ust">'
         + '<div><div class="rk-sure-btns" id="odBtns">'
           + OD_DONEM.map(d=>`<button data-k="${d.k}" class="${d.k===OD_SECILI?'on':''}${(d.k==='rapor'||d.k==='aylik'||d.k==='ulke')?' od-rp':''}">${d.ad}</button>`).join('')
         + '</div></div>'
-        + '<div class="od-sag"><div class="od-ay' + (OD_AYAC ? ' acik' : '') + '" id="odAy"><span>Ay seçin</span>'
+        + '<div class="od-sag ou-sag"><div class="od-uar">'
+          + [['3ay', 'Son 3 Ay'], ['tum', 'Tüm Zamanlar']].map(([k, ad]) => `<button type="button" data-u="${k}" class="${OD_UAR === k ? 'on' : ''}">${ad}</button>`).join('')
+          + '<div class="od-ay' + (OD_AYAC ? ' acik' : '') + (OD_UAR ? ' pasif' : '') + '" id="odAy"><span>Ay seçin</span>'
           + `<button type="button" class="od-ay-btn" id="odAyBtn">${_odAyAd(ym)}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>`
-          + '<div class="od-ay-pop" id="odAyPop"></div></div>'
+          + '<div class="od-ay-pop" id="odAyPop"></div></div></div>'
         + '<label class="od-sw"><input type="checkbox" id="odTest"' + (OD_TEST?' checked':'') + '>'
         + 'Test (sandbox) kayıtlarını da göster</label></div>'
       + '</div>'
       + (L.length ? '<div class="od-rap od-ulke"><table><thead><tr><th>Ülke</th><th>Kayıtlı Oyuncu</th><th>Oyuncu Payı<span>Tüm oyuncular içinde</span></th>'
-        + '<th class="tc">Satış</th><th>Satış Payı<span>Ayın satışı içinde</span></th><th>Satın Alan</th><th>Oyuncu Başına</th></tr></thead>'
+        + '<th class="tc">Satış</th><th>Satış Payı<span>' + (OD_UAR ? 'Dönemin satışı içinde' : 'Ayın satışı içinde') + '</span></th><th>Satın Alan</th><th>Oyuncu Başına</th></tr></thead>'
         + '<tbody>' + satir + '</tbody>'
         + `<tfoot><tr><th>Toplam</th><td class="sn">${oyTop.toLocaleString('tr')}</td><td class="ou-p">%100</td><td class="tc">${_odPara(tTl)}<small>${tN} sipariş</small></td>`
         + `<td class="ou-p">%100</td><td class="sn">${tK}</td><td>${_odPara(tTl / oyTop)}</td></tr></tfoot></table></div>`
-        : '<div class="fbempty">Bu ay satış yok.</div>')
+        : '<div class="fbempty">Bu dönemde satış yok.</div>')
     + '</div>';
   const b = $('odBtns');
   if (b) b.querySelectorAll('button').forEach(x => x.onclick = () => { OD_SECILI = x.dataset.k; odCiz(); });
   const ab = $('odAyBtn');
   if (ab) ab.onclick = () => { OD_AYAC = !OD_AYAC; if (OD_AYAC) OD_RYIL = null; $('odAy').classList.toggle('acik', OD_AYAC); if (OD_AYAC) _odAyPopCiz(); };
   if (OD_AYAC) _odAyPopCiz();
+  document.querySelectorAll('.od-uar [data-u]').forEach(x => x.onclick = () => { OD_UAR = OD_UAR === x.dataset.u ? null : x.dataset.u; odCiz(); });   // 1261
   const t = $('odTest');
   if (t) t.onchange = () => { OD_TEST = t.checked; odCiz(); };
 }
