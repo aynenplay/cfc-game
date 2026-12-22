@@ -3253,6 +3253,7 @@ Object.assign(window.I18N.ru, {
   "Dolabında 10 item var. Önce bir item satışa çıkar.": "В гардеробе 10 предметов. Сначала выставь один на продажу.",
   "Dolabında 10 item var (max kapasite). Yeni item satın almadan önce dolaptan bir item satışa çıkar veya pazarda sat.": "В гардеробе 10 предметов (максимум). Прежде чем купить новый, выставь предмет из гардероба на продажу или продай его на рынке.",
   "Bu yetenek için zaten aktif antrenman var!": "По этому навыку уже идёт тренировка!",
+  "Bu yetenek MAX seviyede (150).": "Этот навык достиг МАКС. уровня (150).",
   "Antrenman henüz bitmedi!": "Тренировка ещё не завершена!",
   "Enerjin Doldu — Antrenman Zamanı": "Энергия восстановлена — время тренироваться",
   "Aktif yenilenebilir sözleşmen yok": "У тебя нет контракта, доступного для продления",

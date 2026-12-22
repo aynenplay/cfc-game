@@ -1761,6 +1761,7 @@ Object.assign(window.I18N.de, {
 'Dolabında 10 item var (max kapasite). Yeni item satın almadan önce dolaptan bir item satışa çıkar veya pazarda sat.':
   'Du hast 10 Gegenstände im Spind (Höchstzahl). Bevor du einen neuen kaufst, biete einen Gegenstand aus dem Spind an oder verkaufe ihn auf dem Markt.',
 'Bu yetenek için zaten aktif antrenman var!':'Für diese Fähigkeit läuft bereits eine Einheit!',
+'Bu yetenek MAX seviyede (150).':'Diese Fähigkeit hat die MAX-Stufe erreicht (150).',
 'Antrenman henüz bitmedi!':'Die Trainingseinheit ist noch nicht beendet!',
 'Enerjin Doldu — Antrenman Zamanı':'Deine Energie ist voll — Zeit zu trainieren',
 'Aktif yenilenebilir sözleşmen yok':'Du hast keinen verlängerbaren Vertrag',

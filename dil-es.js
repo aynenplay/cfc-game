@@ -3253,6 +3253,7 @@ Object.assign(window.I18N.es, {
   "Dolabında 10 item var. Önce bir item satışa çıkar.": "Tienes 10 objetos en tu armario. Pon uno a la venta primero.",
   "Dolabında 10 item var (max kapasite). Yeni item satın almadan önce dolaptan bir item satışa çıkar veya pazarda sat.": "Tienes 10 objetos en tu armario (máximo). Antes de comprar uno nuevo, pon a la venta un objeto del armario o véndelo en el mercado.",
   "Bu yetenek için zaten aktif antrenman var!": "¡Ya hay un entrenamiento activo para esta habilidad!",
+  "Bu yetenek MAX seviyede (150).": "Esta habilidad está en el nivel MÁX (150).",
   "Antrenman henüz bitmedi!": "¡El entrenamiento aún no ha terminado!",
   "Enerjin Doldu — Antrenman Zamanı": "Tu energía está al máximo — Hora de entrenar",
   "Aktif yenilenebilir sözleşmen yok": "No tienes ningún contrato renovable activo",
