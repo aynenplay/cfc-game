@@ -217,7 +217,7 @@ Object.assign(window.I18N.ru, {
   "Kasa Yetersiz": "Недостаточно средств",
   "Bütçe": "Бюджет",
   "Bağış": "Пожертвование",
-  "Kazanç": "Доход",
+  
   "Takım Devralma Sermayesi": "Капитал для выкупа команды",
   "Senin takımın": "Твоя команда",
   "⚠️ Bu başkasının takımı.": "⚠️ Это чужая команда.",
@@ -677,7 +677,7 @@ Object.assign(window.I18N.ru, {
   "Antrenman ve enerji bilgileri": "Информация о тренировках и энергии",
   
   
-  "❌ KAYBETTİ": "❌ ПРОИГРЫШ",
+  
   "Aklından ne geçiyor? (en fazla 280 karakter)": "О чём думаешь? (не более 280 символов)",
   "Henüz kimseyi takip etmiyorsun.": "Ты пока ни на кого не подписан.",
   "Kendine mesaj gönderemezsin.": "Нельзя написать самому себе.",
@@ -722,7 +722,7 @@ Object.assign(window.I18N.ru, {
   "🏆 Önce ülke seç": "🏆 Сначала выбери страну",
   "🏳️ — Sıra": "🏳️ — Место",
   "İsrail": "Израиль",
-  "Maçlar başladı": "Матчи начались",
+  
   "Yaklaşan maç yok": "Нет предстоящих матчей",
   "Fikstürü Aç": "Открыть календарь",
   "Bir takıma katıl": "Вступи в команду",
@@ -764,9 +764,9 @@ Object.assign(window.I18N.ru, {
   "MAÇ SONA ERDİ": "КОНЕЦ МАТЧА",
   "SEZON 1 SONA ERDİ": "СЕЗОН 1 ЗАВЕРШЁН",
   "PENALTI ATIŞLARI": "СЕРИЯ ПЕНАЛЬТИ",
-  "GÜNLÜK SINIRLAR": "ДНЕВНЫЕ ЛИМИТЫ",
+  
   "YARIŞ BİLGİSİ": "ИНФОРМАЦИЯ О ГОНКЕ",
-  "ÖDÜL TABLOSU": "ТАБЛИЦА НАГРАД",
+  
   "SONRAKİ ÖDEME": "СЛЕДУЮЩАЯ ВЫПЛАТА",
   "SATIŞ LİSTESİ": "СПИСОК ПРОДАЖ",
   "SERBEST LİSTESİ": "СВОБОДНЫЕ АГЕНТЫ",
@@ -799,7 +799,7 @@ Object.assign(window.I18N.ru, {
   "🔄 Mevki Değiştir": "🔄 Сменить позицию",
   "Mevki Değiştir": "Сменить позицию",
   "📊 Maç İstatistikleri": "📊 Статистика матча",
-  "📊 İSTATİSTİK": "📊 СТАТИСТИКА",
+  
   "📋 Canlı Olaylar": "📋 События в эфире",
   "📜 Son Maçlar": "📜 Последние матчи",
   "Son 5 Maç": "Последние 5 матчей",
@@ -867,14 +867,14 @@ Object.assign(window.I18N.ru, {
   "Bağış Sayısı": "Пожертвования",
   "Euro Bağışla": "Пожертвовать евро",
   "Elmas Bağışla": "Пожертвовать алмазы",
-  "Euro geri dönüşü": "Возврат евро",
+  
   "Son İşlemler": "Последние операции",
   "Kazanılan €": "Заработано €",
   "Kazanılan 💎": "Заработано 💎",
-  "Günlük adet": "Кол-во в день",
+  
   "Günlük elmas": "Алмазов в день",
-  "Günlük harcama": "Расходы в день",
-  "Günlük kazanç": "Доход в день",
+  
+  
   "Sınır": "Лимит",
   "Cüzdanında:": "В кошельке:",
   "cüzdana": "в кошелёк",
@@ -1010,9 +1010,9 @@ Object.assign(window.I18N.ru, {
   "🎁 Günlük Giriş Ödülleri": "🎁 Ежедневные награды за вход",
   "basılı tut": "удерживай",
   
-  "Bronz, Gümüş veya Altın": "Бронза, серебро или золото",
+  
   "Gümüş": "Серебро",
-  "ⓘ nasıl oynanır": "ⓘ как играть",
+  
   "Yabancı": "Легионеры",
   "altında": "ниже",
   "süre": "срок",
@@ -1067,8 +1067,8 @@ Object.assign(window.I18N.ru, {
   "Düşük puan: -%2 takım performansı · Yüksek puan: +%4": "Низкий балл: -2% к игре команды · Высокий: +4%",
   "sistem tarafından dinamik": "системой динамически",
   "sistemce belirlenir, değiştirilemez": "задаются системой, изменить нельзя",
-  "satın alma anında sunucuda": "на сервере в момент покупки",
-  "tüm kademeler aynı": "одинакова для всех уровней",
+  
+  
   ". Bot oyuncularının maaşı yoktur.": ". У ботов нет зарплаты.",
   ". Kaptanı bot olan takımlara katılma isteği gönderilemez.": ". Нельзя отправить заявку в команду, где капитан — бот.",
   ". Sayfayı normal kaydırabilirsin.": ". Страницу можно прокручивать как обычно.",
@@ -1090,11 +1090,11 @@ Object.assign(window.I18N.ru, {
   "⚠️ Aynı grupta alt mevki değişimi": "⚠️ Смена подпозиции внутри группы",
   "↺ Otomatik Hesaba Döndür": "↺ Вернуть авторасчёт",
   "🏃 Hücum:": "🏃 Атака:",
-  "• Günde en fazla": "• В день не более",
-  "• Kazançlar doğrudan": "• Выигрыши зачисляются прямо",
+  
+  
   "• Sonuç": "• Результат",
-  "• Tek dünya: tüm oyuncular aynı olasılık tablosunu kullanır.": "• Единый мир: у всех игроков одна таблица вероятностей.",
-  "• Elmas tavanı dolduysa fazlası euro karşılığı ödenir.": "• Если лимит алмазов исчерпан, остаток выплачивается в евро.",
+  
+  
   "— her gün sıfırdan dolar, üst üste birikmez.": "— каждый день заполняется с нуля, не накапливается.",
   "Sonuçlar": "Результаты",
   "Sonuç": "Результат",
@@ -1109,7 +1109,7 @@ Object.assign(window.I18N.ru, {
   "ve o grubun yeni yetenekleri 10'dan başlar.": "и новые навыки этой группы начинаются с 10.",
   "eşittir (Sv.1 → 1 eş zamanlı).": "(Ур.1 → 1 одновременно).",
   "ile başlarsın. Takım tesisin (Performans Merkezi) her seviye için": "— стартовый запас. Объект команды (Центр производительности) за каждый уровень даёт",
-  "harcama; hangisi önce dolarsa orada durur.": "трат; что заполнится раньше, на том и стоп.",
+  
   "güncel sezon maaşı ÷ 4": "текущая зарплата за сезон ÷ 4",
   "ve talep ettiğin": "и запрашиваемые",
   "(final galibi) ayrıca": "(победитель финала) дополнительно",
@@ -1121,10 +1121,10 @@ Object.assign(window.I18N.ru, {
   "Karşı takım kaptanı kabul ederse maç planlanır.": "Если капитан соперника примет, матч будет назначен.",
   "(Sahadan çıkarmak için diziliş ekranında yedeğe sürükleyin.)": "(Чтобы убрать игрока с поля, перетащи его в запасные на экране расстановки.)",
   ". Tüm takımlar, oyuncular ve maçlar kurgusaldır.": ". Все команды, игроки и матчи вымышлены.",
-  ". Katılım yalnızca oyun içi sanal para ile yapılır;": ". Участие только за внутриигровую виртуальную валюту;",
-  ", kazanılan ödüller yalnızca oyun içinde kullanılır ve": ", выигранные награды используются только в игре и",
+  
+  
   ", oyuncunun yeteneklerinin ortalamasıdır ve": ", среднее значение навыков игрока, и",
-  "00:00'da sıfırlanır": "сбрасывается в 00:00",
+  
   "'ında biter": " — окончание",
   "'da başlar,": " — старт,",
   "1 kişi": "1 человек",
@@ -1169,7 +1169,7 @@ Object.assign(window.I18N.ru, {
   "'de sıfırlanır.": " сбрасывается.",
   
   
-  "⬛ Boş": "⬛ Пусто",
+  
   "💎 Elmas": "💎 Алмаз",
   "Gün 0 / 40": "День 0 / 40",
   "Transfer/Ara": "Трансфер/Перерыв",
@@ -1299,7 +1299,7 @@ Object.assign(window.I18N.ru, {
   "korner kazandı": "заработал угловой",
   "Kale vuruşu —": "Удар от ворот —",
   "kurtardı": "спас",
-  "Tuttu": "Угадано",
+  
   "vurdu —": "ударил —",
   "şutunu çevirdi": "отразил удар",
   "şans yakaladı": "получил момент",
@@ -1326,7 +1326,7 @@ Object.assign(window.I18N.ru, {
   "İlk Maç": "Первый матч",
   "1. maç": "1-й матч",
   "Bugün Maç Yok": "Сегодня матчей нет",
-  "maç bulundu": "матчей найдено",
+  
   "maç oynanıyor": "матч идёт",
   "maç sonuçları": "результаты матчей",
   "maçı var": "есть матч",
@@ -1340,7 +1340,7 @@ Object.assign(window.I18N.ru, {
   "Stadyum": "Стадион",
   "Stadyumu": "Стадион",
   "seyirci · €": "зрителей · €",
-  "BİLET": "БИЛЕТ",
+  
   "Bilet": "Билет",
   "Bilet Geliri (": "Доход от билетов (",
   "bilet geliri": "доход от билетов",
@@ -1549,10 +1549,10 @@ Object.assign(window.I18N.ru, {
   "💎 · Mevcut:": "💎 · Сейчас:",
   "€ · Mevcut:": "€ · Сейчас:",
   "Mevcut:": "Сейчас:",
-  "€ · kalan": "€ · осталось",
+  
   "€, gereken": "€, нужно",
   "· Gereken:": "· Нужно:",
-  "Kalan yatırım:": "Осталось вложить:",
+  
   "iade edildi.": "возвращено.",
   "Yeni değer:": "Новое значение:",
   "Eski:": "Было:",
@@ -1644,15 +1644,15 @@ Object.assign(window.I18N.ru, {
   "KURALLAR": "ПРАВИЛА",
   "Kurallar": "Правила",
   
-  "5+ Doğru": "5+ верных",
+  
   "doğru": "верных",
   "🏆 ÖDÜLÜ AL ·": "🏆 ЗАБРАТЬ НАГРАДУ ·",
   "🏆 ÖDÜLÜ AL:": "🏆 ЗАБРАТЬ НАГРАДУ:",
   "ÖDÜLÜ AL ·": "ЗАБРАТЬ НАГРАДУ ·",
-  "kazanan · ⏳": "победитель · ⏳",
+  
   "kazananı": "победитель",
   "kazandı": "выиграл",
-  "kazanç.": "выигрыш.",
+  
   "kazanıldı": "выиграно",
   "Kazanma": "Выигрыш",
   "Seri:": "Серия:",
@@ -1748,8 +1748,8 @@ Object.assign(window.I18N.ru, {
   "Sonuçlandı —": "Завершено —",
   "Bilgi": "Инфо",
   "Hedef": "Цель",
-  "Olası": "Возможный",
-  "Şu an olası": "Сейчас возможно",
+  
+  
   "Hak:": "Право:",
   "Tarih": "Дата",
   "🔒 Kapalı": "🔒 Закрыто",
@@ -1853,11 +1853,11 @@ Object.assign(window.I18N.ru, {
   "kişi maçı izliyor": "чел. смотрят матч",
   "HENÜZ KİMSE İZLEMİYOR": "ПОКА НИКТО НЕ СМОТРИТ",
   "Bu gün maç yok.": "В этот день матчей нет.",
-  "— bu tarihte lig maçı yok.": "— в эту дату нет матчей лиги.",
-  "için oynanabilir maç yok.": "— нет доступных матчей.",
-  "maç başladı — çıkar": "матч начался — убрать",
+  
+  
+  
   "⚽ Maç tamamlandı ·": "⚽ Матч завершён ·",
-  "maç tamamlandı ·": "матч завершён ·",
+  
   "Senin maçınla çakışıyor:": "Пересекается с твоим матчем:",
   "Rakip takımın maçıyla çakışıyor:": "Пересекается с матчем соперника:",
   "Rakip seç · tarih ve saat belirle": "Выбери соперника · укажи дату и время",
@@ -1897,7 +1897,7 @@ Object.assign(window.I18N.ru, {
   "⚡ Minimum Yetenek": "⚡ Минимальный навык",
   "📈 Minimum Seviye": "📈 Минимальный уровень",
   ", Min Seviye": ", мин. уровень",
-  "🚫 kendi takımın": "🚫 твоя команда",
+  
   "✅ Forma renkleri güncellendi (-": "✅ Цвета формы обновлены (-",
   "🔒 Forma renklerini sadece": "🔒 Цвета формы может менять только",
   "Avatar Değişimi": "Смена аватара",
@@ -1993,10 +1993,10 @@ Object.assign(window.I18N.ru, {
   "💎 gerekli ama sende sadece": "💎 нужно, а у тебя только",
   "💎 harcanacak. (Mevcut:": "💎 будет потрачено. (Доступно:",
   "💎 var. Diamond paketi satın alabilirsin.": "💎. Можно купить пакет алмазов.",
-  "💎 ELMAS KAZANDIN": "💎 АЛМАЗЫ ВЫИГРАНЫ",
+  
   "💎 ödülün hesabına eklendi": "💎 — награда зачислена на твой счёт",
   "elmas kazandın!": "алмазов — твой выигрыш!",
-  "€ hesabına eklendi!": "€ зачислено на твой счёт!",
+  
   "€ kasaya bağışlandı!": "€ пожертвовано в казну!",
   "💎 kasaya bağışlandı!": "💎 пожертвовано в казну!",
   "Diamond gerekiyor": "Нужны алмазы",
@@ -2101,17 +2101,17 @@ Object.assign(window.I18N.ru, {
   "Son 5 sezon penceresi": "За последние 5 сезонов",
   
   
-  "Olası max kazanç": "Макс. возможный выигрыш",
-  
-  "doğru — minimum 5 gerekiyordu": "верно — нужно было минимум 5",
   
   
   
-  "maç aktarıldı (": "— матчи перенесены (",
   
-  "maçlar listelenir.": "показываются матчи.",
+  
+  
+  
+  
+  
   "yok. Tümü'ne dönüp listeye bak.": "нет. Вернись во «Все» и посмотри список.",
-  "BU SEFER OLMADI": "НЕ В ЭТОТ РАЗ",
+  
   "Başarım Açıldı — Ödüllerini Al": "Достижение открыто — забери награды",
   "başarımı tamamladın.": "— достижение выполнено.",
   "Ödülünü almak için aşağıdaki butona bas": "Нажми кнопку ниже, чтобы забрать награду",
@@ -2131,8 +2131,8 @@ Object.assign(window.I18N.ru, {
   "Sezonda atılan toplam": "Всего забито за сезон",
   "SEZONLUK TOPLAM": "ИТОГО ЗА СЕЗОН",
   "Bu Sezonun Özeti": "Итоги этого сезона",
-  "DAHA FAZLA GÖSTER · +": "ПОКАЗАТЬ ЕЩЁ · +",
-  "TÜM MAÇLARI GÖSTER": "ПОКАЗАТЬ ВСЕ МАТЧИ",
+  
+  
   "Henüz kariyer geçmişi yok": "Истории карьеры пока нет",
   "Henüz değişiklik yok": "Изменений пока нет",
   "🎬 Kariyer başlangıcı": "🎬 Начало карьеры",
@@ -2193,7 +2193,7 @@ Object.assign(window.I18N.ru, {
   "verir; XP yalnızca": "даёт; XP только",
   "ekler — en fazla": "добавляет — максимум",
   "Tamamlanan": "Завершено",
-  "Yanan:": "Сгорело:",
+  
   "1. Hangi verileri topluyoruz?": "1. Какие данные мы собираем?",
   "2. Neden topluyoruz?": "2. Зачем мы их собираем?",
   "3. Nerede saklanıyor?": "3. Где они хранятся?",
@@ -2218,7 +2218,7 @@ Object.assign(window.I18N.ru, {
   "reklam amacıyla kullanılmaz": "не используются в рекламных целях",
   "City Soccer Club ücretsiz bir": "City Soccer Club — это бесплатный",
   "futbol menajerlik simülasyonudur": "симулятор футбольного менеджера",
-  "gerçek para ile oynanmaz": "не ведётся на реальные деньги",
+  
   "gerçek para karşılığı yoktur": "не имеет стоимости в реальных деньгах",
   "Son güncelleme: bu sürümle birlikte.": "Последнее обновление: вместе с этой версией.",
   "Az ama kaliteli maç oyna — bir kötü maç ortalamayı düşürür.": "Играй меньше, но лучше — один плохой матч снижает среднюю оценку.",
@@ -2398,7 +2398,7 @@ Object.assign(window.I18N.ru, {
   "3. günü 19:00": "3-й день в 19:00",
   "16-18. günler": "дни 16–18",
   "34-40. günler": "дни 34–40",
-  "100.000 € · ortak": "100 000 € · общий",
+  
   "4 takım · 6 maç": "4 команды · 6 матчей",
   "takım · 6 maç": "команды · 6 матчей",
   "takım · Tier": "команд · Дивизион",
@@ -2425,9 +2425,9 @@ Object.assign(window.I18N.ru, {
   "maç": "матчей",
   "maç daha": "матч. осталось",
   
-  "maç düştü)": "матч. удалено)",
+  
   "maç dışında": "матч. вне игры",
-  "maç olmalı": "матч. обязательно",
+  
   
   "maç)": "матч.)",
   "maç,": "матчей,",
@@ -2461,7 +2461,7 @@ Object.assign(window.I18N.ru, {
   "💎 Diamond": "💎 Алмазы",
   "(Top 30)": "(Топ-30)",
   "00:00 TR": "00:00 TR",
-  "3. 3 AYNI": "3. 3 ОДИНАКОВЫХ",
+  
   "Elite'e,": "в Elite,",
   "Pzr": "Вс",
   "☀️ Güneşli": "☀️ Солнечно",
@@ -2668,8 +2668,8 @@ Object.assign(window.I18N.ru, {
   "⭐ Senin Maçın ·": "⭐ Твой матч ·",
   "👁️ Maçı İzle": "👁️ Смотреть матч",
   "⏩ Hızlı": "⏩ Быстро",
-  "🔒 maç başladı": "🔒 матч начался",
-  "🔒 Maçlar Başladı": "🔒 Матчи начались",
+  
+  
   "⚽ Maç Günü": "⚽ Игровой день",
   "⚽ Maç": "⚽ Матч",
   "⚽ İlk 11": "⚽ Основной состав",
@@ -2887,13 +2887,13 @@ Object.assign(window.I18N.ru, {
   "BAŞARI": "ДОСТИЖЕНИЕ",
   "BİLGİ": "ИНФО",
   "KUPA": "КУБОК",
-  "KAZANÇ": "ВЫИГРЫШ",
+  
   "SONUÇ": "РЕЗУЛЬТАТ",
   "PUAN ·": "ОЧКИ ·",
   "GELİŞİM": "ПРОГРЕСС",
   "ÖZEL": "ОСОБЫЙ",
   "GÖREVDE": "В ДОЛЖНОСТИ",
-  "GÜMÜŞ": "СЕРЕБРО",
+  
   "ELİT": "ЭЛИТНЫЙ",
   "SEZON BİTTİ": "СЕЗОН ОКОНЧЕН",
   "YARIŞ TAMAMLANDI": "ГОНКА ЗАВЕРШЕНА",
@@ -2947,7 +2947,7 @@ Object.assign(window.I18N.ru, {
   "· serbest, ödenmez": "· свободный, без оплаты",
   "· tüm aşamalar": "· все этапы",
   "· ⏱ saati geçti": "· ⏱ время истекло",
-  "· ⏳ ödül bekliyor": "· ⏳ награда ожидается",
+  
   "üye ·": "чел. ·",
   "→ şimdi": "→ сейчас",
   "kaldı": "осталось",
@@ -3079,7 +3079,7 @@ Object.assign(window.I18N.ru, {
   "İstek": "Запрос",
   "Uzaklaştırma": "Дисквалификация",
   "Süresiz (kalıcı engel)": "Бессрочно (постоянный бан)",
-  "🔒 Geçmiş Tarih": "🔒 Прошедшая дата",
+  
   "Geçmiş Tarih": "Прошедшая дата",
   "Tarih geçersiz": "Неверная дата",
   "Tarih çok ileride": "Дата слишком далеко",
@@ -3211,7 +3211,7 @@ Object.assign(window.I18N.ru, {
   "Ayrılma kaydedilemedi, tekrar dene.": "Не удалось сохранить уход, попробуй ещё раз.",
   "Dil dosyası indirilemedi, bağlantını kontrol et.": "Не удалось загрузить языковой файл, проверь соединение.",
   "Aynı isimde birden çok oyuncu var, transfer yapılamadı.": "Есть несколько игроков с таким именем — трансфер невозможен.",
-  "Aynı maç birden fazla kez seçilemez": "Один и тот же матч нельзя выбрать дважды",
+  
   "Aynı türde bir oylama zaten aktif. Bekleyin veya iptal edin.": "Голосование такого типа уже идёт. Подожди или отмени его.",
   "Bu oylamada zaten oy kullandın": "Твой голос в этом голосовании уже учтён",
   "Bu talebe zaten karar verilmiş.": "По этому запросу уже принято решение.",
@@ -3242,11 +3242,11 @@ Object.assign(window.I18N.ru, {
   "Bu oyuncu oyundan çıktı (": "Этот игрок покинул поле (",
   "Bu oyuncunun bağlı bir kullanıcı hesabı yok, mesaj gönderilemez.": "У этого игрока нет привязанного аккаунта, сообщение отправить нельзя.",
   
-  "Bu lig için bu tarihte maç yok.": "В этот день в этой лиге нет матчей.",
+  
   "Bu sezon lig verisi bulunamadı": "Данные лиги за этот сезон не найдены",
   
-  "Başka bir lig/turnuva ya da farklı bir tarih seçmeyi deneyebilirsin.": "Попробуй выбрать другую лигу/турнир или другую дату.",
-  "Bu tarihte oynanan maçlar bulundu mu kontrol et veya başka bir lig seç.": "Проверь, были ли матчи в эту дату, или выбери другую лигу.",
+  
+  
   "Geçmiş bir tarih seçemezsin": "Нельзя выбрать прошедшую дату",
   "Bu slot kilitli. Önce slotu aç.": "Этот слот заблокирован. Сначала разблокируй его.",
   "Dolabın dolu. Önce bir item çıkar.": "Гардероб полон. Сначала убери предмет.",
@@ -3478,7 +3478,7 @@ Object.assign(window.I18N.ru, {
   "⚠️ En fazla 3 yardımcı kaptan olabilir.": "⚠️ Вице-капитанов может быть не больше 3.",
   "⛔ Değer 1.000 € ile 500.000.000 € arasında olmalı.": "⛔ Значение должно быть от 1.000 € до 500.000.000 €.",
   "❌ Gönderi paylaşılamadı, tekrar dene": "❌ Не удалось опубликовать пост, попробуй снова",
-  "❌ Maçlar artık oynanamıyor": "❌ Матчи больше нельзя сыграть",
+  
   "❌ Oyuncu bilgisi okunamadı": "❌ Не удалось прочитать данные игрока",
   "❌ Oyuncu verisi bulunamadı": "❌ Данные игрока не найдены",
   "❌ Takım verisi bulunamadı": "❌ Данные команды не найдены",
@@ -3577,9 +3577,9 @@ Object.assign(window.I18N.ru, {
   "Sözleşme süresi 1-5 sezon arasında olmalı.": "Срок контракта должен быть от 1 до 5 сезонов.",
   "Yetersiz Diamond": "Недостаточно алмазов",
   "Zaten Sahipsin": "У тебя уже есть",
-  "— Sabit": "— Фиксировано",
+  
   "📈 Aktif": "📈 Активно",
-  "🔥 HOT": "🔥 ХИТ",
+  
   "Kulübünle sözleşmen sezon sonunda sona eriyor.": "Твой контракт с клубом истекает в конце сезона.",
   "sözleşmesini yenilemek istiyor.": "хочет продлить контракт.",
   "kaptanı yenileme talebini ONAYLADI.": "— капитан ОДОБРИЛ запрос на продление.",
@@ -3800,7 +3800,7 @@ Object.assign(window.I18N.ru, {
   "PAZAR": "ВС",
   "CUMA": "ПТ",
   "KAZANDIN": "ТЫ ВЫИГРАЛ",
-  "🎉 KAZANDIN": "🎉 ТЫ ВЫИГРАЛ",
+  
   "ÖDÜLÜ AL": "ЗАБРАТЬ НАГРАДУ",
   "🏆 ÖDÜLÜ AL": "🏆 ЗАБРАТЬ НАГРАДУ",
   "Slovenya": "Словения",
@@ -3867,7 +3867,7 @@ Object.assign(window.I18N.ru, {
   "seçim gününde": "в день выборов",
   "yönetimsiz": "без руководства.",
   "ALTIN": "ЗОЛОТО",
-  "BRONZ": "БРОНЗА",
+  
   "AL": "ЗАБРАТЬ",
   "📭 Satışta oyuncu yok.": "📭 Нет игроков на продаже.",
   "Satışta oyuncu yok.": "Нет игроков на продажу.",
@@ -4031,7 +4031,7 @@ Object.assign(window.I18N.ru, {
   "Hafif": "Лёгкий",
   "Normal": "Нормальный",
   "Bu ülkede lig yok.": "В этой стране нет лиг.",
-  "· 🏆 ödül bekliyor": "· 🏆 награда ждёт",
+  
   "ŞL/AVL/KL": "CL/EL/CvL",
   "Lig Maç Ödülleri": "Награды за матчи лиги",
   "Kupa Maç Ödülleri": "Награды за матчи кубка",
@@ -4522,8 +4522,8 @@ window.I18N_PATTERNS.ru.push(
        + (['','','2-й','3-й','4-й','5-й','6-й','7-й','8-й'][Number(m[2])] || m[2]) + ' дивизион'],
   [/^\+(\d+) maç daha$/, "Ещё матчей: +$1"],
   [/^(\d+) maç daha$/, "Ещё матчей: $1"],
-  [/^(\d+) maç daha seç$/, "Выбери ещё матчей: $1"],
-  [/^(\d+) maç olmalı$/, "должно быть матчей: $1"],
+  
+  
   [/^(\d+) oyuncu$/, "Игроков: $1"],
   [/^(\d+)\. Sıra$/, "$1-е место"],
   [/^(\d+) korner kazandı$/, "Угловых заработано: $1"],
@@ -4550,7 +4550,7 @@ window.I18N_PATTERNS.ru.push(
   [/^Taksit \(4× gün 10\/20\/30\/40\) (.+)$/, "Выплата частями (4× дни 10/20/30/40) $1"],
   [/^✅ Talep gönderildi: (.+)$/, "✅ Заявка отправлена: $1"],
   [/^Cüzdan (.+) €$/, "Кошелёк $1 €"],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk$/, "🔄 Сброс через: $1 ч $2 мин"],
+  
   [/^👑 (.+) artık kaptan\. Sen üye oldun\.$/, "👑 $1 теперь капитан. Ты стал участником."],
   [/^⚠️ Bu numara (.+) oyuncusunda zaten kullanılıyor\.$/, "⚠️ Этот номер уже занят игроком $1."],
   [/^📩 (.+) takımına zaten istek gönderdin \(beklemede\)\.$/, "📩 Ты уже отправил заявку в команду $1 (ожидает)."],
@@ -4718,12 +4718,12 @@ window.I18N_PATTERNS.ru.push(
   [/^✅ Ödül alındı[:·] (.+)$/, "✅ Награда получена: $1"],
   [/^✅ Transfer kabul edildi! (.+?) → sözleşme imzalandı\.$/, "✅ Трансфер принят! $1 → контракт подписан."],
   [/^✅ Transfer kabul edildi! (.+)$/, "✅ Трансфер принят! $1"],
-  [/^✓ (\d+)\/8 seçim tamam$/, "✓ Выбрано $1/8"],
-  [/^(\d+)\/8 seçim yapıldı$/, "Выбрано $1/8"],
-  [/^🎲 (\d+) seçim daha yap$/, "🎲 Выбери ещё: $1"],
-  [/^en az (\d+) maç daha seç$/, "выбери ещё матчей: мин. $1"],
-  [/^🎯 (\d+) maç aktarıldı \((\d+) maç düştü\)$/, "🎯 Перенесено матчей: $1 (выбыло: $2)"],
-  [/^⛔ Günlük limit doldu \((.+?)\)$/, "⛔ Дневной лимит исчерпан ($1)"],
+  
+  
+  
+  
+  
+  
   [/^🏆 (.+?) hesabına eklendi!$/, "🏆 На твой аккаунт добавлено: $1!"],
   [/^💎 \+(\d+) elmas kazandın!$/, "💎 Ты выиграл алмазы: +$1!"],
   [/^💎 Yetersiz elmas! (.+?) daha gerekli\.$/, "💎 Недостаточно алмазов! Нужно ещё $1."],
@@ -4783,7 +4783,7 @@ window.I18N_PATTERNS.ru.push(
   [/^Sezon (\d+) Federasyon Başkanı:$/, "Президент федерации в сезоне $1:"],
   [/^Sezona (\d+) gün$/, "До сезона: $1 дн."],
   [/^Sezonun (\d+)\. gününde · (\d+) gün kaldı$/, "$1-й день сезона · осталось $2 дн."],
-  [/^Sezon Gün (\d+) — bu tarihte lig maçı yok\.$/, "День сезона $1 — в этот день нет матча лиги."],
+  
   [/^Sezon Sonu \((.+?)\)$/, "Конец сезона ($1)"],
   [/^Slot (\d+) Aç\?$/, "Открыть слот $1?"],
   [/^Slot (\d+) açma$/, "открытие слота $1"],
@@ -4807,10 +4807,10 @@ window.I18N_PATTERNS.ru.push(
   [/^Sözleşmen (\d+) Gün Sonra Bitiyor$/, "Твой контракт истекает через $1 дн."],
   [/^Bu sezon (.+?) maçı yok$/, "В этом сезоне нет матчей: $1"],
   [/^Bu sezon: \+(.+)$/, "В этом сезоне: +$1"],
-  [/^Kalan yatırım: (.+)$/, "Остаток инвестиций: $1"],
+  
   [/^TAKİP ETTİKLERİM · (.+)$/, "ПОДПИСКИ · $1"],
   [/^TAKİPÇİLERİM · (.+)$/, "МОИ ПОДПИСЧИКИ · $1"],
-  [/^DAHA FAZLA GÖSTER · \+(\d+)$/, "ПОКАЗАТЬ ЕЩЁ · +$1"],
+  
   [/^Kullanıcı bulunamadı: @(.+)$/, "Пользователь не найден: @$1"],
   [/^Henüz mesaj yok\. (.+?) ile konuşmaya başla\.$/, "Сообщений пока нет. Начни диалог с $1."],
   [/^Antrenman Merkezi Sv\.(\d+) · Eş Zamanlı: (.+)$/, "Тренировочная база ур.$1 · Одновременно: $2"],
@@ -4818,7 +4818,7 @@ window.I18N_PATTERNS.ru.push(
   [/^Sakatlık süresi −%(\d+)$/, "Длительность травмы −$1%"],
   [/^⚡\+(\d+) bonus enerji takıma eklendi!$/, "⚡+$1 бонусной энергии добавлено команде!"],
   [/^Sezon başlangıcına (\d+) gün — şimdi antrenmanla seviyeni yükselt$/, "До начала сезона $1 дн. — повышай уровень тренировками"],
-  [/^doğru tahmin · havuz oranı %(\d+)$/, "верных прогнозов · доля фонда $1%"],
+  
   [/^Yeterli paran yok! Gerekli: (.+?) · Mevcut: (.+)$/, "Недостаточно денег! Нужно: $1 · Доступно: $2"],
   [/^❌ Bonservis için kasa yetersiz! Gereken: (.+?) · Mevcut: (.+)$/, "❌ В казне не хватает на трансфер! Нужно: $1 · Доступно: $2"],
   [/^❌ İmza elması için kasa yetersiz! Gereken: (.+?) · Mevcut: (.+)$/, "❌ В казне не хватает алмазов на подписание! Нужно: $1 · Доступно: $2"],
@@ -4840,9 +4840,9 @@ window.I18N_PATTERNS.ru.push(
   [/^🏆 ÖDÜLÜ AL[:·] (.+)$/, "🏆 ЗАБРАТЬ НАГРАДУ: $1"],
   [/^💰 Sezon Ödülü: (.+)$/, "💰 Приз сезона: $1"],
   [/^💎 (.+?)'den başlıyor$/, "💎 от $1"],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk$/, "🔄 Сброс через: $1 ч $2 мин"],
+  
   [/^🚪 Takım satıldı, (.+?) iade edildi\.$/, "🚪 Команда продана, возвращено $1."],
-  [/^📭 (.+?) için oynanabilir maç yok\.$/, "📭 Нет доступных матчей: $1."],
+  
   [/^🌍 (.+?): Çeviri yakında! Şimdilik Türkçe kullanılıyor\.$/, "🌍 $1: перевод скоро появится! Пока используется турецкий."],
   [/^(Pzr|Paz|Pzt|Sal|Çar|Per|Cum|Cmt) (\d{1,2}) (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)$/, m => ({'Pzr':'Вс','Paz':'Вс','Pzt':'Пн','Sal':'Вт','Çar':'Ср','Per':'Чт','Cum':'Пт','Cmt':'Сб'}[m[1]] || _icR(m[1])) + ', ' + m[2] + ' ' + ({'Oca':'янв','Şub':'фев','Mar':'мар','Nis':'апр','May':'мая','Haz':'июн','Tem':'июл','Ağu':'авг','Eyl':'сен','Eki':'окт','Kas':'ноя','Ara':'дек'}[m[3]] || _icR(m[3]))],
   [/^(Pzr|Paz|Pzt|Sal|Çar|Per|Cum|Cmt) (\d{1,2}) (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara) (\d{4})$/, m => ({'Pzr':'Вс','Paz':'Вс','Pzt':'Пн','Sal':'Вт','Çar':'Ср','Per':'Чт','Cum':'Пт','Cmt':'Сб'}[m[1]] || _icR(m[1])) + ', ' + m[2] + ' ' + ({'Oca':'янв','Şub':'фев','Mar':'мар','Nis':'апр','May':'мая','Haz':'июн','Tem':'июл','Ağu':'авг','Eyl':'сен','Eki':'окт','Kas':'ноя','Ara':'дек'}[m[3]] || _icR(m[3])) + ' ' + m[4]],
@@ -4861,8 +4861,8 @@ window.I18N_PATTERNS.ru.push(
   [/^(.*?)Grup ([A-H]) · (\d+) Ülke$/, m => m[1] + 'Группа ' + m[2] + ' · ' + m[3] + ' ' + (function(n){var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'страна' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'страны' : 'стран';})(Number(m[3]))],
   [/^(.*?)Grup ([A-H])$/, m => m[1] + 'Группа ' + m[2]],
   [/^(.*?)(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) (Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi)$/, m => m[1] + ({'Pazar':'Воскресенье','Pazartesi':'Понедельник','Salı':'Вторник','Çarşamba':'Среда','Perşembe':'Четверг','Cuma':'Пятница','Cumartesi':'Суббота'}[m[4]] || _icR(m[4])) + ', ' + m[2] + ' ' + ({'Ocak':'января','Şubat':'февраля','Mart':'марта','Nisan':'апреля','Mayıs':'мая','Haziran':'июня','Temmuz':'июля','Ağustos':'августа','Eylül':'сентября','Ekim':'октября','Kasım':'ноября','Aralık':'декабря'}[m[3]] || _icR(m[3]))],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk (.+)$/, "🔄 Сброс через: $1 ч $2 мин $3"],
-  [/^🔄 Sıfırlanmaya: (\d+)dk (.+)$/, "🔄 Сброс через: $1 мин $2"],
+  
+  
   [/^(🟨|🟥|⚽|🅰️) (\d+) maç$/, m => m[1] + ' ' + m[2] + ' ' + (function(n){var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'матч' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'матча' : 'матчей';})(Number(m[2]))],
   [/^(🟨|🟥|⚽|🅰️) (\d+) gol$/, m => m[1] + ' ' + m[2] + ' ' + (function(n){var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'гол' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'гола' : 'голов';})(Number(m[2]))],
   [/^(.+?) · Süper Lig$/, m => _icR(m[1]) + ' · Суперлига'],
@@ -5001,7 +5001,7 @@ window.I18N_PATTERNS.ru.push(
   [/^(.+?) Yönetimi$/, m => 'Управление: ' + _icR(m[1])],
   [/^(.+?) Milli Takım$/, m => 'Сборная: ' + _icR(m[1])],
   [/^(.+?) işlemi sadece transfer dönemlerinde yapılabilir$/, m => 'Действие «' + _icR(m[1]) + '» доступно только в трансферные окна'],
-  [/^(.+?) maç başladı — çıkar$/, "Начались матчи: $1 — убери их"],
+  
   [/^(.+?) takımı şu an dolu$/, m => 'Команда ' + _icR(m[1]) + ' сейчас заполнена'],
   [/^(.+?) milli takımıyla kazanılan kupalar$/, m => 'трофеи, выигранные со сборной: ' + _icR(m[1])],
   [/^(.+?) sakatlığı \((\d+) maç\)$/, "Травма: $1 (матчей: $2)"],
@@ -5022,7 +5022,7 @@ window.I18N_PATTERNS.ru.push(
   [/^Takım Satın Alma: (.+)$/, "Покупка команды: $1"],
   [/^Satışta: (.+?) · İlanı Düzenle$/, "В продаже: $1 · Изменить объявление"],
   [/^Piyasa Değeri(.+)$/, m => 'Рыночная стоимость' + m[1]],
-  [/^(.+?) BİLET(.*)$/, m => _icR(m[1]) + ' БИЛЕТ' + m[2]],
+  
   [/^(.+?) Gönder$/, m => _icR(m[1]) + ' Отправить'],
   [/^(.+?) MAÇ$/, m => {
   var d = /(\d+)$/.exec(m[1]);
@@ -5153,8 +5153,8 @@ window.I18N_PATTERNS.ru.push(
   [/^(.+?) maçta \+(\d+) XP kazandı$/, "$1 получает +$2 XP за матч"],
   [/^Tebrikler, (\d+)\. seviyeye ulaştın\.$/, "Поздравляем! Теперь у тебя $1-й уровень."],
   [/^Tebrikler! Maçtaki performansınla XP kazanarak (\d+)\. seviyeye yükseldin\.$/, "Поздравляем! XP за игру в матче подняли тебя до уровня $1."],
-  [/^🎯 İsabet: (\d+)\/8 \(oran %(.+?)\)$/, "🎯 Угадано: $1/8 (доля $2%)"],
-  [/^🎯 İsabet: (\d+)\/(\d+)$/, "🎯 Угадано: $1/$2"],
+  
+  
   [/^💰 Ödül: (.+)$/, "💰 Награда: $1"],
   [/^💎 (.+?) elmas hesabına yansıdı\.$/, "💎 На твой счёт зачислено алмазов: $1."],
   [/^(.+?): (.+?) 💎 ödülün hesabına eklendi$/, "$1: награда $2 💎 зачислена на твой счёт"],
@@ -5259,7 +5259,7 @@ window.I18N_PATTERNS.ru.push(
   [/^Maalesef (\d+)\. sezon başkan seçimini kazanamadın\.$/, "К сожалению, ты не выиграл выборы президента в сезоне $1."],
   [/^(\d+)\. sezon (.+?) Futbol Federasyonu başkan seçimi tamamlandı\.$/, m => _icR(m[2]) + ': выборы президента Федерации футбола за сезон ' + m[1] + ' завершены.'],
   [/^• Aldığın oy: (\d+)\/(\d+)$/, "• Получено голосов: $1/$2"],
-  [/^📊 Senin oyun: (\d+)\/(\d+)$/, "📊 Твои голоса: $1/$2"],
+  
   [/^(🏛️ )?Yeni başkan: (.+)$/, m => (m[1] || '') + 'Новый президент: ' + m[2]],
   [/^Toplam oy: (\d+)$/, "Всего голосов: $1"],
   [/^Tebrikler! (.+?) Milli Takım kadrosuna alındınız\. Forma numaranız (.+?), kadrodaki rolünüz: (İlk 11|Yedek kadro)\. Bu davet zorunludur — milli takım maçlarında oynamakla yükümlüsünüz\. (.+?) formasını gururla taşıyın!(.*)$/, m => 'Поздравляем! ' + _icR(m[1]) + ': ты вызван в состав сборной. Твой игровой номер — ' + m[2]
@@ -5279,7 +5279,7 @@ window.I18N_PATTERNS.ru.push(
   [/^• Sezonluk Maaş: (.+?) \(4 taksit, gün 10\/20\/30\/40\)$/, "• Зарплата за сезон: $1 (4 платежа, дни 10/20/30/40)"],
   [/^↳ Her taksit: (.+)$/, "↳ Каждый платёж: $1"],
   [/^• İmza Parası: (.+?) \(oyuncu elmas cüzdanına\)$/, "• Бонус за подписание: $1 (в алмазный кошелёк игрока)"],
-  [/^📊 Havuz: (.+)$/, "📊 Фонд: $1"],
+  
   [/^• Güncel piyasa değerin: (.+?) üzeri$/, "• Текущая рыночная стоимость: свыше $1"],
   [/^Haftalık (.+?) yarışını (\d+)\. sırada tamamladın\.(.*)$/, m => 'Ты занял ' + Number(m[2]) + '-е место в еженедельной гонке «' + _icR(m[1]) + '».' + m[3]],
   [/^Kadroda (\d+) oyuncunun kondisyonu kritik seviyede \(%30 altı\)\.$/, "Игроков в составе с критической формой (ниже 30%): $1"],
@@ -5384,9 +5384,9 @@ window.I18N_PATTERNS.ru.push(
   [/^Kaptan (.+?) sözleşme yenileme talebini REDDETTİ\.$/, "Капитан $1 ОТКЛОНИЛ твой запрос на продление контракта."],
   [/^(.+?) haftası (.+?) yarışını #(\d+)\. sırada tamamladın\.$/, m => { const G = {Ocak: 'января', Şubat: 'февраля', Mart: 'марта', Nisan: 'апреля', Mayıs: 'мая', Haziran: 'июня', Temmuz: 'июля', Ağustos: 'августа', Eylül: 'сентября', Ekim: 'октября', Kasım: 'ноября', Aralık: 'декабря'}; const w = m[1].replace(/Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık/g, t => G[t]); return 'Ты занял ' + m[3] + '-е место в гонке «' + _icR(m[2]) + '» (неделя ' + w + ').'; }],
   [/^• Ödül: (.+)$/, "• Награда: $1"],
-  [/^• Tutan ayak: (\d+)\/(\d+)$/, "• Угадано: $1/$2"],
-  [/^• Toplam oran: (.+)$/, "• Общий коэффициент: $1"],
-  [/^• Kazanç: (.+)$/, "• Выигрыш: $1"],
+  
+  
+  
   [/^Bu sezon (Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) (.+?) turunda (.+?) ile eşleştin\.$/, m => 'В этом сезоне твой соперник — ' + m[3] + ' (' + _icR(m[1]) + ', ' + _icR(m[2]) + ').'],
   [/^(Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) grup aşamasında (.+?) Grubu'na düştün\. Gruptaki rakiplerin aşağıda\.$/, m => 'Групповой этап (' + _icR(m[1]) + '): ты в группе ' + m[2] + '. Соперники по группе указаны ниже.'],
   [/^(.+?) (Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) finaline yükseldi!$/, m => m[1] + ' вышел в финал (' + _icR(m[2]) + ')!'],
@@ -5432,11 +5432,11 @@ window.I18N_PATTERNS.ru.push(
 
 Object.assign(window.I18N.ru, {
   "Son 3 gün": "Последние 3 дня",
-  "Net sonuç": "Чистый итог",
-  "▲ KÂRDA": "▲ В ПЛЮСЕ",
-  "▼ ZARARDA": "▼ В МИНУСЕ",
+  
+  
+  
   "devam ediyor": "в игре",
-  "Kazanma oranı": "Доля выигрышей",
+  
   
 });
 
@@ -5721,7 +5721,7 @@ Object.assign(window.I18N.ru, {
   "Galibiyet primi": "Премия за победу",
   "seyirci": "зрителей",
   "Prim": "Премия",
-  "Tutan": "Угадано",
+  
   "Ürün": "Товар",
   "Yarış": "Гонка",
   "Sonraki ödeme": "Следующий платёж",
@@ -6773,7 +6773,7 @@ Object.assign(window.I18N.ru, {
   'Düello ücreti seviyenle birlikte artar.': 'Плата за дуэль растёт с твоим уровнем.',
   'Çevrim içi bir oyuncuya meydan oku: sırayla şut çek, kalede kal. Kazandıkça haftalık **Penaltı Ustası** yarışında yüksel.': 'Брось вызов игроку в сети: бейте и стойте в воротах по очереди. Каждая победа поднимает тебя в недельной гонке **Мастер пенальти**.',
   '3. Penaltı Düellosu': '3. Пенальти-дуэль',
-  'Penaltı düellosu iki oyuncu arasında oynanan, beceri ve tahmin temalı bir mini oyundur. Katılım ücreti yalnızca oyun içi sanal para (€) ile ödenir ve oyuna gider; düellodan para ödülü kazanılmaz. Haftalık Penaltı Ustası sıralamasında yalnızca oyun içi 💎 ödülü verilir. Gerçek para ile oynanmaz ve gerçek para karşılığı yoktur.': 'Пенальти-дуэль — мини-игра на мастерство и угадывание между двумя игроками. Плата за участие вносится только виртуальной игровой валютой (€) и уходит игре; денежных призов за дуэль нет. В недельном рейтинге «Мастер пенальти» выдаются только игровые 💎. Игра ведётся не на реальные деньги и не имеет реальной денежной ценности.',
+  
   '9. Üçüncü taraf içerikler': '9. Сторонние материалы',
   'Penaltı düellosundaki kale modeli, romullus tarafından hazırlanan “Football Goal” modelinden (Sketchfab) uyarlanmıştır ve CC BY-SA 4.0 lisansıyla kullanılır; değiştirilmiş hâli de aynı lisansa tabidir.': 'Модель ворот в пенальти-дуэли основана на «Football Goal» автора romullus (Sketchfab) и используется по лицензии CC BY-SA 4.0; изменённая версия распространяется на тех же условиях.',
   'Kaleci modeli: “Football player” (Sketchfab, Standart lisans). 3B görüntüleme: three.js (MIT lisansı).': 'Модель вратаря: «Football player» (Sketchfab, стандартная лицензия). 3D-графика: three.js (лицензия MIT).',

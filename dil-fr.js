@@ -217,7 +217,7 @@ Object.assign(window.I18N.fr, {
   "Kasa Yetersiz": "Fonds insuffisants",
   "Bütçe": "Budget",
   "Bağış": "Don",
-  "Kazanç": "Gains",
+  
   "Takım Devralma Sermayesi": "Capital de rachat d'équipe",
   "Senin takımın": "Ton équipe",
   "⚠️ Bu başkasının takımı.": "⚠️ C'est l'équipe de quelqu'un d'autre.",
@@ -677,7 +677,7 @@ Object.assign(window.I18N.fr, {
   "Antrenman ve enerji bilgileri": "Infos entraînement et énergie",
   
   
-  "❌ KAYBETTİ": "❌ PERDU",
+  
   "Aklından ne geçiyor? (en fazla 280 karakter)": "À quoi penses-tu ? (280 caractères max)",
   "Henüz kimseyi takip etmiyorsun.": "Tu ne suis encore personne.",
   "Kendine mesaj gönderemezsin.": "Tu ne peux pas t'envoyer de message.",
@@ -722,7 +722,7 @@ Object.assign(window.I18N.fr, {
   "🏆 Önce ülke seç": "🏆 Choisis d'abord un pays",
   "🏳️ — Sıra": "🏳️ — Rang",
   "İsrail": "Israël",
-  "Maçlar başladı": "Les matchs ont commencé",
+  
   "Yaklaşan maç yok": "Aucun match à venir",
   "Fikstürü Aç": "Ouvrir le calendrier",
   "Bir takıma katıl": "Rejoins une équipe",
@@ -764,9 +764,9 @@ Object.assign(window.I18N.fr, {
   "MAÇ SONA ERDİ": "FIN DU MATCH",
   "SEZON 1 SONA ERDİ": "SAISON 1 TERMINÉE",
   "PENALTI ATIŞLARI": "TIRS AU BUT",
-  "GÜNLÜK SINIRLAR": "LIMITES QUOTIDIENNES",
+  
   "YARIŞ BİLGİSİ": "INFOS COURSE",
-  "ÖDÜL TABLOSU": "TABLEAU DES RÉCOMPENSES",
+  
   "SONRAKİ ÖDEME": "PROCHAIN PAIEMENT",
   "SATIŞ LİSTESİ": "LISTE DES VENTES",
   "SERBEST LİSTESİ": "LISTE DES JOUEURS LIBRES",
@@ -799,7 +799,7 @@ Object.assign(window.I18N.fr, {
   "🔄 Mevki Değiştir": "🔄 Changer de poste",
   "Mevki Değiştir": "Changer de poste",
   "📊 Maç İstatistikleri": "📊 Statistiques du match",
-  "📊 İSTATİSTİK": "📊 STATISTIQUES",
+  
   "📋 Canlı Olaylar": "📋 Événements en direct",
   "📜 Son Maçlar": "📜 Derniers matchs",
   "Son 5 Maç": "5 derniers matchs",
@@ -867,14 +867,14 @@ Object.assign(window.I18N.fr, {
   "Bağış Sayısı": "Dons",
   "Euro Bağışla": "Donner des euros",
   "Elmas Bağışla": "Donner des diamants",
-  "Euro geri dönüşü": "Retour en euros",
+  
   "Son İşlemler": "Transactions récentes",
   "Kazanılan €": "€ gagnés",
   "Kazanılan 💎": "💎 gagnés",
-  "Günlük adet": "Nombre quotidien",
+  
   "Günlük elmas": "Diamants quotidiens",
-  "Günlük harcama": "Dépenses quotidiennes",
-  "Günlük kazanç": "Gains quotidiens",
+  
+  
   "Sınır": "Limite",
   "Cüzdanında:": "Dans ton portefeuille :",
   "cüzdana": "au portefeuille",
@@ -1010,9 +1010,9 @@ Object.assign(window.I18N.fr, {
   "🎁 Günlük Giriş Ödülleri": "🎁 Récompenses de connexion quotidienne",
   "basılı tut": "maintiens appuyé",
   
-  "Bronz, Gümüş veya Altın": "Bronze, Argent ou Or",
+  
   "Gümüş": "Argent",
-  "ⓘ nasıl oynanır": "ⓘ comment jouer",
+  
   "Yabancı": "Étranger",
   "altında": "en dessous",
   "süre": "durée",
@@ -1067,8 +1067,8 @@ Object.assign(window.I18N.fr, {
   "Düşük puan: -%2 takım performansı · Yüksek puan: +%4": "Note basse : -2% de performance d'équipe · Note haute : +4%",
   "sistem tarafından dinamik": "de façon dynamique par le système",
   "sistemce belirlenir, değiştirilemez": "fixé par le système, non modifiable",
-  "satın alma anında sunucuda": "sur le serveur au moment de l'achat",
-  "tüm kademeler aynı": "toutes les divisions sont identiques",
+  
+  
   ". Bot oyuncularının maaşı yoktur.": ". Les joueurs bots n'ont pas de salaire.",
   ". Kaptanı bot olan takımlara katılma isteği gönderilemez.": ". Impossible d'envoyer une demande à une équipe dont le capitaine est un bot.",
   ". Sayfayı normal kaydırabilirsin.": ". Tu peux faire défiler la page normalement.",
@@ -1090,11 +1090,11 @@ Object.assign(window.I18N.fr, {
   "⚠️ Aynı grupta alt mevki değişimi": "⚠️ Changement de sous-poste dans le même groupe",
   "↺ Otomatik Hesaba Döndür": "↺ Revenir au calcul automatique",
   "🏃 Hücum:": "🏃 Attaque :",
-  "• Günde en fazla": "• Par jour, au maximum",
-  "• Kazançlar doğrudan": "• Les gains vont directement",
+  
+  
   "• Sonuç": "• Résultat",
-  "• Tek dünya: tüm oyuncular aynı olasılık tablosunu kullanır.": "• Un seul monde : tous les joueurs utilisent la même table de probabilités.",
-  "• Elmas tavanı dolduysa fazlası euro karşılığı ödenir.": "• Si le plafond de diamants est atteint, l'excédent est payé en euros.",
+  
+  
   "— her gün sıfırdan dolar, üst üste birikmez.": "— repart de zéro chaque jour, ne se cumule pas.",
   "Sonuçlar": "Résultats",
   "Sonuç": "Résultat",
@@ -1109,7 +1109,7 @@ Object.assign(window.I18N.fr, {
   "ve o grubun yeni yetenekleri 10'dan başlar.": "et les nouvelles compétences de ce groupe démarrent à 10.",
   "eşittir (Sv.1 → 1 eş zamanlı).": "est égal (Niv.1 → 1 simultané).",
   "ile başlarsın. Takım tesisin (Performans Merkezi) her seviye için": "au départ. Ton installation d'équipe (Centre de performance) ajoute pour chaque niveau",
-  "harcama; hangisi önce dolarsa orada durur.": "de dépenses ; la première limite atteinte s'applique.",
+  
   "güncel sezon maaşı ÷ 4": "salaire de saison actuel ÷ 4",
   "ve talep ettiğin": "et le montant demandé en",
   "(final galibi) ayrıca": "(vainqueur de la finale) reçoit aussi",
@@ -1121,10 +1121,10 @@ Object.assign(window.I18N.fr, {
   "Karşı takım kaptanı kabul ederse maç planlanır.": "Le match est programmé si le capitaine adverse accepte.",
   "(Sahadan çıkarmak için diziliş ekranında yedeğe sürükleyin.)": "(Pour sortir un joueur, fais-le glisser vers les remplaçants sur l'écran de formation.)",
   ". Tüm takımlar, oyuncular ve maçlar kurgusaldır.": ". Toutes les équipes, tous les joueurs et tous les matchs sont fictifs.",
-  ". Katılım yalnızca oyun içi sanal para ile yapılır;": ". La participation se fait uniquement avec de la monnaie virtuelle du jeu ;",
-  ", kazanılan ödüller yalnızca oyun içinde kullanılır ve": ", les récompenses gagnées ne sont utilisables que dans le jeu et",
+  
+  
   ", oyuncunun yeteneklerinin ortalamasıdır ve": ", est la moyenne des compétences du joueur et",
-  "00:00'da sıfırlanır": "réinitialisé à 00:00",
+  
   "'ında biter": "marque la fin",
   "'da başlar,": "marque le début,",
   "1 kişi": "1 personne",
@@ -1169,7 +1169,7 @@ Object.assign(window.I18N.fr, {
   "'de sıfırlanır.": " (réinitialisation).",
   
   
-  "⬛ Boş": "⬛ Vide",
+  
   "💎 Elmas": "💎 Diamant",
   "Gün 0 / 40": "Jour 0 / 40",
   "Transfer/Ara": "Transfert/Pause",
@@ -1299,7 +1299,7 @@ Object.assign(window.I18N.fr, {
   "korner kazandı": "a obtenu un corner",
   "Kale vuruşu —": "Six mètres —",
   "kurtardı": "a arrêté le tir",
-  "Tuttu": "Correct",
+  
   "vurdu —": "a tiré —",
   "şutunu çevirdi": "a détourné le tir",
   "şans yakaladı": "a eu une occasion",
@@ -1326,7 +1326,7 @@ Object.assign(window.I18N.fr, {
   "İlk Maç": "Premier match",
   "1. maç": "1er match",
   "Bugün Maç Yok": "Pas de match aujourd'hui",
-  "maç bulundu": "matchs trouvés",
+  
   "maç oynanıyor": "match en cours",
   "maç sonuçları": "résultats des matchs",
   "maçı var": "a un match",
@@ -1340,7 +1340,7 @@ Object.assign(window.I18N.fr, {
   "Stadyum": "Stade",
   "Stadyumu": "Stade",
   "seyirci · €": "spectateurs · €",
-  "BİLET": "TICKET",
+  
   "Bilet": "Ticket",
   "Bilet Geliri (": "Recettes billetterie (",
   "bilet geliri": "recettes de billetterie",
@@ -1549,10 +1549,10 @@ Object.assign(window.I18N.fr, {
   "💎 · Mevcut:": "💎 · Actuel :",
   "€ · Mevcut:": "€ · Actuel :",
   "Mevcut:": "Actuel :",
-  "€ · kalan": "€ · restant",
+  
   "€, gereken": "€, requis",
   "· Gereken:": "· Requis :",
-  "Kalan yatırım:": "Investissement restant :",
+  
   "iade edildi.": "a été remboursé.",
   "Yeni değer:": "Nouvelle valeur :",
   "Eski:": "Ancien :",
@@ -1644,15 +1644,15 @@ Object.assign(window.I18N.fr, {
   "KURALLAR": "RÈGLES",
   "Kurallar": "Règles",
   
-  "5+ Doğru": "5+ corrects",
+  
   "doğru": "corrects",
   "🏆 ÖDÜLÜ AL ·": "🏆 RÉCUPÉRER LA RÉCOMPENSE ·",
   "🏆 ÖDÜLÜ AL:": "🏆 RÉCUPÉRER LA RÉCOMPENSE :",
   "ÖDÜLÜ AL ·": "RÉCUPÉRER LA RÉCOMPENSE ·",
-  "kazanan · ⏳": "gagnant · ⏳",
+  
   "kazananı": "vainqueur",
   "kazandı": "a gagné",
-  "kazanç.": "de gains.",
+  
   "kazanıldı": "gagné",
   "Kazanma": "Victoire",
   "Seri:": "Série :",
@@ -1748,8 +1748,8 @@ Object.assign(window.I18N.fr, {
   "Sonuçlandı —": "Terminé —",
   "Bilgi": "Info",
   "Hedef": "Objectif",
-  "Olası": "Possible",
-  "Şu an olası": "Actuellement possible",
+  
+  
   "Hak:": "Droit :",
   "Tarih": "Date",
   "🔒 Kapalı": "🔒 Fermé",
@@ -1853,11 +1853,11 @@ Object.assign(window.I18N.fr, {
   "kişi maçı izliyor": "personnes regardent le match",
   "HENÜZ KİMSE İZLEMİYOR": "PERSONNE NE REGARDE ENCORE",
   "Bu gün maç yok.": "Aucun match ce jour-là.",
-  "— bu tarihte lig maçı yok.": "— aucun match de championnat à cette date.",
-  "için oynanabilir maç yok.": ": aucun match jouable.",
-  "maç başladı — çıkar": "match commencé — retirer",
+  
+  
+  
   "⚽ Maç tamamlandı ·": "⚽ Match terminé ·",
-  "maç tamamlandı ·": "match terminé ·",
+  
   "Senin maçınla çakışıyor:": "Conflit avec ton match :",
   "Rakip takımın maçıyla çakışıyor:": "Conflit avec le match de l'adversaire :",
   "Rakip seç · tarih ve saat belirle": "Choisis un adversaire · fixe la date et l'heure",
@@ -1897,7 +1897,7 @@ Object.assign(window.I18N.fr, {
   "⚡ Minimum Yetenek": "⚡ Compétence minimum",
   "📈 Minimum Seviye": "📈 Niveau minimum",
   ", Min Seviye": ", Niveau min",
-  "🚫 kendi takımın": "🚫 ta propre équipe",
+  
   "✅ Forma renkleri güncellendi (-": "✅ Couleurs du maillot mises à jour (-",
   "🔒 Forma renklerini sadece": "🔒 Les couleurs du maillot ne peuvent être modifiées que par",
   "Avatar Değişimi": "Changement d'avatar",
@@ -1993,10 +1993,10 @@ Object.assign(window.I18N.fr, {
   "💎 gerekli ama sende sadece": "💎 requis mais tu n'as que",
   "💎 harcanacak. (Mevcut:": "💎 seront dépensés. (Disponible :",
   "💎 var. Diamond paketi satın alabilirsin.": "💎. Tu peux acheter un pack de diamants.",
-  "💎 ELMAS KAZANDIN": "💎 TU AS GAGNÉ DES DIAMANTS",
+  
   "💎 ödülün hesabına eklendi": "💎 de récompense ajoutés à ton compte",
   "elmas kazandın!": "diamants gagnés !",
-  "€ hesabına eklendi!": "€ ajoutés à ton compte !",
+  
   "€ kasaya bağışlandı!": "€ donnés à la trésorerie !",
   "💎 kasaya bağışlandı!": "💎 donnés à la trésorerie !",
   "Diamond gerekiyor": "Diamants requis",
@@ -2101,17 +2101,17 @@ Object.assign(window.I18N.fr, {
   "Son 5 sezon penceresi": "Fenêtre des 5 dernières saisons",
   
   
-  "Olası max kazanç": "Gain max possible",
-  
-  "doğru — minimum 5 gerekiyordu": "corrects — 5 minimum requis",
   
   
   
-  "maç aktarıldı (": "matchs transférés (",
   
-  "maçlar listelenir.": "matchs sont listés.",
+  
+  
+  
+  
+  
   "yok. Tümü'ne dönüp listeye bak.": "aucun. Reviens à Tous et consulte la liste.",
-  "BU SEFER OLMADI": "PAS CETTE FOIS",
+  
   "Başarım Açıldı — Ödüllerini Al": "Succès débloqué — Récupère tes récompenses",
   "başarımı tamamladın.": "succès accompli.",
   "Ödülünü almak için aşağıdaki butona bas": "Appuie sur le bouton ci-dessous pour récupérer ta récompense",
@@ -2131,8 +2131,8 @@ Object.assign(window.I18N.fr, {
   "Sezonda atılan toplam": "Total marqué cette saison",
   "SEZONLUK TOPLAM": "TOTAL DE LA SAISON",
   "Bu Sezonun Özeti": "Bilan de la saison",
-  "DAHA FAZLA GÖSTER · +": "AFFICHER PLUS · +",
-  "TÜM MAÇLARI GÖSTER": "AFFICHER TOUS LES MATCHS",
+  
+  
   "Henüz kariyer geçmişi yok": "Pas encore d'historique de carrière",
   "Henüz değişiklik yok": "Aucun changement pour l'instant",
   "🎬 Kariyer başlangıcı": "🎬 Début de carrière",
@@ -2193,7 +2193,7 @@ Object.assign(window.I18N.fr, {
   "verir; XP yalnızca": "donne ; l'XP uniquement",
   "ekler — en fazla": "ajoute — au plus",
   "Tamamlanan": "Terminé",
-  "Yanan:": "Perdu :",
+  
   "1. Hangi verileri topluyoruz?": "1. Quelles données collectons-nous ?",
   "2. Neden topluyoruz?": "2. Pourquoi les collectons-nous ?",
   "3. Nerede saklanıyor?": "3. Où sont-elles stockées ?",
@@ -2218,7 +2218,7 @@ Object.assign(window.I18N.fr, {
   "reklam amacıyla kullanılmaz": "n'est pas utilisé à des fins publicitaires",
   "City Soccer Club ücretsiz bir": "City Soccer Club est une simulation gratuite",
   "futbol menajerlik simülasyonudur": "de gestion de football",
-  "gerçek para ile oynanmaz": "ne se joue pas avec de l'argent réel",
+  
   "gerçek para karşılığı yoktur": "n'a aucune valeur en argent réel",
   "Son güncelleme: bu sürümle birlikte.": "Dernière mise à jour : avec cette version.",
   "Az ama kaliteli maç oyna — bir kötü maç ortalamayı düşürür.": "Joue moins mais mieux — un mauvais match fait chuter la moyenne.",
@@ -2398,7 +2398,7 @@ Object.assign(window.I18N.fr, {
   "3. günü 19:00": "jour 3 à 19:00",
   "16-18. günler": "jours 16–18",
   "34-40. günler": "jours 34–40",
-  "100.000 € · ortak": "100 000 € · partagé",
+  
   "4 takım · 6 maç": "4 équipes · 6 matchs",
   "takım · 6 maç": "équipes · 6 matchs",
   "takım · Tier": "équipes · Division",
@@ -2425,9 +2425,9 @@ Object.assign(window.I18N.fr, {
   "maç": "matchs",
   "maç daha": "matchs de plus",
   
-  "maç düştü)": "matchs retirés)",
+  
   "maç dışında": "matchs d'absence",
-  "maç olmalı": "matchs requis",
+  
   
   "maç)": "matchs)",
   "maç,": "matchs,",
@@ -2461,7 +2461,7 @@ Object.assign(window.I18N.fr, {
   "💎 Diamond": "💎 Diamants",
   "(Top 30)": "(Top 30)",
   "00:00 TR": "00:00 TR",
-  "3. 3 AYNI": "3. 3 IDENTIQUES",
+  
   "Elite'e,": "en Elite,",
   "Pzr": "Dim",
   "☀️ Güneşli": "☀️ Ensoleillé",
@@ -2668,8 +2668,8 @@ Object.assign(window.I18N.fr, {
   "⭐ Senin Maçın ·": "⭐ Ton match ·",
   "👁️ Maçı İzle": "👁️ Regarder le match",
   "⏩ Hızlı": "⏩ Rapide",
-  "🔒 maç başladı": "🔒 le match a commencé",
-  "🔒 Maçlar Başladı": "🔒 Les matchs ont commencé",
+  
+  
   "⚽ Maç Günü": "⚽ Jour de match",
   "⚽ Maç": "⚽ Match",
   "⚽ İlk 11": "⚽ Onze de départ",
@@ -2887,13 +2887,13 @@ Object.assign(window.I18N.fr, {
   "BAŞARI": "SUCCÈS",
   "BİLGİ": "INFO",
   "KUPA": "COUPE",
-  "KAZANÇ": "GAINS",
+  
   "SONUÇ": "RÉSULTAT",
   "PUAN ·": "POINTS ·",
   "GELİŞİM": "PROGRESSION",
   "ÖZEL": "SPÉCIAL",
   "GÖREVDE": "EN FONCTION",
-  "GÜMÜŞ": "ARGENT",
+  
   "ELİT": "ÉLITE",
   "SEZON BİTTİ": "SAISON TERMINÉE",
   "YARIŞ TAMAMLANDI": "COURSE TERMINÉE",
@@ -2947,7 +2947,7 @@ Object.assign(window.I18N.fr, {
   "· serbest, ödenmez": "· libre, non payé",
   "· tüm aşamalar": "· toutes les phases",
   "· ⏱ saati geçti": "· ⏱ heure dépassée",
-  "· ⏳ ödül bekliyor": "· ⏳ récompense en attente",
+  
   "üye ·": "membres ·",
   "→ şimdi": "→ maintenant",
   "kaldı": "restants",
@@ -3079,7 +3079,7 @@ Object.assign(window.I18N.fr, {
   "İstek": "Demande",
   "Uzaklaştırma": "Suspension",
   "Süresiz (kalıcı engel)": "Indéfinie (bannissement permanent)",
-  "🔒 Geçmiş Tarih": "🔒 Date passée",
+  
   "Geçmiş Tarih": "Date passée",
   "Tarih geçersiz": "Date invalide",
   "Tarih çok ileride": "Date trop lointaine",
@@ -3211,7 +3211,7 @@ Object.assign(window.I18N.fr, {
   "Ayrılma kaydedilemedi, tekrar dene.": "Impossible d'enregistrer ton départ, réessaie.",
   "Dil dosyası indirilemedi, bağlantını kontrol et.": "Impossible de télécharger le fichier de langue, vérifie ta connexion.",
   "Aynı isimde birden çok oyuncu var, transfer yapılamadı.": "Plusieurs joueurs portent ce nom, le transfert n'a pas pu être effectué.",
-  "Aynı maç birden fazla kez seçilemez": "Le même match ne peut pas être choisi deux fois",
+  
   "Aynı türde bir oylama zaten aktif. Bekleyin veya iptal edin.": "Un vote de ce type est déjà en cours. Attends ou annule-le.",
   "Bu oylamada zaten oy kullandın": "Tu as déjà voté dans ce scrutin",
   "Bu talebe zaten karar verilmiş.": "Cette demande a déjà été traitée.",
@@ -3242,11 +3242,11 @@ Object.assign(window.I18N.fr, {
   "Bu oyuncu oyundan çıktı (": "Ce joueur a quitté le terrain (",
   "Bu oyuncunun bağlı bir kullanıcı hesabı yok, mesaj gönderilemez.": "Ce joueur n'a pas de compte utilisateur lié, impossible de lui envoyer un message.",
   
-  "Bu lig için bu tarihte maç yok.": "Aucun match pour ce championnat à cette date.",
+  
   "Bu sezon lig verisi bulunamadı": "Aucune donnée de championnat pour cette saison",
   
-  "Başka bir lig/turnuva ya da farklı bir tarih seçmeyi deneyebilirsin.": "Essaie un autre championnat/tournoi ou une autre date.",
-  "Bu tarihte oynanan maçlar bulundu mu kontrol et veya başka bir lig seç.": "Vérifie si des matchs ont été joués à cette date ou choisis un autre championnat.",
+  
+  
   "Geçmiş bir tarih seçemezsin": "Tu ne peux pas choisir une date passée",
   "Bu slot kilitli. Önce slotu aç.": "Cet emplacement est verrouillé. Débloque-le d'abord.",
   "Dolabın dolu. Önce bir item çıkar.": "Ton vestiaire est plein. Retire d'abord un objet.",
@@ -3478,7 +3478,7 @@ Object.assign(window.I18N.fr, {
   "⚠️ En fazla 3 yardımcı kaptan olabilir.": "⚠️ Il ne peut y avoir que 3 vice-capitaines au maximum.",
   "⛔ Değer 1.000 € ile 500.000.000 € arasında olmalı.": "⛔ La valeur doit être comprise entre 1 000 € et 500 000 000 €.",
   "❌ Gönderi paylaşılamadı, tekrar dene": "❌ Impossible de publier le post, réessaie",
-  "❌ Maçlar artık oynanamıyor": "❌ Les matchs ne peuvent plus être joués",
+  
   "❌ Oyuncu bilgisi okunamadı": "❌ Impossible de lire les données du joueur",
   "❌ Oyuncu verisi bulunamadı": "❌ Données du joueur introuvables",
   "❌ Takım verisi bulunamadı": "❌ Données de l'équipe introuvables",
@@ -3577,9 +3577,9 @@ Object.assign(window.I18N.fr, {
   "Sözleşme süresi 1-5 sezon arasında olmalı.": "La durée du contrat doit être comprise entre 1 et 5 saisons.",
   "Yetersiz Diamond": "Diamants insuffisants",
   "Zaten Sahipsin": "Tu le possèdes déjà",
-  "— Sabit": "— Fixe",
+  
   "📈 Aktif": "📈 Actif",
-  "🔥 HOT": "🔥 HOT",
+  
   "Kulübünle sözleşmen sezon sonunda sona eriyor.": "Ton contrat avec le club expire à la fin de la saison.",
   "sözleşmesini yenilemek istiyor.": "veut renouveler son contrat.",
   "kaptanı yenileme talebini ONAYLADI.": "le capitaine a APPROUVÉ la demande de renouvellement.",
@@ -3800,7 +3800,7 @@ Object.assign(window.I18N.fr, {
   "PAZAR": "DIM",
   "CUMA": "VEN",
   "KAZANDIN": "TU AS GAGNÉ",
-  "🎉 KAZANDIN": "🎉 TU AS GAGNÉ",
+  
   "ÖDÜLÜ AL": "RÉCUPÉRER",
   "🏆 ÖDÜLÜ AL": "🏆 RÉCUPÉRER",
   "Slovenya": "Slovénie",
@@ -3867,7 +3867,7 @@ Object.assign(window.I18N.fr, {
   "seçim gününde": "le jour de l'élection",
   "yönetimsiz": "sans direction.",
   "ALTIN": "OR",
-  "BRONZ": "BRONZE",
+  
   "AL": "RÉCUPÉRER",
   "📭 Satışta oyuncu yok.": "📭 Aucun joueur en vente.",
   "Satışta oyuncu yok.": "Aucun joueur en vente.",
@@ -4031,7 +4031,7 @@ Object.assign(window.I18N.fr, {
   "Hafif": "Léger",
   "Normal": "Normal",
   "Bu ülkede lig yok.": "Il n'y a aucun championnat dans ce pays.",
-  "· 🏆 ödül bekliyor": "· 🏆 récompense en attente",
+  
   "ŞL/AVL/KL": "CL/EL/CVL",
   "Lig Maç Ödülleri": "Primes des matchs de championnat",
   "Kupa Maç Ödülleri": "Primes des matchs de coupe",
@@ -4522,8 +4522,8 @@ window.I18N_PATTERNS.fr.push(
        + (['','','2e','3e','4e','5e','6e','7e','8e'][Number(m[2])] || m[2]) + ' division'],
   [/^\+(\d+) maç daha$/, "+$1 matchs de plus"],
   [/^(\d+) maç daha$/, "Encore $1 matchs"],
-  [/^(\d+) maç daha seç$/, "Choisis encore $1 matchs"],
-  [/^(\d+) maç olmalı$/, "doit contenir $1 matchs"],
+  
+  
   [/^(\d+) oyuncu$/, "$1 joueurs"],
   [/^(\d+)\. Sıra$/, "Rang $1"],
   [/^(\d+) korner kazandı$/, "a obtenu $1 corners"],
@@ -4550,7 +4550,7 @@ window.I18N_PATTERNS.fr.push(
   [/^Taksit \(4× gün 10\/20\/30\/40\) (.+)$/, "Versement (4× jours 10/20/30/40) $1"],
   [/^✅ Talep gönderildi: (.+)$/, "✅ Demande envoyée : $1"],
   [/^Cüzdan (.+) €$/, "Portefeuille $1 €"],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk$/, "🔄 Réinitialisation dans : $1h $2min"],
+  
   [/^👑 (.+) artık kaptan\. Sen üye oldun\.$/, "👑 $1 est maintenant capitaine. Tu es membre."],
   [/^⚠️ Bu numara (.+) oyuncusunda zaten kullanılıyor\.$/, "⚠️ Ce numéro est déjà utilisé par $1."],
   [/^📩 (.+) takımına zaten istek gönderdin \(beklemede\)\.$/, "📩 Tu as déjà envoyé une demande à $1 (en attente)."],
@@ -4736,12 +4736,12 @@ window.I18N_PATTERNS.fr.push(
   [/^✅ Ödül alındı[:·] (.+)$/, "✅ Récompense récupérée : $1"],
   [/^✅ Transfer kabul edildi! (.+?) → sözleşme imzalandı\.$/, "✅ Transfert accepté ! $1 → contrat signé."],
   [/^✅ Transfer kabul edildi! (.+)$/, "✅ Transfert accepté ! $1"],
-  [/^✓ (\d+)\/8 seçim tamam$/, "✓ $1/8 sélections terminées"],
-  [/^(\d+)\/8 seçim yapıldı$/, "$1/8 sélections faites"],
-  [/^🎲 (\d+) seçim daha yap$/, "🎲 Fais encore $1 sélections"],
-  [/^en az (\d+) maç daha seç$/, "choisis au moins $1 matchs de plus"],
-  [/^🎯 (\d+) maç aktarıldı \((\d+) maç düştü\)$/, "🎯 $1 matchs transférés ($2 retirés)"],
-  [/^⛔ Günlük limit doldu \((.+?)\)$/, "⛔ Limite quotidienne atteinte ($1)"],
+  
+  
+  
+  
+  
+  
   [/^🏆 (.+?) hesabına eklendi!$/, "🏆 $1 a été ajouté à ton compte !"],
   [/^💎 \+(\d+) elmas kazandın!$/, "💎 Tu as gagné $1 diamants !"],
   [/^💎 Yetersiz elmas! (.+?) daha gerekli\.$/, "💎 Pas assez de diamants ! Il en faut encore $1."],
@@ -4801,7 +4801,7 @@ window.I18N_PATTERNS.fr.push(
   [/^Sezon (\d+) Federasyon Başkanı:$/, "Président de la fédération, saison $1 :"],
   [/^Sezona (\d+) gün$/, "$1 jours avant la saison"],
   [/^Sezonun (\d+)\. gününde · (\d+) gün kaldı$/, "Jour $1 de la saison · $2 jours restants"],
-  [/^Sezon Gün (\d+) — bu tarihte lig maçı yok\.$/, "Jour $1 de la saison — pas de match de championnat à cette date."],
+  
   [/^Sezon Sonu \((.+?)\)$/, "Fin de saison ($1)"],
   [/^Slot (\d+) Aç\?$/, "Débloquer l'emplacement $1 ?"],
   [/^Slot (\d+) açma$/, "déblocage de l'emplacement $1"],
@@ -4825,10 +4825,10 @@ window.I18N_PATTERNS.fr.push(
   [/^Sözleşmen (\d+) Gün Sonra Bitiyor$/, "Ton contrat expire dans $1 jours"],
   [/^Bu sezon (.+?) maçı yok$/, "Aucun match $1 cette saison"],
   [/^Bu sezon: \+(.+)$/, "Cette saison : +$1"],
-  [/^Kalan yatırım: (.+)$/, "Investissement restant : $1"],
+  
   [/^TAKİP ETTİKLERİM · (.+)$/, "ABONNEMENTS · $1"],
   [/^TAKİPÇİLERİM · (.+)$/, "MES ABONNÉS · $1"],
-  [/^DAHA FAZLA GÖSTER · \+(\d+)$/, "AFFICHER PLUS · +$1"],
+  
   [/^Kullanıcı bulunamadı: @(.+)$/, "Utilisateur introuvable : @$1"],
   [/^Henüz mesaj yok\. (.+?) ile konuşmaya başla\.$/, "Aucun message pour l'instant. Commence une conversation avec $1."],
   [/^Antrenman Merkezi Sv\.(\d+) · Eş Zamanlı: (.+)$/, "Centre d'entraînement Niv.$1 · Simultanés : $2"],
@@ -4836,7 +4836,7 @@ window.I18N_PATTERNS.fr.push(
   [/^Sakatlık süresi −%(\d+)$/, "Durée des blessures −$1%"],
   [/^⚡\+(\d+) bonus enerji takıma eklendi!$/, "⚡+$1 énergie bonus ajoutée à l'équipe !"],
   [/^Sezon başlangıcına (\d+) gün — şimdi antrenmanla seviyeni yükselt$/, "$1 jours avant la saison — entraîne-toi dès maintenant pour monter de niveau"],
-  [/^doğru tahmin · havuz oranı %(\d+)$/, "pronostics corrects · part de la cagnotte $1%"],
+  
   [/^Yeterli paran yok! Gerekli: (.+?) · Mevcut: (.+)$/, "Pas assez d'argent ! Requis : $1 · Disponible : $2"],
   [/^❌ Bonservis için kasa yetersiz! Gereken: (.+?) · Mevcut: (.+)$/, "❌ Trésorerie insuffisante pour l'indemnité ! Requis : $1 · Disponible : $2"],
   [/^❌ İmza elması için kasa yetersiz! Gereken: (.+?) · Mevcut: (.+)$/, "❌ Trésorerie insuffisante pour les diamants de signature ! Requis : $1 · Disponible : $2"],
@@ -4858,9 +4858,9 @@ window.I18N_PATTERNS.fr.push(
   [/^🏆 ÖDÜLÜ AL[:·] (.+)$/, "🏆 RÉCUPÉRER : $1"],
   [/^💰 Sezon Ödülü: (.+)$/, "💰 Prime de saison : $1"],
   [/^💎 (.+?)'den başlıyor$/, "💎 à partir de $1"],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk$/, "🔄 Réinitialisation dans : $1h $2min"],
+  
   [/^🚪 Takım satıldı, (.+?) iade edildi\.$/, "🚪 Équipe vendue, $1 remboursés."],
-  [/^📭 (.+?) için oynanabilir maç yok\.$/, "📭 Aucun match jouable pour $1."],
+  
   [/^🌍 (.+?): Çeviri yakında! Şimdilik Türkçe kullanılıyor\.$/, "🌍 $1 : traduction bientôt disponible ! Le turc est utilisé pour l'instant."],
   [/^(Pzr|Paz|Pzt|Sal|Çar|Per|Cum|Cmt) (\d{1,2}) (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)$/, m => _icF(m[1]) + ' ' + (Number(m[2]) === 1 ? '1er' : m[2]) + ' ' + _icF(m[3])],
   [/^(Pzr|Paz|Pzt|Sal|Çar|Per|Cum|Cmt) (\d{1,2}) (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara) (\d{4})$/, m => _icF(m[1]) + ' ' + (Number(m[2]) === 1 ? '1er' : m[2]) + ' ' + _icF(m[3]) + ' ' + m[4]],
@@ -4879,8 +4879,8 @@ window.I18N_PATTERNS.fr.push(
   [/^(.*?)Grup ([A-H]) · (\d+) Ülke$/, m => m[1] + 'Groupe ' + m[2] + ' · ' + m[3] + ' pays'],
   [/^(.*?)Grup ([A-H])$/, m => m[1] + 'Groupe ' + m[2]],
   [/^(.*?)(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) (Pazar|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi)$/, m => m[1] + _icF(m[4]) + ' ' + (Number(m[2]) === 1 ? '1er' : m[2]) + ' ' + _icF(m[3])],
-  [/^🔄 Sıfırlanmaya: (\d+)sa (\d+)dk (.+)$/, "🔄 Réinitialisation dans : $1h $2min $3"],
-  [/^🔄 Sıfırlanmaya: (\d+)dk (.+)$/, "🔄 Réinitialisation dans : $1min $2"],
+  
+  
   [/^(🟨|🟥|⚽|🅰️) (\d+) maç$/, m => m[1] + ' ' + m[2] + (Number(m[2]) < 2 ? ' match' : ' matchs')],
   [/^(🟨|🟥|⚽|🅰️) (\d+) gol$/, m => m[1] + ' ' + m[2] + (Number(m[2]) < 2 ? ' but' : ' buts')],
   [/^(.+?) · Süper Lig$/, m => _icF(m[1]) + ' · Super Ligue'],
@@ -5025,7 +5025,7 @@ window.I18N_PATTERNS.fr.push(
   [/^(.+?) Yönetimi$/, m => _icF(m[1]) + ' — Gestion'],
   [/^(.+?) Milli Takım$/, m => _icF(m[1]) + ' · Équipe nationale'],
   [/^(.+?) işlemi sadece transfer dönemlerinde yapılabilir$/, m => _icF(m[1]) + ' : uniquement possible pendant les fenêtres de transfert'],
-  [/^(.+?) maç başladı — çıkar$/, "Matchs commencés : $1 — retire-les"],
+  
   [/^(.+?) takımı şu an dolu$/, m => "L'équipe " + _icF(m[1]) + ' est actuellement complète'],
   [/^(.+?) milli takımıyla kazanılan kupalar$/, m => "trophées remportés avec l'équipe nationale (" + _icF(m[1]) + ')'],
   [/^(.+?) sakatlığı \((\d+) maç\)$/, "Blessure : $1 ($2 matchs)"],
@@ -5046,7 +5046,7 @@ window.I18N_PATTERNS.fr.push(
   [/^Takım Satın Alma: (.+)$/, "Achat d'équipe : $1"],
   [/^Satışta: (.+?) · İlanı Düzenle$/, "En vente : $1 · Modifier l'annonce"],
   [/^Piyasa Değeri(.+)$/, m => 'Valeur marchande' + m[1]],
-  [/^(.+?) BİLET(.*)$/, m => _icF(m[1]) + ' TICKET' + m[2]],
+  
   [/^(.+?) Gönder$/, m => _icF(m[1]) + ' Envoyer'],
   [/^(.+?) MAÇ$/, m => _icF(m[1]) + ' MATCHS'],
   [/^(.+?) Mesaj Gönder$/, m => _icF(m[1]) + ' Envoyer un message'],
@@ -5147,8 +5147,8 @@ window.I18N_PATTERNS.fr.push(
   [/^(.+?) maçta \+(\d+) XP kazandı$/, "$1 a gagné +$2 XP pendant le match"],
   [/^Tebrikler, (\d+)\. seviyeye ulaştın\.$/, "Félicitations, tu as atteint le niveau $1."],
   [/^Tebrikler! Maçtaki performansınla XP kazanarak (\d+)\. seviyeye yükseldin\.$/, "Félicitations ! Ta performance en match t'a rapporté de l'XP et t'a fait passer au niveau $1."],
-  [/^🎯 İsabet: (\d+)\/8 \(oran %(.+?)\)$/, "🎯 Bons résultats : $1/8 (taux $2%)"],
-  [/^🎯 İsabet: (\d+)\/(\d+)$/, "🎯 Bons résultats : $1/$2"],
+  
+  
   [/^💰 Ödül: (.+)$/, "💰 Récompense : $1"],
   [/^💎 (.+?) elmas hesabına yansıdı\.$/, "💎 $1 diamants ont été crédités sur ton compte."],
   [/^(.+?): (.+?) 💎 ödülün hesabına eklendi$/, "$1 : récompense de $2 💎 créditée sur ton compte"],
@@ -5265,7 +5265,7 @@ window.I18N_PATTERNS.fr.push(
     return "L'élection présidentielle de la saison " + m[1] + ' de la Fédération de football ' + de(_icF(m[2])) + ' est terminée.';
   }],
   [/^• Aldığın oy: (\d+)\/(\d+)$/, "• Votes reçus : $1/$2"],
-  [/^📊 Senin oyun: (\d+)\/(\d+)$/, "📊 Tes votes : $1/$2"],
+  
   [/^(🏛️ )?Yeni başkan: (.+)$/, m => (m[1] || '') + 'Nouveau président : ' + m[2]],
   [/^Toplam oy: (\d+)$/, "Total des votes : $1"],
   [/^Tebrikler! (.+?) Milli Takım kadrosuna alındınız\. Forma numaranız (.+?), kadrodaki rolünüz: (İlk 11|Yedek kadro)\. Bu davet zorunludur — milli takım maçlarında oynamakla yükümlüsünüz\. (.+?) formasını gururla taşıyın!(.*)$/, m => {
@@ -5288,7 +5288,7 @@ window.I18N_PATTERNS.fr.push(
   [/^• Sezonluk Maaş: (.+?) \(4 taksit, gün 10\/20\/30\/40\)$/, "• Salaire de la saison : $1 (4 versements, jours 10/20/30/40)"],
   [/^↳ Her taksit: (.+)$/, "↳ Chaque versement : $1"],
   [/^• İmza Parası: (.+?) \(oyuncu elmas cüzdanına\)$/, "• Prime de signature : $1 (vers le portefeuille de diamants du joueur)"],
-  [/^📊 Havuz: (.+)$/, "📊 Cagnotte : $1"],
+  
   [/^• Güncel piyasa değerin: (.+?) üzeri$/, "• Valeur marchande actuelle : plus de $1"],
   [/^Haftalık (.+?) yarışını (\d+)\. sırada tamamladın\.(.*)$/, m => {
     var ord = function (x) { var n = Number(x); return n + (n === 1 ? 're' : 'e'); };
@@ -5399,9 +5399,9 @@ window.I18N_PATTERNS.fr.push(
   [/^Kaptan (.+?) sözleşme yenileme talebini REDDETTİ\.$/, "Le capitaine $1 a REFUSÉ ta demande de renouvellement de contrat."],
   [/^(.+?) haftası (.+?) yarışını #(\d+)\. sırada tamamladın\.$/, m => 'Tu as terminé ' + (m[3] === '1' ? '1er' : m[3] + 'e') + ' de la course « ' + _icF(m[2]) + ' » de la semaine du ' + _icF(m[1]) + '.'],
   [/^• Ödül: (.+)$/, "• Récompense : $1"],
-  [/^• Tutan ayak: (\d+)\/(\d+)$/, "• Sélections justes : $1/$2"],
-  [/^• Toplam oran: (.+)$/, "• Cote totale : $1"],
-  [/^• Kazanç: (.+)$/, "• Gains : $1"],
+  
+  
+  
   [/^Bu sezon (Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) (.+?) turunda (.+?) ile eşleştin\.$/, m => "Cette saison, le tirage t'oppose à " + m[3] + ' — ' + _icF(m[1]) + ', ' + _icF(m[2]) + '.'],
   [/^(Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) grup aşamasında (.+?) Grubu'na düştün\. Gruptaki rakiplerin aşağıda\.$/, m => 'Phase de groupes (' + _icF(m[1]) + ') : tu es dans le groupe ' + m[2] + '. Tes adversaires sont ci-dessous.'],
   [/^(.+?) (Championship League|Elite League|Convergence League|EURO Nations Cup|Turnuva) finaline yükseldi!$/, m => m[1] + ' se qualifie pour la finale — ' + _icF(m[2]) + ' !'],
@@ -5462,11 +5462,11 @@ window.I18N_PATTERNS.fr.push(
 
 Object.assign(window.I18N.fr, {
   "Son 3 gün": "3 derniers jours",
-  "Net sonuç": "Résultat net",
-  "▲ KÂRDA": "▲ EN GAIN",
-  "▼ ZARARDA": "▼ EN PERTE",
+  
+  
+  
   "devam ediyor": "en cours",
-  "Kazanma oranı": "Taux de réussite",
+  
   
 });
 
@@ -5751,7 +5751,7 @@ Object.assign(window.I18N.fr, {
   "Galibiyet primi": "Prime de victoire",
   "seyirci": "spectateurs",
   "Prim": "Prime",
-  "Tutan": "Réussis",
+  
   "Ürün": "Article",
   "Yarış": "Course",
   "Sonraki ödeme": "Prochain paiement",
@@ -6803,7 +6803,7 @@ Object.assign(window.I18N.fr, {
   'Düello ücreti seviyenle birlikte artar.': 'Les frais de duel augmentent avec ton niveau.',
   'Çevrim içi bir oyuncuya meydan oku: sırayla şut çek, kalede kal. Kazandıkça haftalık **Penaltı Ustası** yarışında yüksel.': 'Défie un joueur en ligne : tirez et gardez les buts à tour de rôle. Chaque victoire te fait monter dans la course hebdo **Maître du penalty**.',
   '3. Penaltı Düellosu': '3. Duel de penalties',
-  'Penaltı düellosu iki oyuncu arasında oynanan, beceri ve tahmin temalı bir mini oyundur. Katılım ücreti yalnızca oyun içi sanal para (€) ile ödenir ve oyuna gider; düellodan para ödülü kazanılmaz. Haftalık Penaltı Ustası sıralamasında yalnızca oyun içi 💎 ödülü verilir. Gerçek para ile oynanmaz ve gerçek para karşılığı yoktur.': 'Le duel de penalties est un mini-jeu d’adresse et de pronostic entre deux joueurs. Les frais de participation se paient uniquement en monnaie virtuelle du jeu (€) et reviennent au jeu ; un duel ne fait gagner aucun prix en argent. Le classement hebdomadaire Maître du penalty ne rapporte que des 💎 du jeu. Il ne se joue pas avec de l’argent réel et n’a aucune valeur réelle.',
+  
   '9. Üçüncü taraf içerikler': '9. Contenus tiers',
   'Penaltı düellosundaki kale modeli, romullus tarafından hazırlanan “Football Goal” modelinden (Sketchfab) uyarlanmıştır ve CC BY-SA 4.0 lisansıyla kullanılır; değiştirilmiş hâli de aynı lisansa tabidir.': 'Le modèle de but du duel de penalties est adapté de « Football Goal » de romullus (Sketchfab) et utilisé sous licence CC BY-SA 4.0 ; la version modifiée est partagée sous la même licence.',
   'Kaleci modeli: “Football player” (Sketchfab, Standart lisans). 3B görüntüleme: three.js (MIT lisansı).': 'Modèle de gardien : « Football player » (Sketchfab, licence standard). Rendu 3D : three.js (licence MIT).',
