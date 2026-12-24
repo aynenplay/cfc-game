@@ -2160,7 +2160,7 @@ input::placeholder,textarea::placeholder{ color:#9b998f; }
 .bh-gb{ display:flex; align-items:center; gap:8px; padding:8px 11px; font-family:var(--disp); font-size:11.5px; font-weight:800; letter-spacing:.3px; color:var(--c); background:color-mix(in srgb,var(--c) 8%,#fff); border-bottom:1px solid var(--line); }
 .bh-gb svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .bh-gb b{ margin-left:auto; font-weight:900; }
-.bh-r{ display:grid; grid-template-columns:38px minmax(0,1fr) 40px 78px; align-items:center; gap:11px; padding:9px 11px; cursor:pointer; }
+.bh-r{ display:grid; grid-template-columns:38px minmax(0,1fr) auto 40px 78px; align-items:center; gap:11px; padding:9px 11px; cursor:pointer; }
 .bh-r+.bh-r{ border-top:1px solid var(--line); }
 .bh-r:hover{ background:rgba(31,30,29,.035); }
 .bh-av{ width:38px; height:38px; border-radius:10px; position:relative; display:flex; align-items:center; justify-content:center; font-family:var(--disp); font-weight:900; font-size:16px; color:var(--gold); background:#fff; border:1px solid var(--line); }
@@ -2177,13 +2177,17 @@ input::placeholder,textarea::placeholder{ color:#9b998f; }
 .bh-gb b{ white-space:nowrap; } .bh-gb span:empty{ display:none; }
 .bh-dr{ display:inline-block; margin-right:7px; padding:2px 6px; border-radius:5px; font-size:9.5px; font-weight:800; letter-spacing:.3px; color:var(--dim); background:rgba(31,30,29,.07); vertical-align:1px; }
 .bh-dr.ak{ color:#0b8a4a; background:rgba(11,138,74,.12); }
+.bh-dr.sa{ color:#9a6a00; background:rgba(224,164,0,.18); }
+.bh-sa{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap; } .bh-sa .bh-dr{ margin:0; }
+.bh-sa b{ font-family:var(--disp); font-size:13.5px; font-weight:800; }
+.bh-sa:empty{ display:none; } .bh-sa:empty+.bh-ov{ grid-column:4; }
 .bh-r.cik .bh-av, .bh-r.cik .bh-ad, .bh-r.cik .bh-ov{ opacity:.45; }
 @media (max-width:480px){ .bh-r.ben .bh-ad small{ display:inline; } }
 .bh-r.ben{ cursor:default; background:rgba(31,30,29,.025); }
 .bh-bos{ padding:11px; border:1px dashed var(--line); border-radius:12px; text-align:center; color:var(--dim); font-size:12.5px; }
 .bh-gos{ height:38px; border-radius:10px; border:1px solid rgba(124,77,255,.35); background:rgba(124,77,255,.06); color:#6a3de8; font-size:13px; font-weight:800; }
 @media (max-width:1179px){ .u-card.open .u-body{ max-height:3200px; } }
-@media (max-width:480px){ .bh-r{ grid-template-columns:36px minmax(0,1fr) 30px 66px; gap:9px; } .bh-ad small{ display:none; } }
+@media (max-width:480px){ .bh-r{ grid-template-columns:36px minmax(0,1fr) 30px 66px; gap:9px; } .bh-ad small{ display:none; } .bh-sa{ grid-column:2/-1; grid-row:2; flex-direction:row; align-items:center; gap:8px; margin-top:-4px; } .bh-sa:empty+.bh-ov{ grid-column:auto; } }
 </style>
 </head>
 <body>
@@ -2393,9 +2397,15 @@ async function apiTum(p, durdur) {
     const rows = (r && r.rows) || [];
     if (!rows.length) break;
     out.push(...rows); off += rows.length;
-    if (durdur && durdur(rows)) break;
+    if (rows.length < 1000 || (durdur && durdur(rows))) break;   // 1274 — eksik gelen sayfa son sayfadır
   }
   return { rows: out };
+}
+// 1274 — yalnız verilen kimliklerin adı / takımı / uyruğu (bütün oyuncular indirilmez)
+const _KIMLIK = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+async function adGetir(ids){
+  const L = [...new Set(ids.map(x => (String(x || '').match(_KIMLIK) || [''])[0].toLowerCase()).filter(Boolean))];
+  return L.length ? ((await fbRpc('admin_adlar', { p_uids:L })) || {}) : {};
 }
 // Gerçek kullanıcılar user_id sırasında önce gelir (botlarda user_id boş, sona düşer): bota gelince durulur
 const _gercekBitti = rows => rows.some(x => !x.user_id);
@@ -2457,8 +2467,10 @@ function openDash(){
     // Ödeme kartı kayıt sayısı değil, seçili dönemin CİROSUNU gösterir
     if (d.t === 'payments') {
       try{
-        await _odVeriCek();
-        const kayit   = _odSuzulmus();
+        const ayBas   = _odGunMs(uIstGun().slice(0, 8) + '01');   // 1274 — yalnız bu ayın satışları, gereken sütunlar
+        const buAy    = (await apiTum({ table:'payments', orderBy:'created_at', orderDir:'desc', sayim:'yok', cols:'provider,status,sandbox,dia,tl,created_at' },
+                                      rows => rows.some(x => _odMs(x.created_at) < ayBas))).rows.filter(_odMagaza);
+        const kayit   = _odSuzulmus(buAy);
         const gecerli = kayit.filter(x => x.status !== 'refunded');
         const ciro    = gecerli.reduce((t,x)=>t+_odTl(x),0);
         const elmas   = gecerli.reduce((t,x)=>t+(Number(x.dia)||0),0);
@@ -2469,7 +2481,7 @@ function openDash(){
           const lbl = el.parentElement && el.parentElement.querySelector('.lbl');
           // 985 — satılan elmas sağ üstte · tutarın altında grafik etiketi (bu ayın günlük ortalaması) ve ortalamadan fark
           if (lbl) { lbl.textContent = ''; lbl.style.display = 'none'; }   // 985 — etiket yazısı yok
-          const kart = el.parentElement, ao = _odAyOrt();
+          const kart = el.parentElement, ao = _odAyOrt(null, buAy);
           let ic = kart.querySelector('.oz-ic');
           if (!ic) {
             ic = document.createElement('div'); ic.className = 'oz-ic';
@@ -2498,7 +2510,7 @@ function openDash(){
     }
     if (d.t === 'user_wallet') {   // 758 — engelli hesapların cüzdanı sayılmaz
       const el = $('num-user_wallet');
-      try { let n = null; try { const r = await fbRpc('admin_cuzdan_liste', { p_limit:1 }); n = r && r.engelsiz; } catch(e) {}   // 941t
+      try { let n = null; try { n = await fbRpc('admin_cuzdan_say', {}); } catch(e) {}   // 1274
             if (n == null) { const v = await walletVeri(false); n = v.rows.filter(x => !uBanInfo(v.prof[x.user_id])).length; }
             if (el) el.textContent = Number(n).toLocaleString('tr'); }
       catch(e){ if (el) el.textContent = '—'; }
@@ -2506,7 +2518,7 @@ function openDash(){
     }
     if (d.t === 'profiles') {      // 758 — engelli hesaplar sayılmaz (oyundaki oyuncu sayısıyla aynı)
       const el = $('num-profiles');
-      try { const r = await api('list', { table:'admin_aktiflik', limit:1, sayim:'yok' }); if (el) el.textContent = (Number(((r.rows || [])[0] || {}).toplam) || 0).toLocaleString('tr'); }
+      try { await CV_ILK; if (el) el.textContent = (Number(CV_VERI.ozet.toplam) || 0).toLocaleString('tr'); }   // 1274 — Ziyaret & Aktiflik'in okuduğu sayı
       catch(e){ if (el) el.textContent = '—'; }
       return;
     }
@@ -3073,22 +3085,19 @@ const OD_KAYNAK = [ ['google_play','Google Play'], ['apple','App Store'] ];   //
 function _odKaynakAd(k){ const x = OD_KAYNAK.find(a => a[0] === k); return x ? x[1] : (k || '—'); }
 function _odTl(x){ return (x.tl != null) ? Number(x.tl) || 0 : 0; }
 
+const _odMagaza = x => x.provider === 'google_play' || x.provider === 'apple';   // 941f — yalnız mağaza ödemeleri
 async function _odVeriCek(){
-  const [pay, pl] = await Promise.all([
-    apiTum({ table:'payments', orderBy:'created_at', orderDir:'desc' }),
-    apiTum({ table:'players', orderBy:'user_id', orderDir:'asc', cols:'user_id,name,team_name,nationality', sayim:'yok' }, _gercekBitti).catch(()=>({rows:[]}))
-  ]);
-  OD_LISTE = (pay.rows || []).filter(x => x.provider === 'google_play' || x.provider === 'apple');   // 941f — yalnız mağaza ödemeleri
-  OD_ISIM = {};
-  (pl.rows||[]).forEach(x => {
-    if (x && x.user_id) OD_ISIM[x.user_id] = { ad: x.name || '(isimsiz)', takim: x.team_name || '', uy: String(x.nationality || '').toUpperCase() };   // 1260 — uyruk
-  });
+  const pay = await apiTum({ table:'payments', orderBy:'created_at', orderDir:'desc', sayim:'yok' });
+  const liste = (pay.rows || []).filter(_odMagaza);
+  const ad = await adGetir(liste.map(x => x.user_id)).catch(() => ({}));   // 1274 — yalnız satın alanların adı
+  OD_LISTE = liste; OD_ISIM = {};
+  Object.keys(ad).forEach(u => { const x = ad[u]; OD_ISIM[u] = { ad: x.ad || '(isimsiz)', takim: x.tk || '', uy: String(x.cc || '').toUpperCase() }; });   // 1260 — uyruk
 }
 
-function _odSuzulmus(){
+function _odSuzulmus(L){
   let bas = _odBaslangic(OD_SECILI), bit = Infinity;
   if (OD_SECILI === 'ozel') { const [a, b] = _odOzel(); bas = _odGunMs(a); bit = _odGunMs(b) + 86400000; }   // 858
-  return OD_LISTE.filter(x => { const t = _odMs(x.created_at);
+  return (L || OD_LISTE).filter(x => { const t = _odMs(x.created_at);
     return t >= bas && t < bit && (OD_TEST || x.sandbox !== true); });
 }
 
@@ -3115,7 +3124,7 @@ const OD_AYAD = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağ
 function _odAyAd(ym){ return OD_AYAD[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4); }
 const OD_AYKIS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
 let OD_RYIL = null, OD_AYAC = false;   // ay seçicide görünen yıl · seçici açık mı
-const _odKayit = () => OD_LISTE.filter(x => x.status !== 'refunded' && (OD_TEST || x.sandbox !== true));
+const _odKayit = L => (L || OD_LISTE).filter(x => x.status !== 'refunded' && (OD_TEST || x.sandbox !== true));
 function _odVeriAylari(){   // verisi olan aylar + bu ay
   const v = new Set([uIstGun().slice(0, 7)]);
   _odKayit().forEach(x => v.add(uIstGun(_odMs(x.created_at)).slice(0, 7)));
@@ -3193,11 +3202,11 @@ const OD_KES_BAS = '<th>Google Kesintisi<span>KDV · Pay %15</span></th><th>App 
   + '<th>Mağaza Kesintisi<span>Toplam</span></th><th>Banka Kesintisi<span>Stopaj %15</span></th><th class="nk">Net Kâr</th><th>Kâr %</th>';
 
 // 985 — günlük ortalama ciro: ayın gösterilen günleri (bu ayda bugün dahil bugüne kadar) · RAPOR ve Özet aynı hesap
-function _odAyOrt(ym){
+function _odAyOrt(ym, L){
   const bugun = uIstGun(), bu = bugun.slice(0, 7); ym = ym || bu;
   const y = +ym.slice(0, 4), m = +ym.slice(5, 7), son = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const gun = ym === bu ? +bugun.slice(8, 10) - 1 : (ym < bu ? son : 0);   // 986 — yalnız biten günler (bugün sayılmaz)
-  let tl = 0; _odKayit().forEach(x => { const g = uIstGun(_odMs(x.created_at)); if (g.startsWith(ym) && g < bugun) tl += _odTl(x); });
+  let tl = 0; _odKayit(L).forEach(x => { const g = uIstGun(_odMs(x.created_at)); if (g.startsWith(ym) && g < bugun) tl += _odTl(x); });
   return { tl, gun, ort: gun ? tl / gun : 0 };
 }
 function odRaporCiz(){
@@ -3637,11 +3646,12 @@ function cvCiz(){
   };
 }
 
-let CV_TIK = null;
+let CV_TIK = null, CV_ILK = null;
 function cvBasla(){
   if (CV_TIK) { clearInterval(CV_TIK); CV_TIK = null; }
   cvCiz();
-  cvVeriCek().then(cvCiz).catch(()=>{
+  CV_ILK = cvVeriCek();
+  CV_ILK.then(cvCiz).catch(()=>{
     const alan = document.getElementById('cvArea');
     if (alan) alan.innerHTML = '<div class="cvbox"><div class="cvbos">Ziyaret özeti okunamadı.</div></div>';
   });
@@ -4176,7 +4186,7 @@ async function loadRows() {
       try { tepki = (await apiTum({ table:'social_likes', cols:'post_id,reaction', sayim:'yok' })).rows || []; } catch(e) {}
       renderSosyal(d.rows||[], d.count||0, tepki);
     }
-    else if (STRIP[CUR]) { await _sKulYukle(); renderStrip(d.rows||[], d.count||0); }   // 941p — adlar
+    else if (STRIP[CUR]) { await _sKulYukle(d.rows||[]); renderStrip(d.rows||[], d.count||0); }   // 941p — adlar
     else renderGrid(d.rows||[], d.count||0);
   } catch(e) { $('main').innerHTML = `<div class="msg err">${e.message}</div>`; }
 }
@@ -4242,16 +4252,12 @@ function renderGrid(rows, count) {
    ═══════════════════════════════════════════════════════════════ */
 const _sEsc = (v) => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const _sKisa = (v,n) => { const t=String(v==null?'':v); return t.length>n ? t.slice(0,n-1)+'…' : t; };
-// 941p — kullanıcı kimliği → oyuncu adı (yoksa kısa kimlik); gerçek oyuncular bir kez okunur
-let _SK_AD = null, _SK_YUK = null;
-const _sKul = v => { if (!v) return ''; const o = _SK_AD && _SK_AD[v]; return o ? o : _sKisa(v, 10); };
-function _sKulYukle(){
-  if (_SK_AD) return Promise.resolve(_SK_AD);
-  if (typeof FB_OYUNCU !== 'undefined' && FB_OYUNCU) { _SK_AD = {}; Object.values(FB_OYUNCU).forEach(x => { if (x && x.user_id) _SK_AD[x.user_id] = x.name || ''; }); return Promise.resolve(_SK_AD); }
-  if (!_SK_YUK) _SK_YUK = apiTum({ table:'players', orderBy:'user_id', orderDir:'asc', cols:'user_id,name', sayim:'yok' }, _gercekBitti)
-    .then(r => { _SK_AD = {}; (r.rows || []).forEach(x => { if (x.user_id) _SK_AD[x.user_id] = x.name || ''; }); return _SK_AD; })
-    .catch(() => { _SK_AD = {}; return _SK_AD; }).finally(() => { _SK_YUK = null; });
-  return _SK_YUK;
+// 941p — kullanıcı kimliği → oyuncu adı (yoksa kısa kimlik) · 1274 — yalnız ekrandaki satırların adları okunur
+const _SK_AD = {}, _SK_KOL = ['user_id','author_id','follower_id','following_id','seller_user_id','a_uid','b_uid'];
+const _sKul = v => v ? (_SK_AD[v] || _sKisa(v, 10)) : '';
+async function _sKulYukle(rows){
+  const L = rows.flatMap(r => _SK_KOL.map(k => r[k])).filter(v => v && !(v in _SK_AD));
+  try { const d = await adGetir(L); L.forEach(v => { _SK_AD[v] = (d[v] || {}).ad || ''; }); } catch(e) {}
 }
 const _sTarih = (v) => { if(!v) return ''; try{ const d=new Date(v);
   return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' '
@@ -4627,7 +4633,7 @@ async function delRow(row) {
 let USTATE={ offset:0, limit:20, search:'', searchCol:'', sekme:'liste' };
 // Oyundaki 32 ülke (federasyon ülkeleri)
 const OYUN_CC=new Set(['AL','AT','AZ','BE','BG','CH','CZ','DE','DK','EN','ES','FI','FR','GR','HR','HU','IE','IL','IT','KZ','NL','NO','PL','PT','RO','RS','RU','SC','SE','SK','TR','UA']);
-let UDATA={ all:[], rows:[], count:0, plMap:{}, pMap:{}, wMap:{}, pLoaded:false, tum:false, uyruk:null };
+let UDATA={ rows:[], count:0, plMap:{}, pMap:{}, wMap:{}, pLoaded:false, kaptan:null, engel:null, uyruk:null };
 const uEsc = v => (v==null?'':String(v)).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uUid = p => p.user_id || p.id;
 const uEposta = e => (e && !/@oyuncu\.citysoccer\.club$/i.test(e)) ? e : '';   // 803 — kullanıcı adıyla açılan hesabın gizli adresi
@@ -4638,7 +4644,7 @@ function uTextCols(){
 }
 let U_GERI=null;   // 1212 — Kullanıcılar'a başka sayfadan gelindiyse Geri oraya döner
 async function openUsers(){
-  U_GERI=null; CUR='__users__'; USTATE={ offset:0, limit:20, search:'', searchCol:'', sekme:'liste' }; UDATA.pLoaded=false; UDATA.sozlesme=null; UDATA.silinen=null; AK_SEC=null; AK_OFS=0;
+  U_GERI=null; CUR='__users__'; USTATE={ offset:0, limit:20, search:'', searchCol:'', sekme:'liste' }; UDATA.pLoaded=false; UDATA.silinen=null; AK_SEC=null; AK_OFS=0;
   $('dashBtn').classList.remove('active');
   $('nav').querySelectorAll('.sub').forEach(b=>b.classList.toggle('active', b.dataset.t==='__users__'));
   const act=$('nav').querySelector('.sub.active'); if(act) act.closest('.cat').classList.add('open');
@@ -4652,7 +4658,7 @@ async function loadUsers(){
   if(!$('uList')) $('main').innerHTML='<div class="msg">Yükleniyor…</div>';
   const istek=++_uIstek;
   try{
-    if(!UDATA.pLoaded){ UDATA.tum=false; UDATA.uyruk=null; UDATA.gun=null; UDATA.pLoaded=true; }
+    if(!UDATA.pLoaded){ UDATA.kaptan=null; UDATA.engel=null; UDATA.uyruk=null; UDATA.gun=null; UDATA.pLoaded=true; }
     const q=(USTATE.search||'').trim();
     const [r,uy]=await Promise.all([
       api('list', Object.assign({ table:'admin_kullanici', orderBy:'created_at', orderDir:'desc', limit:USTATE.limit, offset:USTATE.offset }, q.length>=2?{ search:q, searchCol:'ara' }:{})),
@@ -4670,19 +4676,13 @@ async function loadUsers(){
     if($('uList') && $('uSval')) uPaintList(); else renderUsers();
   }catch(e){ if(istek===_uIstek) $('main').innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; }
 }
-// Kaptanlar / Aktiflik / Engelliler: bütün kullanıcılar ve oyuncu kayıtları (yalnız bu sekmeler açılınca)
-let _uTumYuk=null;
-function uTumYukle(){
-  if(_uTumYuk) return _uTumYuk;
-  _uTumYuk=Promise.all([
-    apiTum({ table:'profiles', orderBy:'id', orderDir:'asc' }),
-    apiTum({ table:'players', orderBy:'user_id', orderDir:'asc' }, _gercekBitti).catch(()=>({rows:[]}))
-  ]).then(([pf,pl])=>{
-    UDATA.all=pf.rows||[];
-    (pl.rows||[]).forEach(x=>{ if(x.user_id!=null) UDATA.plMap[x.user_id]=x; });
-    UDATA.tum=true;
-  }).finally(()=>{ _uTumYuk=null; });
-  return _uTumYuk;
+// 1274 — Kaptanlar / Aktiflik / Engellenenler: sunucuda süzülür ve sayılır, yalnız gösterilecek satırlar gelir
+async function uSekmeCek(tur, sec, ofs){
+  const d=await fbRpc('admin_kullanici_sekme',{ p_tur:tur, p_sec:sec||null, p_ofs:ofs||0 })||{};
+  const simdi=Date.now();
+  d.rows=(d.rows||[]).map(r=>{ const pl=r.pl||null, ms=pl?_akMs(pl.son_aktif):0;
+    return { pf:r.pf, pl, id:r.pf.id, ms, once:!!r.once, soz:r.soz||null, oyunda:!!(pl&&pl.last_seen&&simdi-_akMs(pl.last_seen)<=5*60000), gun:ms?(simdi-ms)/_AK_GUN:Infinity }; });
+  return d;
 }
 function uPlayerBits(pl, up){
   if(!pl && !up) return null;
@@ -4849,6 +4849,7 @@ function bhSatir(r, t){   // 1271 — t: telefondaki kayıt { aktif, son }
   return `<div class="bh-r${t&&!t.aktif?' cik':''}${r.ben?' ben':''}"${r.ben?'':` data-kul="${uEsc(r.kul||r.ad||'')}"`}><div class="bh-av">${av?`<img src="${av}" alt="">`:uEsc((String(r.ad||'?').trim()[0]||'?').toUpperCase())}${r.cc?`<i>${ccFlag(r.cc)}</i>`:''}</div>`
     + `<div style="min-width:0"><div class="bh-ad">${uEsc(r.ad||'(isimsiz)')}${r.ben?'<small>Bu oyuncu</small>':r.kul?`<small>@${uEsc(r.kul)}</small>`:''}</div>`
     + `<div class="bh-alt">${t?`<span class="bh-dr${t.aktif?' ak':''}">${t.aktif?'AKTİF':'ÇIKARILDI'}</span>`:''}${ban?'<span class="bh-ban">ENGELLİ</span>':''}${r.tk?takimLogo(r.tcc,r.tk)+uEsc(r.tk)+(r.rol&&r.rol!=='member'?' · '+uEsc(ROLE_TR[r.rol]||r.rol):''):'Takımsız'}${!t&&r.via?` · <em>${uEsc(r.via)} üzerinden</em>`:''}</div></div>`
+    + (r.odm?`<div class="bh-sa">${Number(r.odm.n)?`<span class="bh-dr sa">${Number(r.odm.n)} SATIN ALMA</span><b>${_odPara(r.odm.tl)}</b>`:'<span class="bh-dr">SATIN ALMA YOK</span>'}</div>`:'<div class="bh-sa"></div>')   // 1274 — Google Play / App Store (iade ve deneme sayılmaz)
     + `<div class="bh-ov">${r.ovr!=null?uEsc(r.ovr):'–'}</div><div class="bh-son">${bhSon(t?t.son:r.son)}</div></div>`;
 }
 function bhIc(uid){
@@ -5006,11 +5007,6 @@ function uSekme(t){
   if(t==='uyruk') uDonYenile(); else if(t==='liste') uUyrukCiz();
   const ek=$('uEk'); ek.style.display=(t==='kaptan'||t==='aktif'||t==='silinen'||t==='engel'||t==='misafir')?'':'none';
   if(t==='misafir'){ uMisafirCiz(); return; }   // 960
-  if((t==='kaptan'||t==='aktif'||t==='engel') && !UDATA.tum){
-    ek.innerHTML='<div class="msg">Yükleniyor…</div>';
-    uTumYukle().then(()=>{ if(USTATE.sekme===t && CUR==='__users__') uSekme(t); }).catch(e=>{ if(USTATE.sekme===t) ek.innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; });
-    return;
-  }
   if(t==='kaptan') uKaptanCiz(); else if(t==='aktif') uAktifCiz(); else if(t==='silinen') uSilinenCiz(); else if(t==='engel') uEngelCiz();
 }
 
@@ -5137,27 +5133,6 @@ function huniCiz(){
    Sayaç 639'da başladı: o an bütün oyunculara aynı damga yazıldı → o damgayı taşıyanın gerçek son girişi o tarihten önce. */
 const _AK_GUN=86400000;
 function _akMs(t){ if(!t) return 0; const x=new Date(t).getTime(); return isNaN(x)?0:x; }
-function _akDamga(oyn){
-  const say={}; oyn.forEach(p=>{ if(p.son_aktif) say[p.son_aktif]=(say[p.son_aktif]||0)+1; });
-  let d=null, n=0; for(const k in say) if(say[k]>n){ n=say[k]; d=k; }
-  return n>=5?d:null;
-}
-function _akVeri(){
-  const oyn=Object.values(UDATA.plMap).filter(p=>p&&p.user_id&&p.is_bot!==true);
-  const damga=_akDamga(oyn), prof={};
-  UDATA.all.forEach(p=>{ prof[uUid(p)]=p; });
-  const simdi=Date.now();
-  const L=UDATA.all.map(pf=>{
-    const id=uUid(pf), pl=UDATA.plMap[id]||null;
-    const once=!!(pl&&damga&&pl.son_aktif===damga);
-    const ms=pl?_akMs(pl.son_aktif):0, kayit=_akMs(pf.created_at);
-    const oyunda=!!(pl&&pl.last_seen&&simdi-_akMs(pl.last_seen)<=5*60000);
-    // 718 — oyuncu kaydı olmayan yeni üye de 1 gün dolmadan 'hiç dönmedi' sayılmaz
-    const donmedi=(!pl && (!kayit || simdi-kayit>_AK_GUN)) || (!!pl && !once && kayit && simdi-kayit>_AK_GUN && ms-kayit<_AK_GUN);
-    return { pf, pl, id, ms, once, oyunda, donmedi, gun:ms?(simdi-ms)/_AK_GUN:Infinity };
-  });
-  return { L, damga, prof };
-}
 function _akRenk(gun){ return gun<=7?'u-yes':gun<=13?'u-sar':gun<=30?'u-tur':'u-kir'; }
 function _akSure(x){
   if(!x.ms) return { b:'—', s:'oyuncu yok', c:'u-gri' };
@@ -5196,48 +5171,50 @@ function _akOz(satirlar, top){
 // KAPTANLAR — takım kaptanı olan gerçek kullanıcılar (en uzun girmeyen üstte; 21 gün kuralı: 14. günden itibaren uyarı)
 async function uKaptanCiz(){
   const ek=$('uEk'); if(!ek) return;
-  if(!UDATA.sozlesme){
+  if(!UDATA.kaptan){
     ek.innerHTML='<div class="msg">Yükleniyor…</div>';
-    const r=await apiTum({ table:'takim_sozlesme', orderBy:'imzalandi', orderDir:'desc' }).catch(()=>({ rows:[] }));
-    UDATA.sozlesme=r.rows||[];
+    try{ UDATA.kaptan=(await uSekmeCek('kaptan')).rows; }
+    catch(e){ if(USTATE.sekme==='kaptan') ek.innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; return; }
     if(USTATE.sekme!=='kaptan') return;
   }
-  const { L }=_akVeri();
-  const K=L.filter(x=>x.pl&&x.pl.role==='captain'&&x.pl.team_name).sort((a,b)=>a.ms-b.ms);
+  const K=UDATA.kaptan;
   const kay={ sistem:'Sistemden', ilan:'İlandan', mevcut:'Önceden' };
-  const soz=x=>UDATA.sozlesme.find(z=>z.user_id===x.id&&z.takim===x.pl.team_name&&z.cc===x.pl.country_code);
   const a7=K.filter(x=>x.gun<=7).length, a13=K.filter(x=>x.gun>7&&x.gun<14).length, a14=K.length-a7-a13;
   ek.innerHTML=_akOz([['u-yes','Son 7 günde girdi',a7],['u-sar','8 – 13 gündür yok',a13],['u-kir','14+ gündür yok',a14]], K.length)
     + `<div class="ak-bas"><span><b>${K.length}</b> kaptan</span></div>`
-    + `<div class="u-list">${K.length?K.map(x=>{ const z=soz(x);
+    + `<div class="u-list">${K.length?K.map(x=>{ const z=x.soz;
         return _akSatir(x, z?`<span>Kaptan: ${uEsc(new Date(z.imzalandi).toLocaleDateString('tr'))} · ${uEsc(kay[z.kaynak]||z.kaynak)}</span>`:''); }).join('')
       :'<div class="msg">Kayıt yok.</div>'}</div>`;
   _akTikla(ek);
 }
 
 // AKTİFLİK — son giriş: "girdi" (son 24 saat / 1 hafta / 1 ay / 3 ay) ve "girmedi" (1 hafta / 1 ay / 3 ay / kayıttan sonra hiç)
+// 1274 — kurallar veritabanında (admin_kullanici_sekme): 3 gün = 3 gün ve daha eski (808) · Hiç dönmedi = kayıttan sonra 1 günden fazla girmemiş (718)
 const AK_SUZ=[
-  { k:'g1',  g:'gir',  ad:'24 saat', c:'u-yes', f:x=>!x.once&&x.gun<=1 },
-  { k:'g7',  g:'gir',  ad:'1 hafta', c:'u-yes', f:x=>!x.once&&x.gun<=7 },
-  { k:'g30', g:'gir',  ad:'1 ay',    c:'u-yes', f:x=>!x.once&&x.gun<=30 },
-  { k:'g90', g:'gir',  ad:'3 ay',    c:'u-yes', f:x=>!x.once&&x.gun<=90 },
-  { k:'y2',  g:'yok',  ad:'3 gün',   c:'u-sar', f:x=>x.ms&&x.gun>=3 },   // 718 — son girişi 3 gün ve daha eski (808)
-  { k:'y7',  g:'yok',  ad:'1 hafta', c:'u-sar', f:x=>x.ms&&x.gun>7 },
-  { k:'y30', g:'yok',  ad:'1 ay',    c:'u-tur', f:x=>x.ms&&x.gun>30 },
-  { k:'y90', g:'yok',  ad:'3 ay',    c:'u-kir', f:x=>x.ms&&x.gun>90 },
-  { k:'hic', g:'yok',  ad:'Hiç dönmedi', c:'u-gri', f:x=>x.donmedi },
+  { k:'g1',  g:'gir',  ad:'24 saat', c:'u-yes' },
+  { k:'g7',  g:'gir',  ad:'1 hafta', c:'u-yes' },
+  { k:'g30', g:'gir',  ad:'1 ay',    c:'u-yes' },
+  { k:'g90', g:'gir',  ad:'3 ay',    c:'u-yes' },
+  { k:'y2',  g:'yok',  ad:'3 gün',   c:'u-sar' },
+  { k:'y7',  g:'yok',  ad:'1 hafta', c:'u-sar' },
+  { k:'y30', g:'yok',  ad:'1 ay',    c:'u-tur' },
+  { k:'y90', g:'yok',  ad:'3 ay',    c:'u-kir' },
+  { k:'hic', g:'yok',  ad:'Hiç dönmedi', c:'u-gri' },
 ];
 const AK_SAYFA=50;
-let AK_SEC=null, AK_OFS=0;
-function uAktifCiz(){
+let AK_SEC=null, AK_OFS=0, _akIstek=0;
+async function uAktifCiz(){
   const ek=$('uEk'); if(!ek) return;
-  const { L }=_akVeri();
-  const cip=d=>`<button class="ak-cip ${d.c}${AK_SEC===d.k?' on':''}" data-k="${d.k}"><em>${L.filter(d.f).length}</em><span>${d.ad}</span></button>`;
-  const sec=AK_SUZ.find(d=>d.k===AK_SEC);
-  let M=sec?L.filter(sec.f):L.slice();
-  M.sort(sec&&sec.g==='yok'?((a,b)=>(a.ms||Infinity)-(b.ms||Infinity)):((a,b)=>b.ms-a.ms));
-  const top=M.length, sayfa=Math.max(1,Math.ceil(top/AK_SAYFA)), cur=Math.min(sayfa,Math.floor(AK_OFS/AK_SAYFA)+1);
-  const P=M.slice((cur-1)*AK_SAYFA, cur*AK_SAYFA);
+  const istek=++_akIstek;
+  if(!ek.querySelector('.ak-cips')) ek.innerHTML='<div class="msg">Yükleniyor…</div>'; else ek.style.opacity='.55';
+  let d;
+  try{ d=await uSekmeCek('aktif', AK_SEC, AK_OFS); }
+  catch(e){ if(istek===_akIstek && USTATE.sekme==='aktif') ek.innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; return; }
+  finally{ if(istek===_akIstek) ek.style.opacity=''; }
+  if(istek!==_akIstek || USTATE.sekme!=='aktif' || !ek.isConnected) return;
+  const say=d.say||{}, P=d.rows, top=Number(AK_SEC?say[AK_SEC]:say.top)||0;
+  const cip=d=>`<button class="ak-cip ${d.c}${AK_SEC===d.k?' on':''}" data-k="${d.k}"><em>${Number(say[d.k])||0}</em><span>${d.ad}</span></button>`;
+  const sayfa=Math.max(1,Math.ceil(top/AK_SAYFA)), cur=Math.min(sayfa,Math.floor(AK_OFS/AK_SAYFA)+1);
   ek.innerHTML=`<div class="ak-kart">
       <div class="ak-sat"><b>Girdi</b><div class="ak-cips" style="grid-template-columns:repeat(${AK_SUZ.filter(d=>d.g==='gir').length},1fr)">${AK_SUZ.filter(d=>d.g==='gir').map(cip).join('')}</div></div>
       <div class="ak-sat"><b>Girmedi</b><div class="ak-cips" style="grid-template-columns:repeat(${AK_SUZ.filter(d=>d.g==='yok').length},1fr)">${AK_SUZ.filter(d=>d.g==='yok').map(cip).join('')}</div></div>
@@ -5299,17 +5276,23 @@ async function uSilinenCiz(){
   ek.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>slAktifAc(b.dataset.sl));
 }
 // 718 — ENGELLENENLER: şu an engeli süren kullanıcılar (biten engel listede durmaz); bitişi en yakın olan üstte, süresizler en altta
-function uEngelCiz(){
+async function uEngelCiz(){
   const ek=$('uEk'); if(!ek) return;
-  const E=(UDATA.all||[]).map(p=>({ p, b:uBanInfo(p) })).filter(x=>x.b)
+  if(!UDATA.engel){
+    ek.innerHTML='<div class="msg">Yükleniyor…</div>';
+    try{ UDATA.engel=(await uSekmeCek('engel')).rows; }
+    catch(e){ if(USTATE.sekme==='engel') ek.innerHTML='<div class="msg err">'+uEsc(e.message)+'</div>'; return; }
+    if(USTATE.sekme!=='engel') return;
+  }
+  const E=UDATA.engel.map(x=>({ p:x.pf, pl:x.pl||{}, b:uBanInfo(x.pf) })).filter(x=>x.b)
     .sort((a,b)=>(a.b.perm-b.b.perm)||(a.b.until-b.b.until));
   const sures=E.filter(x=>x.b.perm).length;
   ek.innerHTML=_akOz([['u-kir','Süresiz',sures],['u-tur','Süreli',E.length-sures]], E.length)
     + `<div class="ak-bas"><span><b>${E.length}</b> engelli hesap</span></div>`
-    + `<div class="u-list">${E.length?E.map(({p,b})=>{
-        const id=uUid(p), pl=UDATA.plMap[id]||{}, c=uCountry(p), ad=p.name||p.username||'(isimsiz)', avS=pl.avatar_id?avSrc(pl.avatar_id):'';
+    + `<div class="u-list">${E.length?E.map(({p,pl,b})=>{
+        const id=uUid(p), c=uCountry(p), ad=p.name||p.username||'(isimsiz)', avS=pl.avatar_id?avSrc(pl.avatar_id):'';
         const takim=pl.team_name||'', rol=takim&&pl.role?` <span class="u-rolebadge">${uEsc(ROLE_TR[String(pl.role).toLowerCase()]||pl.role)}</span>`:'';
-        const pb=uPlayerBits(UDATA.plMap[id], UDATA.pMap[id]);
+        const pb=pl.user_id?uPlayerBits(pl, null):null;
         const oy=pb?[pb.ovr!=='–'?'OVR '+pb.ovr:'', pb.pos||'', pb.level!=='–'?'Seviye '+pb.level:''].filter(Boolean).join(' · '):'';
         const kalan=b.perm?'':Math.max(1,Math.ceil((b.until-Date.now())/_AK_GUN));
         return `<div class="ak-r sil">
@@ -5325,7 +5308,7 @@ function uEngelCiz(){
           </div>
         </div>`; }).join(''):'<div class="msg">Engelli hesap yok.</div>'}</div>`;
   ek.querySelectorAll('[data-eg]').forEach(bt=>bt.onclick=async()=>{
-    const p=(UDATA.all||[]).find(x=>String(uUid(x))===bt.dataset.eg); if(!p) return;
+    const p=(E.find(x=>String(uUid(x.p))===bt.dataset.eg)||{}).p; if(!p) return;
     await uUnban(p); if(USTATE.sekme==='engel') uEngelCiz();
   });
 }
@@ -9556,14 +9539,14 @@ async function openTraining() {
 /* ─────────────── GÖNDERİ DENETİMİ ─────────────── */
 async function openMedia() {
   _opAktif('__medya__'); _opYukleniyor('Gönderi Denetimi');
-  let gonderi = [], pl = [];
+  let gonderi = [], adByUid = {};
   try { gonderi = (await api('list',{ table:'social_posts', limit:200,
         orderBy:'created_at', orderDir:'desc' })).rows || []; } catch(e) {}
-  try { pl = (await apiTum({ table:'players', orderBy:'user_id', orderDir:'asc' }, _gercekBitti)).rows || []; } catch(e) {}
-  const adByUid = {}; pl.forEach(p => { if (p.user_id) adByUid[p.user_id] = p.name; });
+  const yaz = g => String(g.author_id || g.user_id || '').replace(/^user:/, '');
+  try { adByUid = await adGetir(gonderi.filter(g => !(g.post_data && g.post_data.authorName)).map(yaz)); } catch(e) {}   // 1274 — bütün oyuncular indirilmez
 
   const sat = gonderi.map(g => {
-    const yazar = (g.post_data && g.post_data.authorName) || adByUid[g.author_id || g.user_id] || String(g.author_id||g.user_id||'').replace(/^user:/, '');   // 1249
+    const yazar = (g.post_data && g.post_data.authorName) || (adByUid[yaz(g)] || {}).ad || yaz(g);   // 1249
     const zaman = g.created_at ? new Date(g.created_at).toLocaleString('tr') : '—';
     const metin = String(g.body || g.text || g.content || (g.post_data && g.post_data.content) || '').slice(0, 220);   // 1249
     return `<tr>
@@ -10066,7 +10049,7 @@ async function thKamp(id) {
 async function thOyuncuAc(id) {
   const h = TH.liste.find(x => x.id === id); if (!h) return;
   U_GERI = thAc; CUR = '__users__'; USTATE = { offset: 0, limit: 20, search: h.ad || '', searchCol: '', sekme: 'liste' };
-  UDATA.pLoaded = false; UDATA.sozlesme = null; UDATA.silinen = null; AK_SEC = null; AK_OFS = 0;
+  UDATA.pLoaded = false; UDATA.silinen = null; AK_SEC = null; AK_OFS = 0;
   $('dashBtn').classList.remove('active');
   $('nav').querySelectorAll('.sub').forEach(b => b.classList.toggle('active', b.dataset.t === '__users__'));
   const act = $('nav').querySelector('.sub.active'); if (act) act.closest('.cat').classList.add('open');
@@ -10613,7 +10596,7 @@ async function kmaYay(uid) {
 async function kmaKullaniciAc(uid) {
   const g = KMA.gec[uid], ad = (g && g.oyuncu && g.oyuncu.ad) || ((KMA.veri.rows || []).find(x => x.u === uid) || {}).ad || '';
   U_GERI = openKimlik; CUR = '__users__'; USTATE = { offset: 0, limit: 20, search: ad, searchCol: '', sekme: 'liste' };
-  UDATA.pLoaded = false; UDATA.sozlesme = null; UDATA.silinen = null; AK_SEC = null; AK_OFS = 0;
+  UDATA.pLoaded = false; UDATA.silinen = null; AK_SEC = null; AK_OFS = 0;
   $('dashBtn').classList.remove('active');
   $('nav').querySelectorAll('.sub').forEach(b => b.classList.toggle('active', b.dataset.t === '__users__'));
   document.body.classList.remove('navopen');
