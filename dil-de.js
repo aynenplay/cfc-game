@@ -2146,7 +2146,7 @@ Object.assign(window.I18N.de, {
 'Sadece kaptan yardımcı atayabilir':'Nur der Kapitän kann Vertreter ernennen',
 'Kaptan satışa çıkarılamaz.':'Der Kapitän kann nicht zum Verkauf angeboten werden.',
 'Kaptanlık devredilemedi, tekrar dene.':'Das Kapitänsamt konnte nicht übergeben werden, bitte erneut versuchen.',
-'Kendi ilanını satın alamazsın.':'Dein eigenes Angebot kannst du nicht kaufen.',
+'Bu ürün bağlı hesabına ait, satın alınamaz.':'Dieser Artikel gehört zu deinem verknüpften Konto und kann nicht gekauft werden.','Kendi ilanını satın alamazsın.':'Dein eigenes Angebot kannst du nicht kaufen.',
 'Kendine yardımcı atayamazsın.':'Dich selbst kannst du nicht zum Vertreter ernennen.',
 'Kendini satışa çıkaramazsın.':'Dich selbst kannst du nicht zum Verkauf anbieten.',
 'Sen artık bu takımın kaptanı değilsin':'Du bist nicht mehr der Kapitän dieses Teams',

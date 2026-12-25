@@ -3680,7 +3680,7 @@ Object.assign(window.I18N.ru, {
   "Sadece kaptan yardımcı atayabilir": "Только капитан может назначать вице-капитанов",
   "Kaptan satışa çıkarılamaz.": "Капитана нельзя выставить на продажу.",
   "Kaptanlık devredilemedi, tekrar dene.": "Не удалось передать капитанство, попробуй снова.",
-  "Kendi ilanını satın alamazsın.": "Нельзя купить своё собственное объявление.",
+  "Bu ürün bağlı hesabına ait, satın alınamaz.":"Этот предмет принадлежит твоему связанному аккаунту, его нельзя купить.","Kendi ilanını satın alamazsın.": "Нельзя купить своё собственное объявление.",
   "Kendine yardımcı atayamazsın.": "Нельзя назначить вице-капитаном самого себя.",
   "Kendini satışa çıkaramazsın.": "Нельзя выставить на продажу самого себя.",
   "Sen artık bu takımın kaptanı değilsin": "Ты больше не капитан этой команды",

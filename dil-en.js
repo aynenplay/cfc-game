@@ -3514,7 +3514,7 @@ Object.assign(window.I18N.en, {
   'Sadece kaptan yardımcı atayabilir':'Only the captain can appoint assistants',
   'Kaptan satışa çıkarılamaz.':'The captain cannot be listed for sale.',
   'Kaptanlık devredilemedi, tekrar dene.':'Could not hand over the captaincy, please try again.',
-  'Kendi ilanını satın alamazsın.':'You cannot buy your own listing.',
+  'Bu ürün bağlı hesabına ait, satın alınamaz.':'This item belongs to your linked account and cannot be bought.','Kendi ilanını satın alamazsın.':'You cannot buy your own listing.',
   'Kendine yardımcı atayamazsın.':'You cannot appoint yourself as an assistant.',
   'Kendini satışa çıkaramazsın.':'You cannot list yourself for sale.',
   'Sen artık bu takımın kaptanı değilsin':'You are no longer the captain of this team',

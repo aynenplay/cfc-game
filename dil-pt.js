@@ -3680,7 +3680,7 @@ Object.assign(window.I18N.pt, {
   "Sadece kaptan yardımcı atayabilir": "Só o capitão pode nomear vice-capitães",
   "Kaptan satışa çıkarılamaz.": "O capitão não pode ser colocado à venda.",
   "Kaptanlık devredilemedi, tekrar dene.": "Não foi possível passar a capitania, tente de novo.",
-  "Kendi ilanını satın alamazsın.": "Você não pode comprar seu próprio anúncio.",
+  "Bu ürün bağlı hesabına ait, satın alınamaz.":"Este item pertence à sua conta vinculada e não pode ser comprado.","Kendi ilanını satın alamazsın.": "Você não pode comprar seu próprio anúncio.",
   "Kendine yardımcı atayamazsın.": "Você não pode se nomear vice-capitão.",
   "Kendini satışa çıkaramazsın.": "Você não pode se colocar à venda.",
   "Sen artık bu takımın kaptanı değilsin": "Você não é mais o capitão deste time",
