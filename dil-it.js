@@ -7816,6 +7816,8 @@ Object.assign(window.I18N.it, {
   "Diziliş açıldı": "Modulo sbloccato",
   "Taş ekranın kenarındaysa taşa dokunup seç, sonra sahanın boş bir yerinden geri çek. Bir parmağını taşta tutup ikinci parmağınla da çekebilirsin.": "Se una pedina è vicina al bordo dello schermo, toccala per selezionarla e poi tira indietro da un punto vuoto del campo. Puoi anche tenere la pedina con un dito e tirare con un altro.",
   "Maç başlamadan dizilişini seçersin; rakibinin dizilişi maç başlayınca görünür. Klasik herkese açık, ötekilerin kilidi elmasla bir kez açılır ve hep açık kalır.": "Scegli il modulo prima della partita; quello dell'avversario si vede quando inizia. Il Classico è aperto a tutti, gli altri si sbloccano una volta con i diamanti e restano aperti.",
+  "Katkılar": "Contributi",
+  "Bağış yok": "Nessuna donazione",
   "Her oyuncunun 5 taşı var. Sıra sendeyken taşını parmağınla geri çek ve bırak: ne kadar çekersen o kadar sert gider. Topu rakip kaleye sok.": "Ogni giocatore ha 5 pedine. Al tuo turno tira indietro una pedina con il dito e lasciala: più tiri, più forte parte. Manda la palla nella porta avversaria.",
   "Her atış için süren. Süre dolarsa sıra rakibine geçer; üst üste 3 sırasını kaçıran maçı kaybeder.": "Il tuo tempo per ogni tiro. Se scade, il turno passa all'avversario; chi salta 3 turni di fila perde la partita.",
   "Bitiş şeklini davet ederken sen seçersin: ilk 3 golü atan kazanır.": "Il formato lo scegli tu quando inviti: vince chi segna per primo 3 gol.",

@@ -7846,6 +7846,8 @@ Object.assign(window.I18N.ru, {
   "Diziliş açıldı": "Расстановка открыта",
   "Taş ekranın kenarındaysa taşa dokunup seç, sonra sahanın boş bir yerinden geri çek. Bir parmağını taşta tutup ikinci parmağınla da çekebilirsin.": "Если фишка у края экрана, коснись её, чтобы выбрать, а затем оттяни назад с любого свободного места поля. Можно также держать фишку одним пальцем и тянуть другим.",
   "Maç başlamadan dizilişini seçersin; rakibinin dizilişi maç başlayınca görünür. Klasik herkese açık, ötekilerin kilidi elmasla bir kez açılır ve hep açık kalır.": "Расстановку ты выбираешь до матча, а расстановку соперника видно, когда матч начнётся. Классика открыта всем, остальные открываются один раз за алмазы и остаются доступными.",
+  "Katkılar": "Вклад",
+  "Bağış yok": "Пожертвований нет",
   "Her oyuncunun 5 taşı var. Sıra sendeyken taşını parmağınla geri çek ve bırak: ne kadar çekersen o kadar sert gider. Topu rakip kaleye sok.": "У каждого игрока 5 фишек. В свой ход оттяни фишку пальцем назад и отпусти: чем сильнее оттянешь, тем сильнее удар. Забей мяч в ворота соперника.",
   "Her atış için süren. Süre dolarsa sıra rakibine geçer; üst üste 3 sırasını kaçıran maçı kaybeder.": "Твоё время на каждый удар. Если оно истечёт, ход переходит к сопернику; кто пропустит 3 хода подряд, проигрывает матч.",
   "Bitiş şeklini davet ederken sen seçersin: ilk 3 golü atan kazanır.": "Формат выбираешь ты при приглашении: побеждает тот, кто первым забьёт 3 гола.",

@@ -8203,6 +8203,8 @@ Object.assign(window.I18N.en, {
   "Diziliş açıldı": "Formation unlocked",
   "Taş ekranın kenarındaysa taşa dokunup seç, sonra sahanın boş bir yerinden geri çek. Bir parmağını taşta tutup ikinci parmağınla da çekebilirsin.": "If a puck is near the edge of the screen, tap it to select it, then pull back from any empty spot on the pitch. You can also hold the puck with one finger and pull with another.",
   "Maç başlamadan dizilişini seçersin; rakibinin dizilişi maç başlayınca görünür. Klasik herkese açık, ötekilerin kilidi elmasla bir kez açılır ve hep açık kalır.": "You choose your formation before the match; your opponent's formation is revealed when the match starts. Classic is open to everyone; the others are unlocked once with diamonds and stay open.",
+  "Katkılar": "Contributions",
+  "Bağış yok": "No donations",
   "Her oyuncunun 5 taşı var. Sıra sendeyken taşını parmağınla geri çek ve bırak: ne kadar çekersen o kadar sert gider. Topu rakip kaleye sok.": "Each player has 5 pucks. On your turn, pull a puck back with your finger and let go: the further you pull, the harder it goes. Get the ball into the opponent's goal.",
   "Her atış için süren. Süre dolarsa sıra rakibine geçer; üst üste 3 sırasını kaçıran maçı kaybeder.": "Your time for each shot. If it runs out, the turn passes to your opponent; whoever misses 3 turns in a row loses the match.",
   "Bitiş şeklini davet ederken sen seçersin: ilk 3 golü atan kazanır.": "You choose the format when you invite: first to 3 goals wins.",

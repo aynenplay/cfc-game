@@ -7874,6 +7874,8 @@ Object.assign(window.I18N.fr, {
   "Diziliş açıldı": "Formation débloquée",
   "Taş ekranın kenarındaysa taşa dokunup seç, sonra sahanın boş bir yerinden geri çek. Bir parmağını taşta tutup ikinci parmağınla da çekebilirsin.": "Si un palet est près du bord de l'écran, touche-le pour le sélectionner, puis tire en arrière depuis un endroit vide du terrain. Tu peux aussi tenir le palet d'un doigt et tirer avec un autre.",
   "Maç başlamadan dizilişini seçersin; rakibinin dizilişi maç başlayınca görünür. Klasik herkese açık, ötekilerin kilidi elmasla bir kez açılır ve hep açık kalır.": "Tu choisis ta formation avant le match ; celle de l'adversaire apparaît au coup d'envoi. La Classique est ouverte à tous, les autres se débloquent une fois avec des diamants et restent ouvertes.",
+  "Katkılar": "Contributions",
+  "Bağış yok": "Aucun don",
   "Her oyuncunun 5 taşı var. Sıra sendeyken taşını parmağınla geri çek ve bırak: ne kadar çekersen o kadar sert gider. Topu rakip kaleye sok.": "Chaque joueur a 5 palets. À ton tour, tire un palet vers l'arrière avec le doigt et relâche : plus tu tires, plus il part fort. Envoie le ballon dans le but adverse.",
   "Her atış için süren. Süre dolarsa sıra rakibine geçer; üst üste 3 sırasını kaçıran maçı kaybeder.": "Ton temps pour chaque tir. S'il s'écoule, la main passe à ton adversaire ; celui qui manque 3 tours d'affilée perd le match.",
   "Bitiş şeklini davet ederken sen seçersin: ilk 3 golü atan kazanır.": "Tu choisis le format en invitant : le premier à 3 buts gagne.",
