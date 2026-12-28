@@ -49015,7 +49015,7 @@ const HATA = {
   kulup_siniri: 'Bir takımdan aynı dönemde en fazla 3 oyuncu alınabilir.', kasa_bekleyen: 'Bekleyen tekliflerinle birlikte kasandaki bakiye yetmiyor.',
   ayni_kisi: 'Bu takımla transfer ve kiralık yapılamaz.', oyuncu_teklife_kapali: 'Oyuncu şu an teklif almıyor.', oyuncu_aktif: 'Oyuncu oyuna girdi; ona teklif sun.',
   yenileme_erken: 'Sözleşme yalnız son yarım sezonda yenilenir.', tekrar_dene: 'Şu an yapılamıyor, biraz sonra tekrar dene.', alici_mevki_dolu: 'Alıcı takımda bu mevki dolu.',
-  kasa_yetersiz_imza: 'Takım kasasında imza ödemesi için yeterli euro yok.'   // 1064
+  kasa_yetersiz_imza: 'Kasada yeterli bakiye yok.'   // 1064
 };
 window.s54Hata = r => {
   const e = r && r.error; if (!e) return null;
@@ -49130,6 +49130,10 @@ const KIR_SURE = [1, 2];
 const kirYari = (n, kalan) => Math.max(1, Math.min(Number(n) >= 2 ? 2 : 1, kalan || 2));
 const sureHtmlK = (L, on, maks) => `<div class="sf-sure s${L.length}">${L.map(n => `<button type="button" class="${n === on ? 'on' : ''}"${maks != null && n > maks ? ' disabled' : ''} onclick="s54Sure(${n})"><b data-noi18n>${yari(n)}</b><span>Sezon</span></button>`).join('')}</div>`;
 const sozSatir = (e, et) => `<div class="sz-oz"><div><span>${et || 'Sözleşme'}</span><b class="y"><span data-noi18n>5</span> <span>sezon</span></b></div><div><span>Bitiş</span><b class="bt">${wHtml(e)}</b></div></div>`;
+const PAY_E = 2, PAY_D = 5, payE = x => Math.floor((Number(x) || 0) * PAY_E / 100), payD = x => Math.floor((Number(x) || 0) * PAY_D / 100);   // 1314 — oyuncuya imza ödemesi: euro %2 · elmas %5 (sunucuyla aynı)
+const payHtml = (eur, dia) => { const pe = payE(eur), pd = payD(dia);
+  return `<div class="sz-oz sz-pay"><div><span>Kasana geçer</span><b data-noi18n>${fyMetin((Number(eur) || 0) - pe, (Number(dia) || 0) - pd)}</b></div>`
+    + `<div class="oy"><span>Oyuncuya imza ödemesi</span><b data-noi18n>${fyMetin(pe, pd)}</b></div></div>`; };
 const fyKutu = (eur, dia) => `<div class="sf-imza">${inp('', 'Euro', true, eur, true)}${inp('', 'Elmas', false, dia, true)}</div>`;
 const fyMetin = (eur, dia) => eurS(eur) + (Number(dia) > 0 ? `<i class="ay">+</i>${DIA}${nk(dia)}` : '');   // eski sözleşmede elmas yoksa yalnız euro
 const bitis = (et, e) => `<div class="sf-bitis"><span>${et}</span> <b>${wEt(e)}</b> · <span data-noi18n>${wTr(e)}</span></div>`;
@@ -49225,9 +49229,9 @@ function cizSoz() {
   let g = kimHtml(o, '');
   if (!terfi) g += `<div class="sz-oz"><div><span>Mevcut bitiş</span><b class="k bt">${akt ? wHtml(c.endsW) : '<span>Sözleşmesiz</span>'}</b></div></div>`;
   g += sozSatir((!terfi && akt ? Number(c.endsW) : W()) + SOZ, terfi ? 'Sözleşme' : 'Yeni sözleşme') + maasHtml(S.maas);
-  const imzaUy = !terfi && ((akt && Number(c.endsW) - W() <= 1) || c.bitisDonem1108 != null), imzaE = imzaUy ? Math.floor((Number(S.deger) || 0) * 5 / 100) : 0;   // 1064
-  const imzaK = S.ay && S.ay.kasa, imzaYok = imzaE > 0 && !!imzaK && Number(imzaK.eur) < imzaE;
-  if (imzaUy) g += `<div class="sz-oz sz-pay"><div class="oy"><span>Oyuncuya imza ödemesi</span><b data-noi18n>${imzaE > 0 ? eurS(imzaE) : '—'}</b></div></div>`
+  const imzaUy = !terfi && ((akt && Number(c.endsW) - W() <= 1) || c.bitisDonem1108 != null), imzaE = imzaUy ? payE(S.deger) : 0;   // 1064 · 1314
+  const imzaK = S.ay && S.ay.kasa, imzaD = imzaE > 0 ? payD(diaOf(o)) : 0, imzaYok = imzaE > 0 && !!imzaK && (Number(imzaK.eur) < imzaE || Number(imzaK.dia) < imzaD);
+  if (imzaUy) g += `<div class="sz-oz sz-pay"><div class="oy"><span>Oyuncuya imza ödemesi</span><b data-noi18n>${imzaE > 0 ? fyMetin(imzaE, imzaD) : '—'}</b></div></div>`
     + (imzaYok ? '<div class="sf-not uyari kutu">Kasada yeterli bakiye yok.</div>' : '');
   if (terfi) g += `<div class="sz-kp"><div class="${dolu ? 'dolu' : ''}"><span>A takım</span><b data-noi18n>${K ? K.n + '/' + K.max : '—'}</b></div></div>`
     + (dolu ? '<div class="sf-not uyari kutu">Kadro dolu · önce A takımda yer aç</div>' : '<div class="sz-not">Oyuncu sözleşmeyi imzalarsa A takıma çıkar.</div>');
@@ -49377,7 +49381,7 @@ function cizIlanVer() {
   const o = S.o, kir = S.tip === 'kiraver', c = (o.user_team_data || {}).contract || {}, kalan = Math.max(1, Number(c.endsW) - W());
   const kr = S.ay && S.ay.kr, krDolu = kir && !!(kr && kr.n >= kr.max);
   let g = kimHtml(o, '') + `<div class="sz-oz"><div><span>Sözleşme</span><b class="bt">${wHtml(c.endsW)}</b></div></div>`;
-  if (!kir) g += `<div class="sf-et"><span>Bonservis</span><i>kasana girer</i></div>` + fyKutu(degerOf(o), diaOf(o))
+  if (!kir) g += `<div class="sf-et"><span>Bonservis</span><i>Sistem belirler</i></div>` + fyKutu(degerOf(o), diaOf(o)) + payHtml(degerOf(o), diaOf(o))
     + '<div class="sz-not">Teklifler oyuncuya gider. 7 günden uzun süredir oyuna girmiyorsa alıcı onu hemen takımına katar.</div>';
   else g += `<div class="sf-et"><span>Kiralama bedeli</span><i>kasana girer</i></div><div class="sz-oz kf">${KIR_SURE.filter(n => n <= kalan).map(n => `<div><span>${yariHtml(n)}</span><b data-noi18n>${fyMetin(kirEur(o, n), kirDia(o, n))}</b></div>`).join('')}</div>`
     + `<div class="sz-oz"><div><span>Maaşı</span><b>Kiralayan öder</b></div><div><span>Kiralık koltuk</span><b class="${krDolu ? 'k' : ''}" data-noi18n>${kr ? kr.n + '/' + kr.max : '—'}</b></div></div>`
@@ -49580,7 +49584,7 @@ window.s54InboxKart = function (msg) {
       + `<div><span>Süre</span><b>${yariHtml(td.halves)}</b></div><div><span>Dönüş</span><b class="bt">${wHtml(td.endsW)}</b></div><div><span>Maaşı</span><b><span>Kiralayan öder</span></b></div></div>`;
     if (!durum) h += '<div class="sz-not">Kabul edersen oyuncu hemen kiralanır, bedel kasana girer.</div>';
   } else if (kul) {   // 1308 — transfer teklifi oyuncunun kendisine gelir
-    h += `<div class="sz-oz"><div><span>Bonservis</span><b class="y" data-noi18n>${fyMetin(td.eur, td.dia)}</b></div><div><span>Ödenecek kulüp</span><b data-noi18n>${E(td.sellerTeam)}</b></div><div><span>Sözleşme</span><b><span data-noi18n>5</span> <span>sezon</span></b></div>`
+    h += `<div class="sz-oz"><div><span>Bonservis</span><b class="y" data-noi18n>${fyMetin(td.eur, td.dia)}</b></div><div><span>İmza ödemesi</span><b class="y" data-noi18n>${fyMetin(payE(td.eur), payD(td.dia))}</b></div><div><span>Ödenecek kulüp</span><b data-noi18n>${E(td.sellerTeam)}</b></div><div><span>Sözleşme</span><b><span data-noi18n>5</span> <span>sezon</span></b></div>`
       + `<div><span>Bitiş</span><b class="bt">${wHtml(td.endsW)}</b></div><div><span>Sezonluk maaş</span><b class="s" data-noi18n>${eurS(td.maas)}</b></div></div>`;
     if (!durum) h += sonucHtml(td.eur, td.dia);
   } else if (td.yer === 'rezerv') {
@@ -49588,7 +49592,7 @@ window.s54InboxKart = function (msg) {
     if (!durum) h += REZ_NOT;
   } else {
     h += `<div class="sz-oz"><div><span>Sözleşme</span><b><span data-noi18n>5</span> <span>sezon</span></b></div><div><span>Bitiş</span><b class="bt">${wHtml(td.endsW)}</b></div><div><span>Sezonluk maaş</span><b class="s" data-noi18n>${eurS(td.maas)}</b></div>`
-      + (td.yenile && Number(td.imzaEur) > 0 ? `<div><span>İmza ödemesi</span><b class="y" data-noi18n>${eurS(td.imzaEur)}</b></div>` : '') + '</div>';   // 1064
+      + (td.yenile && Number(td.imzaEur) > 0 ? `<div><span>İmza ödemesi</span><b class="y" data-noi18n>${fyMetin(td.imzaEur, td.imzaDia)}</b></div>` : '') + '</div>';   // 1064
     if (!durum) h += sonucHtml(td.bedel, td.bedelDia);
   }
   if (durum) h += durumHtml(durum, msg.kararVeren);
