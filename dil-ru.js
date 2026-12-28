@@ -9676,3 +9676,48 @@ Object.assign(window.I18N.ru, { "Her mevkiden en iyi 10": "Лучшие 10 на 
     [/^(.+?) adını (.+) olarak değiştirdi\.$/, "$1 сменил имя на $2."]
   );
 })();
+/* 1308 — yeni transfer ve sözleşme sistemi */
+(function () {
+  var S = window.I18N && window.I18N.ru; if (!S) return;
+  Object.assign(S, {"Teklif oyuncuya gider. Kabul ederse transfer hemen tamamlanır.":"Предложение уходит игроку. Если он согласится, трансфер состоится сразу.","Teklifler oyuncuya gider. 7 günden uzun süredir oyuna girmiyorsa alıcı onu hemen takımına katar.":"Предложения уходят игроку. Если он не заходил более 7 дней, покупатель сразу берёт его в команду.","Süreyi kiralayan takım seçer.":"Срок выбирает команда, которая берёт в аренду.","Bedel kasandan ödenir, oyuncu hemen takımına geçer.":"Сумма списывается из казны, игрок сразу переходит в твою команду.","Transfer günlerinde başka kulüplerin teklifi sana gelir. Kabul edersen kaptanın onayı gerekmez.":"В дни трансферов предложения других клубов приходят тебе. Если примешь, одобрение капитана не требуется.","Takımın seni yarım ya da 1 sezonluğuna kiralayabilir; onayın sorulmaz.":"Команда может отдать тебя в аренду на полсезона или 1 сезон; твоё согласие не требуется.","Satış listesindeyken 7 günden uzun süre oyuna girmezsen onayın sorulmadan satılabilirsin.":"Если ты на продаже и не заходишь более 7 дней, тебя могут продать без твоего согласия.","Kendi isteğinle ayrılırsan kalan sürenin tazminatını ödersin; sadakat puanın düşer.":"Если уйдёшь по своему желанию, заплатишь компенсацию за оставшийся срок; очки верности снизятся.","Tazminat, imza günündeki bonservisinin kalan sözleşmene düşen payıdır: euro ve elmas.":"Компенсация — это доля твоей трансферной суммы на день подписания за оставшийся срок контракта: евро и алмазы.","Sözleşme 5 sezondur; her yarım sezonda tazminat onda bir azalır. Başlamış yarım sezon tam sayılır.":"Контракт — на 5 сезонов; каждые полсезона компенсация уменьшается на одну десятую. Начатые полсезона считаются полностью.","Transfer günlerinde başka bir kulübün teklifini kabul edersen tazminat ödemezsin; bedeli yeni kulübün öder.":"Если в дни трансферов ты примешь предложение другого клуба, компенсацию платить не нужно; сумму платит новый клуб.","Sözleşmen bittiğinde tazminat ödemeden ayrılabilir ya da 5 sezon daha yenileyebilirsin.":"Когда контракт закончится, ты можешь уйти без компенсации или продлить его ещё на 5 сезонов.","Cüzdanında yeterli euro ve elmas yok.":"В кошельке недостаточно евро и алмазов.","Cüzdanında yeterli bakiye yok.":"В кошельке недостаточно средств.","Mevcut bitiş":"Текущее окончание","Yeni sözleşme":"Новый контракт","yenilenmezse serbest kalır":"без продления станет свободным","Son giriş":"Последний вход","Gönderildi":"Отправлено","Fiyat güncellendi, tekrar dokun.":"Цена обновлена, нажми ещё раз.","Oyuncu takımına katıldı":"Игрок перешёл в твою команду","Oyuncu bu dönem transfer oldu; aynı dönemde yeniden transfer olamaz.":"Игрок уже перешёл в этом окне и не может перейти ещё раз.","Bir takımdan aynı dönemde en fazla 3 oyuncu alınabilir.":"За одно окно из одной команды можно взять не более 3 игроков.","Bekleyen tekliflerinle birlikte kasandaki bakiye yetmiyor.":"С учётом ожидающих предложений средств в казне недостаточно.","Bu takımla transfer ve kiralık yapılamaz.":"С этой командой трансферы и аренда невозможны.","Oyuncu şu an teklif almıyor.":"Игрок сейчас не принимает предложения.","Oyuncu oyuna girdi; ona teklif sun.":"Игрок снова заходит в игру; сделай ему предложение.","Sözleşme yalnız son yarım sezonda yenilenir.":"Контракт продлевается только в последние полсезона.","Alıcı takımda bu mevki dolu.":"В команде-покупателе эта позиция заполнена.","Oyuncunun sözleşmesi sürüyor. Transfer ya da kiralık teklifi yap.":"У игрока действующий контракт. Сделай предложение о трансфере или аренде.","Sözleşmen sürüyor; bu teklif geçersiz.":"Твой контракт действует; это предложение недействительно.","Bu teklife karar verildi.":"По этому предложению решение уже принято.","Teklifi yapan takımın kasasında yeterli bakiye yok.":"В казне команды, сделавшей предложение, недостаточно средств.","Teklifi yapan takımın kadrosu dolu.":"Состав команды, сделавшей предложение, заполнен.","Kararı oyuncu verir.":"Решение принимает игрок."});
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.ru;
+  if (P) P.unshift(
+    [new RegExp("^(.+?), (.+?) A takımı için 5 sezonluk sözleşme teklif etti\\.$"), "$1 предлагает тебе контракт на 5 сезонов в основе «$2»."],
+    [new RegExp("^(.+?) seni kadrosuna katmak istiyor\\.$"), "«$1» хочет взять тебя в свой состав."],
+    [new RegExp("^Kabul edersen (.+?) takımındaki kiralığın biter\\.$"), "Если примешь, твоя аренда в «$1» закончится."],
+    [new RegExp("^(.+?) takımına transfer oldun\\.$"), "Ты перешёл в «$1»."],
+    [new RegExp("^(.+?), (.+?) için transfer teklifi yaptı\\.$"), "«$1» сделал трансферное предложение по игроку $2."],
+    [new RegExp("^(.+?), (.+?) için kiralık teklifi yaptı\\.$"), "«$1» предлагает взять в аренду игрока $2."],
+    [new RegExp("^(.+?), (.+?) için yaptığın kiralık teklifini reddetti\\.$"), "«$1» отклонил твоё предложение аренды игрока $2."],
+    [new RegExp("^(.+?) transfer teklifini reddetti\\.$"), "$1 отклонил трансферное предложение."],
+    [new RegExp("^(.+?) seni (.+?) takımına kiraladı\\.$"), "«$1» отдал тебя в аренду в «$2»."],
+    [new RegExp("^(.+?), (.+?) takımına kiralandı\\.$"), "$1 отдан в аренду в «$2»."],
+    [new RegExp("^(.+?), (.+?) takımına transfer oldu\\.$"), "$1 перешёл в «$2»."],
+    [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 принял предложение и вошёл в состав."],
+    [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 вошёл в состав на правах аренды."],
+    [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 принял предложение."],
+    [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 заплатил компенсацию и покинул команду."],
+    [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 заплатил компенсацию и покинул «$2» (аренда)."],
+    [new RegExp("^Kiralandı — (.+)$"), "Отдан в аренду — $1"],
+    [new RegExp("^Kiralandın — (.+)$"), "Ты в аренде — $1"],
+    [new RegExp("^Kiralık Bitti — (.+)$"), "Аренда завершена — $1"],
+    [new RegExp("^Kiralık Teklifi — (.+)$"), "Предложение аренды — $1"],
+    [new RegExp("^Transfer Teklifi — (.+)$"), "Трансферное предложение — $1"],
+    [new RegExp("^Transfer Oldu — (.+)$"), "Трансфер — $1"],
+    [new RegExp("^Transfer Oldun — (.+)$"), "Трансфер завершён — $1"],
+    [new RegExp("^Teklif Kabul Edildi — (.+)$"), "Предложение принято — $1"],
+    [new RegExp("^Sözleşme Yenileme — (.+)$"), "Продление контракта — $1"],
+    [new RegExp("^(.+) Tazminat Ödedi$"), "$1 заплатил компенсацию"],
+    [new RegExp("^• Kasana iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Возврат в казну: $1"],
+    [new RegExp("^• Kiralama bedeli: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Плата за аренду: $1"],
+    [new RegExp("^• Kiralayan takıma iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Возврат арендовавшей команде: $1"],
+    [new RegExp("^• Tazminat: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Компенсация: $1"],
+    [new RegExp("^• Sezonluk maaş: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Зарплата за сезон: $1"],
+    [new RegExp("^• Oyuncuya ödenen maaş alacağı: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Долг по зарплате выплачен игроку: $1"],
+    [new RegExp("^• Ödenen maaş alacağın: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Тебе выплачен долг по зарплате: $1"],
+    [new RegExp("^• Euro: ([\\d.]+ €)$"), "• Евро: $1"],
+    [new RegExp("^• Maaşını (.+?) öder$"), "• Твою зарплату платит «$1»"],
+    [new RegExp("^• Bitiş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Окончание: " + (m[2] === 'sonu' ? "конец сезона " + m[1] + "" : "зимнее окно сезона " + m[1] + "") + ' · ' + m[3]; }],
+    [new RegExp("^• Dönüş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Возвращение: " + (m[2] === 'sonu' ? "конец сезона " + m[1] + "" : "зимнее окно сезона " + m[1] + "") + ' · ' + m[3]; }]
+  );
+})();

@@ -10035,3 +10035,48 @@ Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each positi
     [/^(.+?) adını (.+) olarak değiştirdi\.$/, "$1 changed their name to $2."]
   );
 })();
+/* 1308 — yeni transfer ve sözleşme sistemi */
+(function () {
+  var S = window.I18N && window.I18N.en; if (!S) return;
+  Object.assign(S, {"Teklif oyuncuya gider. Kabul ederse transfer hemen tamamlanır.":"The offer goes to the player. If he accepts, the transfer is completed at once.","Teklifler oyuncuya gider. 7 günden uzun süredir oyuna girmiyorsa alıcı onu hemen takımına katar.":"Offers go to the player. If he has been inactive for more than 7 days, the buyer adds him to the team at once.","Süreyi kiralayan takım seçer.":"The borrowing club chooses the length.","Bedel kasandan ödenir, oyuncu hemen takımına geçer.":"The fee is paid from your treasury and the player joins your team at once.","Transfer günlerinde başka kulüplerin teklifi sana gelir. Kabul edersen kaptanın onayı gerekmez.":"On transfer days, offers from other clubs come to you. If you accept, the captain’s approval is not needed.","Takımın seni yarım ya da 1 sezonluğuna kiralayabilir; onayın sorulmaz.":"Your team can loan you out for half a season or 1 season; your consent is not asked.","Satış listesindeyken 7 günden uzun süre oyuna girmezsen onayın sorulmadan satılabilirsin.":"If you are listed for sale and stay inactive for more than 7 days, you can be sold without your consent.","Kendi isteğinle ayrılırsan kalan sürenin tazminatını ödersin; sadakat puanın düşer.":"If you leave by choice, you pay compensation for the remaining time and your loyalty score drops.","Tazminat, imza günündeki bonservisinin kalan sözleşmene düşen payıdır: euro ve elmas.":"The compensation is the share of your transfer fee on signing day that falls on the remaining contract: euros and diamonds.","Sözleşme 5 sezondur; her yarım sezonda tazminat onda bir azalır. Başlamış yarım sezon tam sayılır.":"The contract lasts 5 seasons; the compensation drops by one tenth every half season. A started half season counts in full.","Transfer günlerinde başka bir kulübün teklifini kabul edersen tazminat ödemezsin; bedeli yeni kulübün öder.":"If you accept another club’s offer on transfer days, you pay no compensation; your new club pays the fee.","Sözleşmen bittiğinde tazminat ödemeden ayrılabilir ya da 5 sezon daha yenileyebilirsin.":"When your contract ends, you can leave without compensation or renew for another 5 seasons.","Cüzdanında yeterli euro ve elmas yok.":"You don’t have enough euros and diamonds in your wallet.","Cüzdanında yeterli bakiye yok.":"Your wallet balance is too low.","Mevcut bitiş":"Current end","Yeni sözleşme":"New contract","yenilenmezse serbest kalır":"becomes a free agent if not renewed","Son giriş":"Last login","Gönderildi":"Sent","Fiyat güncellendi, tekrar dokun.":"Price updated, tap again.","Oyuncu takımına katıldı":"The player joined your team","Oyuncu bu dönem transfer oldu; aynı dönemde yeniden transfer olamaz.":"The player has already transferred in this window and can’t transfer again.","Bir takımdan aynı dönemde en fazla 3 oyuncu alınabilir.":"You can sign at most 3 players from the same team in one window.","Bekleyen tekliflerinle birlikte kasandaki bakiye yetmiyor.":"Together with your pending offers, the treasury balance is too low.","Bu takımla transfer ve kiralık yapılamaz.":"Transfers and loans with this team are not possible.","Oyuncu şu an teklif almıyor.":"The player is not taking offers right now.","Oyuncu oyuna girdi; ona teklif sun.":"The player is active again; make him an offer.","Sözleşme yalnız son yarım sezonda yenilenir.":"A contract can only be renewed in its last half season.","Alıcı takımda bu mevki dolu.":"This position is full in the buying team.","Oyuncunun sözleşmesi sürüyor. Transfer ya da kiralık teklifi yap.":"The player is under contract. Make a transfer or loan offer.","Sözleşmen sürüyor; bu teklif geçersiz.":"You are under contract; this offer is not valid.","Bu teklife karar verildi.":"This offer has already been decided.","Teklifi yapan takımın kasasında yeterli bakiye yok.":"The offering team’s treasury balance is too low.","Teklifi yapan takımın kadrosu dolu.":"The offering team’s squad is full.","Kararı oyuncu verir.":"The player decides."});
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.en;
+  if (P) P.unshift(
+    [new RegExp("^(.+?), (.+?) A takımı için 5 sezonluk sözleşme teklif etti\\.$"), "$1 offered you a 5-season contract for the $2 first team."],
+    [new RegExp("^(.+?) seni kadrosuna katmak istiyor\\.$"), "$1 wants to sign you."],
+    [new RegExp("^Kabul edersen (.+?) takımındaki kiralığın biter\\.$"), "If you accept, your loan at $1 ends."],
+    [new RegExp("^(.+?) takımına transfer oldun\\.$"), "You transferred to $1."],
+    [new RegExp("^(.+?), (.+?) için transfer teklifi yaptı\\.$"), "$1 made a transfer offer for $2."],
+    [new RegExp("^(.+?), (.+?) için kiralık teklifi yaptı\\.$"), "$1 made a loan offer for $2."],
+    [new RegExp("^(.+?), (.+?) için yaptığın kiralık teklifini reddetti\\.$"), "$1 rejected your loan offer for $2."],
+    [new RegExp("^(.+?) transfer teklifini reddetti\\.$"), "$1 rejected the transfer offer."],
+    [new RegExp("^(.+?) seni (.+?) takımına kiraladı\\.$"), "$1 loaned you out to $2."],
+    [new RegExp("^(.+?), (.+?) takımına kiralandı\\.$"), "$1 was loaned out to $2."],
+    [new RegExp("^(.+?), (.+?) takımına transfer oldu\\.$"), "$1 transferred to $2."],
+    [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 accepted the offer and joined the squad."],
+    [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 joined the squad on loan."],
+    [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 accepted the offer."],
+    [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 paid the compensation and left the team."],
+    [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 paid the compensation and left $2 (loan)."],
+    [new RegExp("^Kiralandı — (.+)$"), "Loaned Out — $1"],
+    [new RegExp("^Kiralandın — (.+)$"), "You Are on Loan — $1"],
+    [new RegExp("^Kiralık Bitti — (.+)$"), "Loan Ended — $1"],
+    [new RegExp("^Kiralık Teklifi — (.+)$"), "Loan Offer — $1"],
+    [new RegExp("^Transfer Teklifi — (.+)$"), "Transfer Offer — $1"],
+    [new RegExp("^Transfer Oldu — (.+)$"), "Transferred — $1"],
+    [new RegExp("^Transfer Oldun — (.+)$"), "Transfer Completed — $1"],
+    [new RegExp("^Teklif Kabul Edildi — (.+)$"), "Offer Accepted — $1"],
+    [new RegExp("^Sözleşme Yenileme — (.+)$"), "Contract Renewal — $1"],
+    [new RegExp("^(.+) Tazminat Ödedi$"), "$1 Paid Compensation"],
+    [new RegExp("^• Kasana iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Refunded to your treasury: $1"],
+    [new RegExp("^• Kiralama bedeli: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Loan fee: $1"],
+    [new RegExp("^• Kiralayan takıma iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Refunded to the borrowing team: $1"],
+    [new RegExp("^• Tazminat: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Compensation: $1"],
+    [new RegExp("^• Sezonluk maaş: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Season salary: $1"],
+    [new RegExp("^• Oyuncuya ödenen maaş alacağı: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Unpaid wages paid to the player: $1"],
+    [new RegExp("^• Ödenen maaş alacağın: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Your unpaid wages, now paid: $1"],
+    [new RegExp("^• Euro: ([\\d.]+ €)$"), "• Euros: $1"],
+    [new RegExp("^• Maaşını (.+?) öder$"), "• $1 pays your wage"],
+    [new RegExp("^• Bitiş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• End: " + (m[2] === 'sonu' ? "end of season " + m[1] + "" : "season " + m[1] + " mid-season window") + ' · ' + m[3]; }],
+    [new RegExp("^• Dönüş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Returns: " + (m[2] === 'sonu' ? "end of season " + m[1] + "" : "season " + m[1] + " mid-season window") + ' · ' + m[3]; }]
+  );
+})();

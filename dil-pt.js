@@ -9633,3 +9633,48 @@ Object.assign(window.I18N.pt, { "Her mevkiden en iyi 10": "Os 10 melhores por po
     [/^(.+?) adını (.+) olarak değiştirdi\.$/, "$1 mudou o nome para $2."]
   );
 })();
+/* 1308 — yeni transfer ve sözleşme sistemi */
+(function () {
+  var S = window.I18N && window.I18N.pt; if (!S) return;
+  Object.assign(S, {"Teklif oyuncuya gider. Kabul ederse transfer hemen tamamlanır.":"A proposta vai para o jogador. Se ele aceitar, a transferência é concluída na hora.","Teklifler oyuncuya gider. 7 günden uzun süredir oyuna girmiyorsa alıcı onu hemen takımına katar.":"As propostas vão para o jogador. Se ele não entra há mais de 7 dias, o comprador o integra na hora.","Süreyi kiralayan takım seçer.":"A duração é escolhida pelo clube que pega emprestado.","Bedel kasandan ödenir, oyuncu hemen takımına geçer.":"O valor sai do seu caixa e o jogador vai para o seu time na hora.","Transfer günlerinde başka kulüplerin teklifi sana gelir. Kabul edersen kaptanın onayı gerekmez.":"Nos dias de transferência, as propostas de outros clubes chegam a você. Se aceitar, não é preciso a aprovação do capitão.","Takımın seni yarım ya da 1 sezonluğuna kiralayabilir; onayın sorulmaz.":"Seu time pode emprestar você por meia ou 1 temporada; sua aprovação não é pedida.","Satış listesindeyken 7 günden uzun süre oyuna girmezsen onayın sorulmadan satılabilirsin.":"Se estiver à venda e ficar mais de 7 dias sem entrar, você pode ser vendido sem sua aprovação.","Kendi isteğinle ayrılırsan kalan sürenin tazminatını ödersin; sadakat puanın düşer.":"Se sair por vontade própria, você paga a indenização do tempo restante; seus pontos de lealdade caem.","Tazminat, imza günündeki bonservisinin kalan sözleşmene düşen payıdır: euro ve elmas.":"A indenização é a parte da sua taxa de transferência no dia da assinatura referente ao contrato restante: euros e diamantes.","Sözleşme 5 sezondur; her yarım sezonda tazminat onda bir azalır. Başlamış yarım sezon tam sayılır.":"O contrato dura 5 temporadas; a indenização cai um décimo a cada meia temporada. Meia temporada iniciada conta inteira.","Transfer günlerinde başka bir kulübün teklifini kabul edersen tazminat ödemezsin; bedeli yeni kulübün öder.":"Se aceitar a proposta de outro clube nos dias de transferência, você não paga indenização; o valor é pago pelo novo clube.","Sözleşmen bittiğinde tazminat ödemeden ayrılabilir ya da 5 sezon daha yenileyebilirsin.":"Quando o contrato terminar, você pode sair sem indenização ou renovar por mais 5 temporadas.","Cüzdanında yeterli euro ve elmas yok.":"Você não tem euros e diamantes suficientes na carteira.","Cüzdanında yeterli bakiye yok.":"Saldo insuficiente na carteira.","Mevcut bitiş":"Fim atual","Yeni sözleşme":"Novo contrato","yenilenmezse serbest kalır":"fica livre se não renovar","Son giriş":"Último acesso","Gönderildi":"Enviada","Fiyat güncellendi, tekrar dokun.":"Preço atualizado, toque de novo.","Oyuncu takımına katıldı":"O jogador entrou no seu time","Oyuncu bu dönem transfer oldu; aynı dönemde yeniden transfer olamaz.":"O jogador já foi transferido nesta janela e não pode ser transferido de novo.","Bir takımdan aynı dönemde en fazla 3 oyuncu alınabilir.":"Na mesma janela, é possível contratar no máximo 3 jogadores do mesmo time.","Bekleyen tekliflerinle birlikte kasandaki bakiye yetmiyor.":"Somando suas propostas pendentes, o saldo do caixa não é suficiente.","Bu takımla transfer ve kiralık yapılamaz.":"Não é possível fazer transferências nem empréstimos com este time.","Oyuncu şu an teklif almıyor.":"O jogador não está recebendo propostas no momento.","Oyuncu oyuna girdi; ona teklif sun.":"O jogador voltou a entrar; faça uma proposta a ele.","Sözleşme yalnız son yarım sezonda yenilenir.":"O contrato só pode ser renovado na última meia temporada.","Alıcı takımda bu mevki dolu.":"Esta posição está cheia no time comprador.","Oyuncunun sözleşmesi sürüyor. Transfer ya da kiralık teklifi yap.":"O jogador tem contrato em vigor. Faça uma proposta de transferência ou de empréstimo.","Sözleşmen sürüyor; bu teklif geçersiz.":"Seu contrato está em vigor; esta proposta não é válida.","Bu teklife karar verildi.":"Esta proposta já foi decidida.","Teklifi yapan takımın kasasında yeterli bakiye yok.":"O caixa do time que fez a proposta não tem saldo suficiente.","Teklifi yapan takımın kadrosu dolu.":"O elenco do time que fez a proposta está cheio.","Kararı oyuncu verir.":"Quem decide é o jogador."});
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.pt;
+  if (P) P.unshift(
+    [new RegExp("^(.+?), (.+?) A takımı için 5 sezonluk sözleşme teklif etti\\.$"), "$1 ofereceu a você um contrato de 5 temporadas para o time principal do $2."],
+    [new RegExp("^(.+?) seni kadrosuna katmak istiyor\\.$"), "$1 quer contratar você."],
+    [new RegExp("^Kabul edersen (.+?) takımındaki kiralığın biter\\.$"), "Se aceitar, seu empréstimo no $1 termina."],
+    [new RegExp("^(.+?) takımına transfer oldun\\.$"), "Você foi transferido para o $1."],
+    [new RegExp("^(.+?), (.+?) için transfer teklifi yaptı\\.$"), "$1 fez uma proposta de transferência por $2."],
+    [new RegExp("^(.+?), (.+?) için kiralık teklifi yaptı\\.$"), "$1 fez uma proposta de empréstimo por $2."],
+    [new RegExp("^(.+?), (.+?) için yaptığın kiralık teklifini reddetti\\.$"), "$1 recusou sua proposta de empréstimo por $2."],
+    [new RegExp("^(.+?) transfer teklifini reddetti\\.$"), "$1 recusou a proposta de transferência."],
+    [new RegExp("^(.+?) seni (.+?) takımına kiraladı\\.$"), "$1 emprestou você ao $2."],
+    [new RegExp("^(.+?), (.+?) takımına kiralandı\\.$"), "$1 foi emprestado ao $2."],
+    [new RegExp("^(.+?), (.+?) takımına transfer oldu\\.$"), "$1 foi transferido para o $2."],
+    [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 aceitou a proposta e entrou no elenco."],
+    [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 entrou no elenco por empréstimo."],
+    [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 aceitou a proposta."],
+    [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 pagou a indenização e saiu do time."],
+    [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 pagou a indenização e saiu do $2 (empréstimo)."],
+    [new RegExp("^Kiralandı — (.+)$"), "Emprestado — $1"],
+    [new RegExp("^Kiralandın — (.+)$"), "Você foi emprestado — $1"],
+    [new RegExp("^Kiralık Bitti — (.+)$"), "Empréstimo encerrado — $1"],
+    [new RegExp("^Kiralık Teklifi — (.+)$"), "Proposta de empréstimo — $1"],
+    [new RegExp("^Transfer Teklifi — (.+)$"), "Proposta de transferência — $1"],
+    [new RegExp("^Transfer Oldu — (.+)$"), "Transferido — $1"],
+    [new RegExp("^Transfer Oldun — (.+)$"), "Transferência concluída — $1"],
+    [new RegExp("^Teklif Kabul Edildi — (.+)$"), "Proposta aceita — $1"],
+    [new RegExp("^Sözleşme Yenileme — (.+)$"), "Renovação de contrato — $1"],
+    [new RegExp("^(.+) Tazminat Ödedi$"), "$1 pagou a indenização"],
+    [new RegExp("^• Kasana iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Devolvido ao seu caixa: $1"],
+    [new RegExp("^• Kiralama bedeli: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Valor do empréstimo: $1"],
+    [new RegExp("^• Kiralayan takıma iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Devolvido ao time do empréstimo: $1"],
+    [new RegExp("^• Tazminat: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Indenização: $1"],
+    [new RegExp("^• Sezonluk maaş: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Salário da temporada: $1"],
+    [new RegExp("^• Oyuncuya ödenen maaş alacağı: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Salários atrasados pagos ao jogador: $1"],
+    [new RegExp("^• Ödenen maaş alacağın: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Seus salários atrasados pagos: $1"],
+    [new RegExp("^• Euro: ([\\d.]+ €)$"), "• Euros: $1"],
+    [new RegExp("^• Maaşını (.+?) öder$"), "• Seu salário é pago pelo $1"],
+    [new RegExp("^• Bitiş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Fim: " + (m[2] === 'sonu' ? "fim da temporada " + m[1] + "" : "janela de meio da temporada " + m[1] + "") + ' · ' + m[3]; }],
+    [new RegExp("^• Dönüş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Volta: " + (m[2] === 'sonu' ? "fim da temporada " + m[1] + "" : "janela de meio da temporada " + m[1] + "") + ' · ' + m[3]; }]
+  );
+})();

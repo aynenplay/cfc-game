@@ -9703,3 +9703,48 @@ Object.assign(window.I18N.fr, { "Her mevkiden en iyi 10": "Les 10 meilleurs par 
     [/^(.+?) adını (.+) olarak değiştirdi\.$/, "$1 a changé son nom en $2."]
   );
 })();
+/* 1308 — yeni transfer ve sözleşme sistemi */
+(function () {
+  var S = window.I18N && window.I18N.fr; if (!S) return;
+  Object.assign(S, {"Teklif oyuncuya gider. Kabul ederse transfer hemen tamamlanır.":"L’offre est envoyée au joueur. S’il accepte, le transfert est conclu aussitôt.","Teklifler oyuncuya gider. 7 günden uzun süredir oyuna girmiyorsa alıcı onu hemen takımına katar.":"Les offres sont envoyées au joueur. S’il est inactif depuis plus de 7 jours, l’acheteur l’intègre aussitôt.","Süreyi kiralayan takım seçer.":"Le club emprunteur choisit la durée.","Bedel kasandan ödenir, oyuncu hemen takımına geçer.":"Le montant est payé par ta caisse et le joueur rejoint aussitôt ton équipe.","Transfer günlerinde başka kulüplerin teklifi sana gelir. Kabul edersen kaptanın onayı gerekmez.":"Pendant les jours de transfert, les offres des autres clubs te sont envoyées. Si tu acceptes, l’accord du capitaine n’est pas nécessaire.","Takımın seni yarım ya da 1 sezonluğuna kiralayabilir; onayın sorulmaz.":"Ton équipe peut te prêter une demi-saison ou 1 saison ; ton accord n’est pas demandé.","Satış listesindeyken 7 günden uzun süre oyuna girmezsen onayın sorulmadan satılabilirsin.":"Si tu es en vente et inactif plus de 7 jours, tu peux être vendu sans ton accord.","Kendi isteğinle ayrılırsan kalan sürenin tazminatını ödersin; sadakat puanın düşer.":"Si tu pars de ton plein gré, tu paies l’indemnité du temps restant ; tes points de fidélité baissent.","Tazminat, imza günündeki bonservisinin kalan sözleşmene düşen payıdır: euro ve elmas.":"L’indemnité est la part de ta valeur de transfert au jour de la signature correspondant au contrat restant : euros et diamants.","Sözleşme 5 sezondur; her yarım sezonda tazminat onda bir azalır. Başlamış yarım sezon tam sayılır.":"Le contrat dure 5 saisons ; l’indemnité baisse d’un dixième à chaque demi-saison. Une demi-saison entamée compte en entier.","Transfer günlerinde başka bir kulübün teklifini kabul edersen tazminat ödemezsin; bedeli yeni kulübün öder.":"Si tu acceptes l’offre d’un autre club pendant les jours de transfert, tu ne paies pas d’indemnité ; ton nouveau club paie le montant.","Sözleşmen bittiğinde tazminat ödemeden ayrılabilir ya da 5 sezon daha yenileyebilirsin.":"À la fin de ton contrat, tu peux partir sans indemnité ou prolonger de 5 saisons.","Cüzdanında yeterli euro ve elmas yok.":"Tu n’as pas assez d’euros et de diamants dans ton portefeuille.","Cüzdanında yeterli bakiye yok.":"Le solde de ton portefeuille est insuffisant.","Mevcut bitiş":"Fin actuelle","Yeni sözleşme":"Nouveau contrat","yenilenmezse serbest kalır":"libre sans prolongation","Son giriş":"Dernière connexion","Gönderildi":"Envoyée","Fiyat güncellendi, tekrar dokun.":"Prix mis à jour, touche à nouveau.","Oyuncu takımına katıldı":"Le joueur a rejoint ton équipe","Oyuncu bu dönem transfer oldu; aynı dönemde yeniden transfer olamaz.":"Le joueur a déjà été transféré pendant ce mercato et ne peut pas l’être à nouveau.","Bir takımdan aynı dönemde en fazla 3 oyuncu alınabilir.":"Pendant un même mercato, 3 joueurs au maximum peuvent venir de la même équipe.","Bekleyen tekliflerinle birlikte kasandaki bakiye yetmiyor.":"Avec tes offres en attente, le solde de la caisse est insuffisant.","Bu takımla transfer ve kiralık yapılamaz.":"Aucun transfert ni prêt n’est possible avec cette équipe.","Oyuncu şu an teklif almıyor.":"Le joueur ne reçoit pas d’offres pour le moment.","Oyuncu oyuna girdi; ona teklif sun.":"Le joueur s’est reconnecté ; fais-lui une offre.","Sözleşme yalnız son yarım sezonda yenilenir.":"Un contrat ne se prolonge que pendant sa dernière demi-saison.","Alıcı takımda bu mevki dolu.":"Ce poste est complet dans l’équipe acheteuse.","Oyuncunun sözleşmesi sürüyor. Transfer ya da kiralık teklifi yap.":"Le joueur est sous contrat. Fais une offre de transfert ou de prêt.","Sözleşmen sürüyor; bu teklif geçersiz.":"Ton contrat est en cours ; cette offre n’est pas valable.","Bu teklife karar verildi.":"Cette offre a déjà été traitée.","Teklifi yapan takımın kasasında yeterli bakiye yok.":"Le solde de la caisse de l’équipe qui fait l’offre est insuffisant.","Teklifi yapan takımın kadrosu dolu.":"L’effectif de l’équipe qui fait l’offre est complet.","Kararı oyuncu verir.":"C’est le joueur qui décide."});
+  var P = window.I18N_PATTERNS && window.I18N_PATTERNS.fr;
+  if (P) P.unshift(
+    [new RegExp("^(.+?), (.+?) A takımı için 5 sezonluk sözleşme teklif etti\\.$"), "$1 te propose un contrat de 5 saisons pour l’équipe première de $2."],
+    [new RegExp("^(.+?) seni kadrosuna katmak istiyor\\.$"), "$1 veut te recruter."],
+    [new RegExp("^Kabul edersen (.+?) takımındaki kiralığın biter\\.$"), "Si tu acceptes, ton prêt à $1 prend fin."],
+    [new RegExp("^(.+?) takımına transfer oldun\\.$"), "Tu as été transféré à $1."],
+    [new RegExp("^(.+?), (.+?) için transfer teklifi yaptı\\.$"), "$1 a fait une offre de transfert pour $2."],
+    [new RegExp("^(.+?), (.+?) için kiralık teklifi yaptı\\.$"), "$1 a fait une offre de prêt pour $2."],
+    [new RegExp("^(.+?), (.+?) için yaptığın kiralık teklifini reddetti\\.$"), "$1 a refusé ton offre de prêt pour $2."],
+    [new RegExp("^(.+?) transfer teklifini reddetti\\.$"), "$1 a refusé l’offre de transfert."],
+    [new RegExp("^(.+?) seni (.+?) takımına kiraladı\\.$"), "$1 t’a prêté à $2."],
+    [new RegExp("^(.+?), (.+?) takımına kiralandı\\.$"), "$1 a été prêté à $2."],
+    [new RegExp("^(.+?), (.+?) takımına transfer oldu\\.$"), "$1 a été transféré à $2."],
+    [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 a accepté l’offre et rejoint l’effectif."],
+    [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 a rejoint l’effectif en prêt."],
+    [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 a accepté l’offre."],
+    [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 a payé l’indemnité et quitté l’équipe."],
+    [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 a payé l’indemnité et quitté $2 (prêt)."],
+    [new RegExp("^Kiralandı — (.+)$"), "Prêté — $1"],
+    [new RegExp("^Kiralandın — (.+)$"), "Tu es prêté — $1"],
+    [new RegExp("^Kiralık Bitti — (.+)$"), "Prêt terminé — $1"],
+    [new RegExp("^Kiralık Teklifi — (.+)$"), "Offre de prêt — $1"],
+    [new RegExp("^Transfer Teklifi — (.+)$"), "Offre de transfert — $1"],
+    [new RegExp("^Transfer Oldu — (.+)$"), "Transféré — $1"],
+    [new RegExp("^Transfer Oldun — (.+)$"), "Transfert conclu — $1"],
+    [new RegExp("^Teklif Kabul Edildi — (.+)$"), "Offre acceptée — $1"],
+    [new RegExp("^Sözleşme Yenileme — (.+)$"), "Prolongation de contrat — $1"],
+    [new RegExp("^(.+) Tazminat Ödedi$"), "$1 a payé l’indemnité"],
+    [new RegExp("^• Kasana iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Remboursé à ta caisse : $1"],
+    [new RegExp("^• Kiralama bedeli: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Frais de prêt : $1"],
+    [new RegExp("^• Kiralayan takıma iade: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Remboursé à l’équipe emprunteuse : $1"],
+    [new RegExp("^• Tazminat: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Indemnité : $1"],
+    [new RegExp("^• Sezonluk maaş: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Salaire de la saison : $1"],
+    [new RegExp("^• Oyuncuya ödenen maaş alacağı: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Salaires impayés versés au joueur : $1"],
+    [new RegExp("^• Ödenen maaş alacağın: ([\\d.]+ €(?: \\+ [\\d.]+ 💎)?)$"), "• Tes salaires impayés versés : $1"],
+    [new RegExp("^• Euro: ([\\d.]+ €)$"), "• Euros : $1"],
+    [new RegExp("^• Maaşını (.+?) öder$"), "• Ton salaire est payé par $1"],
+    [new RegExp("^• Bitiş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Fin : " + (m[2] === 'sonu' ? "fin de la saison " + m[1] + "" : "mercato d’hiver de la saison " + m[1] + "") + ' · ' + m[3]; }],
+    [new RegExp("^• Dönüş: (\\d+)\\. sezon (sonu|ara transfer) · (.+)$"), function (m) { return "• Retour : " + (m[2] === 'sonu' ? "fin de la saison " + m[1] + "" : "mercato d’hiver de la saison " + m[1] + "") + ' · ' + m[3]; }]
+  );
+})();
