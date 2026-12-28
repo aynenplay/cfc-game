@@ -133,7 +133,7 @@ window._cftDilBelirle = function(){
 //  görmez. Sözlük inmezse oyun Türkçe açılır — asla boş ekran kalmaz.
 // ═══════════════════════════════════════════════════════════════════
 window._i18nSozlukVar = {};
-window._i18nSozlukSurum = '1308';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
+window._i18nSozlukSurum = '1310';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
 
 window._i18nPerdeAc = function(){
   try {
@@ -36722,6 +36722,7 @@ async function _sfSozlesmeGonder() {
   background:linear-gradient(90deg,rgba(255,213,79,.09),transparent 75%)}
 .chat-msg.csc .csc-lbl{display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;background:#ffd54f;color:#1c1400;
   font:900 10px/16px 'Barlow Condensed',sans-serif;letter-spacing:.8px;vertical-align:1px}
+.chat-msg.csc .csc-bd{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-weight:800;color:#ffd54f;white-space:nowrap;vertical-align:-1px}.chat-msg.csc .csc-bd svg{width:13px;height:13px;margin-left:3px}
 .chat-msg.csc .csc-t{margin-left:6px;font-size:10.5px;color:var(--text3)}
 .chat-msg.csc.katil{border-left-color:var(--accent);background:linear-gradient(90deg,rgba(0,230,118,.1),transparent 75%)}
 .chat-msg.csc.katil .csc-lbl{background:var(--accent);color:#04210f}
@@ -36845,16 +36846,20 @@ const _CSC_TUR = [
   [/ (takıma katıldı|takımın yeni kaptanı oldu)\. Merhaba de!$/, 'katil'],
   [/ takımdan kovuldu\.$/, 'kov'],
   [/ sistem tarafından .+ engellendi\./, 'kov'],
-  [/ transfer oldu, yeni takımı: /, 'transfer'],
+  [/ (transfer oldu|kiralandı), yeni takımı: /, 'transfer'],
   [/ adını .+ olarak değiştirdi\.$/, 'transfer'],   // 1258 — isim değişikliği (bilgi rengi)
 ];
 function _teamChatCscSatir(m) {
-  const metin = String(m.message || '').slice(7).replace(/^CSC:\s*/, '').replace(/^⛔\s*/, '');
+  let metin = String(m.message || '').slice(7).replace(/^CSC:\s*/, '').replace(/^⛔\s*/, '');
+  // 1310 — "… · 1.420.218 € + 300 💎": bedel metinden ayrılır (çeviri ve renk bozulmaz)
+  const bd = metin.match(/^([\s\S]+?) · ([\d.]+ €)?(?: \+ )?(?:([\d.]+) 💎)?$/), bedel = bd && (bd[2] || bd[3]) ? bd : null;
+  if (bedel) metin = bedel[1];
   const tur = (_CSC_TUR.find(([re]) => re.test(metin)) || [null, 'ayril'])[1];
   const d = document.createElement('div');
   d.className = 'chat-msg csc ' + tur;
   const saat = m.created_at ? new Date(m.created_at).toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' }) : '';
-  d.innerHTML = '<span class="csc-lbl" data-noi18n>CSC</span><span></span>' + (saat ? '<span class="csc-t" data-noi18n>' + saat + '</span>' : '');
+  d.innerHTML = '<span class="csc-lbl" data-noi18n>CSC</span><span></span>'
+    + (bedel ? '<span class="csc-bd" data-noi18n>' + (bedel[2] || '') + (bedel[3] ? '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-diamond"/></svg>' + bedel[3] : '') + '</span>' : '') + (saat ? '<span class="csc-t" data-noi18n>' + saat + '</span>' : '');
   d.children[1].textContent = metin;
   return d;
 }
@@ -37411,7 +37416,7 @@ function _oyGogusSp(M, mk, w, h, p, arma, sp) {
   if (arma) { try { const d = _oyGogusKatman(M, mk, w, h, p, arma, sp, _OY_SP_OL); return [d, !!d]; } catch (e) {} }
   try { return [_oyGogusKatman(M, mk, w, h, p, null, sp, _OY_SP_OL), false]; } catch (e) { return [null, false]; }
 }
-// 1309 — milli forma: göğsün merkezinde forma numarası. Yeri sponsor logosuyla aynı (V yaka hizası, gövdeye sarılı).
+// 1309 — milli forma: göğsün merkezinde forma numarası, gövdeye sarılı. Yatay merkez adamın kendisi: gövdenin iki kenarının ortası + başın ortası.
 //   Maske beyaz: _oyGogusYazi gibi yazı rengiyle boyanır.
 function _oyGogusNo(no, M, mk, w, h, p) {
   const c = document.createElement('canvas'), x = c.getContext('2d'), F = '900 200px "Barlow Condensed"';
@@ -37420,7 +37425,16 @@ function _oyGogusNo(no, M, mk, w, h, p) {
   if (!(gw > 0 && gh > 0)) return null;
   c.width = gw; c.height = gh; x.font = F; x.fillStyle = '#fff';
   x.fillText(no, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
-  try { return _oyGogusKatman(M, mk, w, h, p, null, c, { gw: 3.1, gh: 1.3, dy: 1.95, sx: -4 }); } catch (e) { return null; }
+  // satırlardaki [sol, sağ] kenarın ortası (y0..y1 bandının ortalaması)
+  const orta = (y0, y1, f) => { let s = 0, n = 0; for (let y = Math.max(0, Math.round(y0)); y < Math.min(h, y1); y++) { let l = -1, r = -1; for (let q = 0; q < w; q++) if (f((y * w + q) * 4)) { if (l < 0) l = q; r = q; } if (l >= 0) { s += (l + r) / 2; n++; } } return n ? s / n : null; };
+  try {
+    const B = _oyGovde(M, mk, w, h, {}); if (!B) return null;
+    const a = M.a[2], yo = M.a[1] + a * 1.95;
+    let ust = 0; for (let i = 3; i < p.length; i += 4) if (p[i] > 200) { ust = (i >> 2) / w | 0; break; }
+    const gv = orta(yo + a, yo + a * 1.9, i => mk[i] > 127), bs = orta(ust + 50, ust + 110, i => p[i + 3] > 200);
+    const cx = gv == null ? B.vx : bs == null ? gv : gv * .6 + bs * .4;
+    return _oyGogusKatman(M, mk, w, h, p, null, c, { gw: 3.1, gh: 1.3, dy: 1.95, sx: cx - B.vx });
+  } catch (e) { return null; }
 }
 function _oyYaziRenk(kit) {
   if (!kit) return '#1b264a';   // takımsız beyaz forma: lacivert
@@ -37435,7 +37449,7 @@ function _oyYaziRenk(kit) {
 //   Yalnız kendi kartın saklanır (en yeni 3: Ev · Dep · Milli). Kaydetme (PNG) tarayıcının boşta işlerinde, ilk boyamadan sonra bir kez.
 const _OY_ONB = 'csc-oda-957';
 function _oyOnbAd(o) {
-  const s = [OY_SURUM, OY_ODA_SURUM, typeof APP_BUILD !== 'undefined' ? APP_BUILD : '', OY_META.oda.w + 'x' + OY_META.oda.h, JSON.stringify(OY_META.o[o.kod] || null), JSON.stringify(o), 'n1309'].join('|');
+  const s = [OY_SURUM, OY_ODA_SURUM, typeof APP_BUILD !== 'undefined' ? APP_BUILD : '', OY_META.oda.w + 'x' + OY_META.oda.h, JSON.stringify(OY_META.o[o.kod] || null), JSON.stringify(o), 'n1309b'].join('|');
   let a = 0x811c9dc5, b = 0x9e3779b9;
   for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 0x85ebca6b); b ^= b >>> 13; }
   return 'oda957/' + (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36) + '-' + s.length.toString(36) + '.png';

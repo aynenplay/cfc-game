@@ -9696,6 +9696,8 @@ Object.assign(window.I18N.ru, { "Her mevkiden en iyi 10": "Лучшие 10 на 
     [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 принял предложение и вошёл в состав."],
     [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 вошёл в состав на правах аренды."],
     [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 принял предложение."],
+    [new RegExp("^(.+?) kiralık olarak takıma katıldı\\. Merhaba de!$"), "$1 пришёл в команду на правах аренды. Поздоровайся!"],
+    [new RegExp("^(.+?) kiralandı, yeni takımı: (.+)$"), "$1 отдан в аренду в «$2»."],
     [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 заплатил компенсацию и покинул команду."],
     [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 заплатил компенсацию и покинул «$2» (аренда)."],
     [new RegExp("^Kiralandı — (.+)$"), "Отдан в аренду — $1"],

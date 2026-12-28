@@ -10055,6 +10055,8 @@ Object.assign(window.I18N.en, { "Her mevkiden en iyi 10": "Top 10 in each positi
     [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 accepted the offer and joined the squad."],
     [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 joined the squad on loan."],
     [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 accepted the offer."],
+    [new RegExp("^(.+?) kiralık olarak takıma katıldı\\. Merhaba de!$"), "$1 joined the team on loan. Say hello!"],
+    [new RegExp("^(.+?) kiralandı, yeni takımı: (.+)$"), "$1 was loaned out to $2."],
     [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 paid the compensation and left the team."],
     [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 paid the compensation and left $2 (loan)."],
     [new RegExp("^Kiralandı — (.+)$"), "Loaned Out — $1"],

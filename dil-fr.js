@@ -9723,6 +9723,8 @@ Object.assign(window.I18N.fr, { "Her mevkiden en iyi 10": "Les 10 meilleurs par 
     [new RegExp("^(.+?) teklifi kabul etti ve kadroya katıldı\\.$"), "$1 a accepté l’offre et rejoint l’effectif."],
     [new RegExp("^(.+?) kiralık olarak kadroya katıldı\\.$"), "$1 a rejoint l’effectif en prêt."],
     [new RegExp("^(.+?) teklifi kabul etti\\.$"), "$1 a accepté l’offre."],
+    [new RegExp("^(.+?) kiralık olarak takıma katıldı\\. Merhaba de!$"), "$1 a rejoint l’équipe en prêt. Dis bonjour !"],
+    [new RegExp("^(.+?) kiralandı, yeni takımı: (.+)$"), "$1 a été prêté à $2."],
     [new RegExp("^(.+?) tazminat ödeyip takımdan ayrıldı\\.$"), "$1 a payé l’indemnité et quitté l’équipe."],
     [new RegExp("^(.+?) tazminat ödeyip (.+?) takımından \\(kiralık\\) ayrıldı\\.$"), "$1 a payé l’indemnité et quitté $2 (prêt)."],
     [new RegExp("^Kiralandı — (.+)$"), "Prêté — $1"],
