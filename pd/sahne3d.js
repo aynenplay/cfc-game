@@ -946,7 +946,7 @@ window.Sahne3D = (() => {
 
     kaleci = kaleciYap(); kaleci.position.set(0, 0, .35); scene.add(kaleci);
     durusUygula(kaleci, DURUS.hazir, DURUS.hazir, 1);
-    glbYukle(yol('kaleci.glb'), { taban: yol('kaleci-taban.jpg'), a: yol('kit-a.png'), b: yol('kit-b.png'), uv: yol('kit-uv.png') });
+    glbYukle(yol('kaleci.glb'), { taban: yol('kaleci-taban.jpg'), a: yol('kit-a.png') + '-1317', b: yol('kit-b.png') + '-1317', uv: yol('kit-uv.png') });
     isildakKur();
     LOGO.src = yol('csc-logo.webp');
     top = topYap(); scene.add(top); topSifirla();
@@ -1063,5 +1063,71 @@ window.Sahne3D = (() => {
       await oynat(.55, () => {});
     }
   }
-  return { kur, dur, devam, uyan, atis, sifirla, bolgeYerlestir, ileri, isikla: (b, r) => { uyan(); if (b != null) secimBekliyor = false; isikla(b, r); }, kaleciTakim, serbest: () => { elle = false; } };
+  // ── gizli elmas: alınırsa patlayıp atıcının skor kutusuna uçar, kaçarsa kırılıp düşer (yazı yok) ──
+  let EL = null;
+  function elmasKur() {
+    if (EL) return EL;
+    const K = 8, hal = (r, y, o) => Array.from({ length: K }, (_, i) => { const a = (i + (o || 0)) / K * Math.PI * 2; return new T.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); });
+    const ust = hal(.175, .115, .5), kus = hal(.30, .02), alt = hal(.155, -.17, .5), dip = new T.Vector3(0, -.335, 0), tepe = new T.Vector3(0, .125, 0);
+    const TON = ['#ffffff', '#c9f4ff', '#7fdcff', '#38b6f5', '#1589d8', '#aeeaff'], yuz = [];
+    for (let i = 0; i < K; i++) {
+      const j = (i + 1) % K;
+      yuz.push([tepe, ust[i], ust[j], i % 2 ? 0 : 5], [ust[i], kus[j], ust[j], i % 2 ? 1 : 2], [ust[i], kus[i], kus[j], i % 3 ? 5 : 0],
+        [kus[i], alt[i], kus[j], i % 2 ? 3 : 2], [kus[j], alt[i], alt[j], i % 2 ? 4 : 3], [alt[i], dip, alt[j], i % 2 ? 2 : 4]);
+    }
+    const geo = list => {
+      const p = [], n = [], c = [], u = new T.Vector3(), v = new T.Vector3(), m = new T.Vector3(), k = new T.Color();
+      list.forEach(([A, B, C, t]) => {
+        u.copy(B).sub(A); v.copy(C).sub(A); u.cross(v).normalize(); m.copy(A).add(B).add(C); if (u.dot(m) < 0) { u.negate(); const q = B; B = C; C = q; }
+        k.set(TON[t]).convertSRGBToLinear(); [A, B, C].forEach(q => { p.push(q.x, q.y, q.z); n.push(u.x, u.y, u.z); c.push(k.r, k.g, k.b); });
+      });
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); return g;
+    };
+    const mal = () => new T.MeshPhongMaterial({ vertexColors: true, shininess: 130, specular: '#ffffff', emissive: '#0d5f96', emissiveIntensity: .5, transparent: true, side: T.DoubleSide });
+    const kok = new T.Group(), tas = new T.Mesh(geo(yuz), mal()); kok.add(tas);
+    // kırılınca saçılan parçalar: her dilim ayrı
+    const parca = []; for (let i = 0; i < K; i++) { const o = new T.Vector3(0, -.05, 0), d = yuz.slice(i * 6, i * 6 + 6), w = new T.Mesh(geo(d.concat([[tepe, o, ust[i], 1], [tepe, ust[(i + 1) % K], o, 2], [dip, kus[i], o, 3]])), tas.material); const y = new T.Vector3(); d.forEach(q => y.add(q[0]).add(q[1]).add(q[2])); w.userData.y = y.setY(0).normalize(); w.visible = false; kok.add(w); parca.push(w); }
+    const doku = (ciz) => { const c = document.createElement('canvas'); c.width = c.height = 128; ciz(c.getContext('2d')); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
+    const yum = doku(x => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.22, 'rgba(150,232,255,.75)'); g.addColorStop(.55, 'rgba(50,180,255,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+    const yil = doku(x => { x.translate(64, 64); for (let i = 0; i < 4; i++) { x.rotate(Math.PI / 4); const b = i % 2 ? 62 : 30, g = x.createLinearGradient(0, -b, 0, b); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(0, -b); x.lineTo(3.2, 0); x.lineTo(0, b); x.lineTo(-3.2, 0); x.fill(); } });
+    const hal2 = doku(x => { x.lineWidth = 7; x.strokeStyle = 'rgba(190,240,255,.95)'; x.shadowColor = '#5fd0ff'; x.shadowBlur = 12; x.beginPath(); x.arc(64, 64, 50, 0, 7); x.stroke(); });
+    const sp = (t) => { const m = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, opacity: 0 })); m.renderOrder = 6; return m; };
+    const isilti = sp(yum), yildiz = sp(yil), halka = sp(hal2), yildiz2 = sp(yil); kok.add(isilti, halka, yildiz, yildiz2); tas.renderOrder = 7; parca.forEach(q => q.renderOrder = 7);
+    const N = 46, pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(new Float32Array(N * 3), 3));
+    const kiv = new T.Points(pg, new T.PointsMaterial({ map: yil, size: .34, transparent: true, depthWrite: false, blending: T.AdditiveBlending, color: '#c6f3ff' })); kiv.frustumCulled = false; kiv.renderOrder = 8; scene.add(kiv); kiv.visible = false;
+    kok.visible = false; scene.add(kok);
+    return EL = { kok, tas, parca, isilti, yildiz, yildiz2, halka, kiv, N, hiz: Array.from({ length: N }, () => new T.Vector3()) };
+  }
+  const geri = t => { const c = 2.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, kis = (a, b, t) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  // yon: atıcının skor kutusu solda (-1) mı sağda (1) mı · bitti anında kutudaki +1 çıkar
+  async function elmas(bolge, alindi, yon) {
+    uyan(); const E = elmasKur(), { kok, tas, parca, isilti, yildiz, yildiz2, halka, kiv, N, hiz } = E, r = Math.random;
+    const M = new T.Vector3(BOLGE_X[bolge], 1.32, .55), P = kiv.geometry.attributes.position;
+    kok.position.copy(M); kok.rotation.set(0, 0, 0); kok.scale.setScalar(1); kok.visible = true; tas.visible = true; tas.position.set(0, 0, 0); tas.rotation.set(.16, 0, 0); tas.material.opacity = 1;
+    tas.material.emissive.set(alindi ? '#2a8fc4' : '#1b4a66'); tas.material.color.set(alindi ? '#ffffff' : '#a9bccb'); parca.forEach(q => { q.visible = false; q.position.set(0, 0, 0); q.rotation.set(0, 0, 0); });
+    const sac = (n, guc, yer) => { for (let i = 0; i < N; i++) { const a = r() * 6.28, b = r() * 2 - .7, h = guc * (.45 + r()); P.setXYZ(i, yer.x, yer.y, i < n ? yer.z : -99); hiz[i].set(Math.cos(a) * h, b * h, Math.sin(a) * h * .5); } kiv.visible = true; kiv.material.opacity = 1; };
+    let once = 0; const kivAdim = (t, sure) => { const dt = (t - once) * sure; once = t; for (let i = 0; i < N; i++) { hiz[i].y -= 4.2 * dt; hiz[i].multiplyScalar(Math.exp(-1.5 * dt)); P.setXYZ(i, P.getX(i) + hiz[i].x * dt, Math.max(.03, P.getY(i) + hiz[i].y * dt), P.getZ(i) + hiz[i].z * dt); } P.needsUpdate = true; };
+    if (alindi) {
+      sac(N, 3.1, M);
+      await oynat(.80, t => { const b = geri(kis(0, .30, t)) * 1.42; tas.scale.setScalar(b); tas.rotation.y = t * 9; kok.position.y = M.y + .12 * Math.sin(kis(.2, 1, t) * Math.PI);
+        isilti.scale.setScalar(2.1 + 1.0 * Math.sin(t * 9)); isilti.material.opacity = .95 * kis(0, .12, t); halka.scale.setScalar(.4 + 4.6 * (1 - Math.pow(1 - t, 3))); halka.material.opacity = 1 - kis(.15, .75, t);
+        yildiz.position.set(-.17, .13, .3); yildiz.scale.setScalar(1.5 * Math.sin(kis(.18, .6, t) * Math.PI) + .001); yildiz.material.rotation = t * 1.6; yildiz.material.opacity = 1; yildiz2.position.set(.2, -.03, .3); yildiz2.scale.setScalar(1.05 * Math.sin(kis(.5, .95, t) * Math.PI) + .001); yildiz2.material.rotation = -t; yildiz2.material.opacity = 1;
+        kivAdim(t, .80); kiv.material.opacity = 1 - kis(.45, 1, t); });
+      // skor kutusuna uçuş: kameranın üst köşesine doğru kavis çizer
+      const ust = new T.Vector3(yon * .62, .93, .5).unproject(camera), son = camera.position.clone().add(ust.sub(camera.position).normalize().multiplyScalar(7.2)), A = kok.position.clone(), O = A.clone().lerp(son, .45).add(new T.Vector3(-yon * 1.0, .75, .9)); once = 0; sac(0, 0, A);
+      await oynat(.46, t => { const u = t * t * (3 - 2 * t) * .35 + t * t * .65, a = A.clone().lerp(O, u), b = O.clone().lerp(son, u); kok.position.copy(a.lerp(b, u)); tas.rotation.y = 9 + t * 11; tas.scale.setScalar(1.42 * (1 - .74 * u)); isilti.scale.setScalar(2.2 * (1 - .6 * u)); isilti.material.opacity = .95; halka.material.opacity = yildiz.material.opacity = yildiz2.material.opacity = 0;
+        const i = Math.floor(t * 40) % N; P.setXYZ(i, kok.position.x, kok.position.y, kok.position.z); hiz[i].set((r() - .5) * .6, -.2 - r() * .6, 0); kiv.material.opacity = 1 - t * .4; kivAdim(t, .46); });
+      kok.visible = false; oynat(.35, t => { kivAdim(t < once ? (once = 0, t) : t, .35); kiv.material.opacity = .6 * (1 - t); }).then(() => { kiv.visible = false; });
+    } else {
+      kiv.visible = false; halka.material.opacity = yildiz.material.opacity = yildiz2.material.opacity = 0;
+      // soluk elmas belirir, titrer
+      await oynat(.62, t => { tas.scale.setScalar(geri(kis(0, .42, t)) * 1.25); tas.rotation.y = .4 + t * 1.6; tas.position.x = kis(.62, .7, t) * Math.sin(t * 95) * .028; isilti.scale.setScalar(1.7); isilti.material.opacity = .42 * kis(0, .2, t) * (1 - .4 * kis(.6, 1, t)); });
+      // kırılır, parçalar çime düşer
+      tas.visible = false; sac(16, 1.5, M); once = 0; const W = parca.map(q => { q.visible = true; q.scale.setScalar(1.25); q.rotation.set(.16, 2, 0); const y = q.userData.y, a = 2; return { v: new T.Vector3(y.x * Math.cos(a) + y.z * Math.sin(a), 0, -y.x * Math.sin(a) + y.z * Math.cos(a)).multiplyScalar(.9 + r() * .7).add(new T.Vector3(0, 1.1 + r() * 1.3, .3)), w: new T.Vector3(r() * 12 - 6, r() * 10 - 5, r() * 12 - 6) }; });
+      let s0 = 0; await oynat(.88, t => { const dt = (t - s0) * .88; s0 = t; parca.forEach((q, i) => { const k = W[i]; k.v.y -= 8.6 * dt; q.position.addScaledVector(k.v, dt); q.rotation.x += k.w.x * dt; q.rotation.y += k.w.y * dt; q.rotation.z += k.w.z * dt; const yer = -M.y + .09; if (q.position.y < yer) { q.position.y = yer; k.v.y = Math.abs(k.v.y) * .32; k.v.x *= .6; k.v.z *= .6; k.w.multiplyScalar(.5); } });
+        tas.material.opacity = 1 - kis(.58, 1, t); isilti.material.opacity = .30 * (1 - kis(0, .35, t)); kivAdim(t, .88); kiv.material.opacity = .8 * (1 - kis(.2, .8, t)); });
+      kok.visible = false; kiv.visible = false; tas.material.opacity = 1;
+    }
+  }
+  return { kur, dur, devam, uyan, atis, elmas, sifirla, bolgeYerlestir, ileri, isikla: (b, r) => { uyan(); if (b != null) secimBekliyor = false; isikla(b, r); }, kaleciTakim, serbest: () => { elle = false; } };
 })();
