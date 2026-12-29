@@ -2606,12 +2606,38 @@ async function openFeedback(){
   $('fbBack').onclick=openDash;
   await loadFeedback();
 }
+// 1320 — oyuncuların birbirini engellemesi talep sayılmaz: listede ve kırmızı sayıda görünmez (kaydı durur, App Store 1.2).
+//   Engellenen mesajda küfür / hakaret varsa görünür. Şikayet Et ile gelenler aynen.
+const _FB_KUFUR = new RegExp('(?<![\\p{L}\\p{N}_])(?:' + [
+  // Türkçe
+  'amk', 'amq', 'aq', 'mk', 'oç', 'am[ıi]n[ıia]', 'amc[ıi]k\\p{L}*', 's[ıi]kt[ıi]r\\p{L}*', 's[ıi]ker[ıi]m', 's[ıi]key[ıi]m',
+  's[ıi]k[ıi]k\\p{L}*', 's[ıi]kt[ıi]m', 's[ıi]k[ıi][sş]\\p{L}*', 'yarra?k\\p{L}*', 'dalyarak\\p{L}*', 'orr?[ou]spu\\p{L}*',
+  'piç\\p{L}*', 'pezevenk\\p{L}*', 'kahpe\\p{L}*', 'gavat\\p{L}*', 'ib[iı]?ne\\p{L}*', 'yav[sş]ak\\p{L}*', '[sş]erefsiz\\p{L}*',
+  'g[öo]tveren\\p{L}*', 'g[öo]t[üu]n[üu]',
+  // English
+  'fuck\\p{L}*', 'motherfuck\\p{L}*', 'shit\\p{L}*', 'bullshit', 'bitch\\p{L}*', 'cunt\\p{L}*', 'asshole\\p{L}*',
+  'bastard\\p{L}*', 'whore\\p{L}*', 'slut\\p{L}*', 'nigg(?:a|er)\\p{L}*', 'faggot\\p{L}*',
+  // Deutsch
+  'schei(?:ß|ss)e\\p{L}*', 'arschloch\\p{L}*', 'hurensohn\\p{L}*', 'fotze\\p{L}*', 'wichser\\p{L}*',
+  // Español · Português
+  'puta\\p{L}*', 'mierda\\p{L}*', 'cabr[oó]n\\p{L}*', 'gilipollas', 'coño', 'porra', 'caralho\\p{L}*', 'merda\\p{L}*', 'foda-?se',
+  // Français · Italiano
+  'putain\\p{L}*', 'merde\\p{L}*', 'connard\\p{L}*', 'salope\\p{L}*', 'encul[ée]\\p{L}*',
+  'cazzo\\p{L}*', 'vaffanculo', 'stronz[oa]\\p{L}*', 'puttan[ae]\\p{L}*', 'minchia',
+  // Русский
+  'бля\\p{L}*', 'хуй\\p{L}*', 'хуё\\p{L}*', 'хуе[вс]\\p{L}*', 'пизд\\p{L}*', '[её]б(?:ан|ат|ал|ну)\\p{L}*', 'сук[аи]', 'мудак\\p{L}*',
+].join('|') + ')(?![\\p{L}\\p{N}_])', 'giu');
+function fbSadeEngel(f){
+  const m = String((f && f.message) || ''); if (m.indexOf('[Engelleme]') !== 0) return false;
+  const ic = (m.split(/\nİçerik:\s?/)[1] || '');
+  return ![ic.toLocaleLowerCase('tr-TR'), ic.toLowerCase()].some(x => { _FB_KUFUR.lastIndex = 0; return _FB_KUFUR.test(x); });
+}
 async function loadFeedback(){
   const area = $('fbArea'); if(!area) return;
   if (!FB_DATA.length || !area.innerHTML) area.innerHTML = '<div class="fbempty">Yükleniyor…</div>';   // 941k — yenilerken liste yanıp sönmez
   try {
-    const r = await api('list', { table:'feedback', orderBy:'created_at', orderDir:'desc', limit:100, sayim:'yok' });
-    FB_DATA = r.rows || [];
+    const r = await api('list', { table:'feedback', orderBy:'created_at', orderDir:'desc', limit:200, sayim:'yok' });
+    FB_DATA = (r.rows || []).filter(f => !fbSadeEngel(f)).slice(0, 100);   // 1320
     try { await _fbKisiYukle(FB_DATA); } catch(e) {}   // 941u — yalnız listedekiler
     if (CUR !== 'feedback' || !$('fbArea')) return;
     renderFeedback(); fbYeniSay();   // 941k
@@ -2874,8 +2900,8 @@ async function fbYeniSay(){   // menüdeki kırmızı sayı: durumu "yeni" olan 
   clearTimeout(_fbSayZ); _fbSayZ = setTimeout(fbYeniSay, 60000);
   if (!TOKEN || document.hidden) return;
   try{
-    const r = await api('list', { table:'feedback', cols:'id', search:'yeni', searchCol:'status', limit:1 });
-    const n = r.count || 0, once = Number((($('fbSay')||{}).textContent)||0);
+    const r = await api('list', { table:'feedback', cols:'id,message', search:'yeni', searchCol:'status', orderBy:'created_at', orderDir:'desc', limit:300, sayim:'yok' });   // 1320
+    const n = (r.rows || []).filter(f => !fbSadeEngel(f)).length, once = Number((($('fbSay')||{}).textContent)||0);
     ['fbSay','fbSayK'].forEach(id=>{ const e=$(id); if(e) e.textContent = n ? (n > 99 ? '99+' : String(n)) : ''; });
     // sayfa açıksa ve yeni bir şey geldiyse liste kendiliğinden tazelenir (yazılan cevap varsa dokunulmaz)
     const t = $('fbCvpMetin');
