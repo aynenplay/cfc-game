@@ -8126,3 +8126,14 @@ Object.assign(window.I18N.de, {
   "Düello elması": "Duell-Diamant",
   "TRİNKLAN iadesi": "TRİNKLAN-Erstattung"
 });
+/* 1325 — transfer olan oyuncu 7 gün eski takımına dönemez */
+(function () {
+  var S = window.I18N && window.I18N.de, P = window.I18N_PATTERNS && window.I18N_PATTERNS.de; if (!S) return;
+  Object.assign(S, { "Transfer olan oyuncu 7 gün boyunca eski takımına dönemez.": "Ein gewechselter Spieler kann 7 Tage lang nicht zu seinem alten Team zurückkehren.", "Takıma Alınamaz": "Aufnahme nicht möglich" });
+  if (P) P.unshift(
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\.$/, "$1Ein gewechselter Spieler kann 7 Tage lang nicht zu seinem alten Team zurückkehren."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün (\d+) saat\.$/, "$1Ein gewechselter Spieler kann 7 Tage lang nicht zu seinem alten Team zurückkehren. Verbleibend: $2 T $3 Std."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün\.$/, "$1Ein gewechselter Spieler kann 7 Tage lang nicht zu seinem alten Team zurückkehren. Verbleibend: $2 T."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) saat\.$/, "$1Ein gewechselter Spieler kann 7 Tage lang nicht zu seinem alten Team zurückkehren. Verbleibend: $2 Std."]
+  );
+})();

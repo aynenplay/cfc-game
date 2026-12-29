@@ -133,7 +133,7 @@ window._cftDilBelirle = function(){
 //  görmez. Sözlük inmezse oyun Türkçe açılır — asla boş ekran kalmaz.
 // ═══════════════════════════════════════════════════════════════════
 window._i18nSozlukVar = {};
-window._i18nSozlukSurum = '1317';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
+window._i18nSozlukSurum = '1325';   // sözlük güncellenince ARTIR (tarayıcı önbelleği)
 
 window._i18nPerdeAc = function(){
   try {
@@ -26966,8 +26966,8 @@ body.pd-acik{overflow:hidden}
   </div>
 </div>
 
-<script src="js/oyun.86926d7a.js"></script>
-<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.86926d7a.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
+<script src="js/oyun.7133562c.js"></script>
+<script>/* 817 — ana kod ayrı dosyada; inmediyse bir kez daha istenir */ try { if (typeof APP_BUILD === 'undefined') document.write('<script src="js/oyun.7133562c.js?t=' + Date.now() + '"><\/script>'); } catch (e) {}</script>
 
 <nav id="bottomnav">
   <button class="nav-btn active" onclick="showPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label">Menü</div></button>
@@ -41474,7 +41474,7 @@ html .page:not(#page-home)>.hm-title-box .cal-close-btn{top:50% !important;right
     kadro_dolu: 'Kadro dolu.', oyuncu_yok: 'Oyuncu bulunamadı.', oyuncu_bulunamadi: 'Oyuncu bulunamadı.', ilan_yok: 'Bu ilan artık yok.',
     sart_yok: 'Şartı karşılamıyorsun.', kasa_yetersiz: 'Takım kasasında yeterli bakiye yok.', serbest_degil: 'Oyuncu artık serbest değil.',
     yabanci_dolu: 'Bu takımın yabancı oyuncu kontenjanı dolu (12/12).', takim_yok: 'Önce bir takıma katılmalısın.' };
-  const hata = (d) => HATA[d && d.error] || 'Sunucuya ulaşılamadı.';
+  const hata = (d) => (d && d.error === 'eski_takim' && window._eskiTakimMetin) ? window._eskiTakimMetin(d.bitis) : HATA[d && d.error] || 'Sunucuya ulaşılamadı.';
   const ligAd = (cc, i) => { try { const c = _cftGetCountry(cc); return (c && c.leagues && c.leagues[i] && c.leagues[i].name) || ''; } catch (e) { return ''; } };
   const bayrak = (cc) => { try { return (_cftGetCountry(cc) || {}).flag || ''; } catch (e) { return ''; } };
   const av = (id) => (typeof _rkAv === 'function') ? _rkAv(id || '', 'ary-av', '') : '';
@@ -46749,11 +46749,12 @@ async function kilitVar(tur, oyuncu, cc, takim) {
   if (!window.sb || !oyuncu || !cc || !takim) return false;
   try {
     const { data, error } = await window.sb.rpc('teklif_kilit_durum', { p_tur: tur, p_oyuncu: oyuncu, p_cc: String(cc).toUpperCase(), p_team: takim });
-    return !error && !!data && data.kilit === true;
+    return !error && !!data && data.kilit === true && data;
   } catch (e) { return false; }
 }
-function uyar(tur) {
-  const u = UYARI[tur]; if (!u) return;
+function uyar(tur, k) {
+  let u = UYARI[tur]; if (!u) return;
+  if (k && k.neden === 'eski_takim' && window._eskiTakimMetin) u = [u[0], window._eskiTakimMetin(k.bitis)];   // 1325
   if (typeof showInfoModal === 'function') showInfoModal({ icon: SAAT, iconColor: '#ff9f43', title: u[0], subtitle: u[1], body: '' });
   else alert(u[1]);
 }
@@ -46773,7 +46774,8 @@ function kur() {
     const o = tfOpenOfferDirect;
     tfOpenOfferDirect = async function (player, ctx) {
       const c = ctx || {}, t = benTakim(), hedef = player && (player.userId || player.user_id);
-      if ((!c._mod || c._mod === 'teklif') && t && hedef && await kilitVar('teklif', hedef, t.countryCode, t.teamName)) { uyar('teklif'); return; }
+      const kl = (!c._mod || c._mod === 'teklif') && t && hedef ? await kilitVar('teklif', hedef, t.countryCode, t.teamName) : false;
+      if (kl) { uyar('teklif', kl); return; }
       return o.apply(this, arguments);
     };
     tfOpenOfferDirect._985 = 1;
@@ -46782,7 +46784,8 @@ function kur() {
   if (typeof window.openJoinRequestWithTermsModal === 'function' && !window.openJoinRequestWithTermsModal._985) {
     const o = window.openJoinRequestWithTermsModal;
     window.openJoinRequestWithTermsModal = async function (cc, tn) {
-      if (!benTakim() && await kilitVar('talep', benUid(), cc, tn)) { uyar('talep'); return; }
+      const kl = !benTakim() ? await kilitVar('talep', benUid(), cc, tn) : false;
+      if (kl) { uyar('talep', kl); return; }
       return o.apply(this, arguments);
     };
     window.openJoinRequestWithTermsModal._985 = 1;
@@ -46791,9 +46794,10 @@ function kur() {
     const o = window.submitJoinRequestWithTerms;
     window.submitJoinRequestWithTerms = async function () {
       const h = (typeof _jrwtTarget !== 'undefined') ? _jrwtTarget : null;
-      if (h && await kilitVar('talep', benUid(), h.countryCode, h.teamName)) {
+      const kl = h ? await kilitVar('talep', benUid(), h.countryCode, h.teamName) : false;
+      if (kl) {
         try { if (typeof closeJoinRequestWithTerms === 'function') closeJoinRequestWithTerms(); } catch (e) {}
-        uyar('talep'); return;
+        uyar('talep', kl); return;
       }
       return o.apply(this, arguments);
     };
@@ -49087,6 +49091,7 @@ const HATA = {
 window.s54Hata = r => {
   const e = r && r.error; if (!e) return null;
   if (/mevki_dolu/.test(e) && typeof _mevkiDoluMetin === 'function') { try { const m = _mevkiDoluMetin('mevki_dolu', r.grup); if (m) return m; } catch (x) {} }
+  if (e === 'eski_takim' && window._eskiTakimMetin) return window._eskiTakimMetin(r.bitis);   // 1325
   return HATA[e] || null;
 };
 const hata = r => window.s54Hata(r) || 'İşlem yapılamadı.';

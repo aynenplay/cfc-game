@@ -9766,3 +9766,14 @@ Object.assign(window.I18N.ru, {
   "Düello elması": "Алмаз за дуэль",
   "TRİNKLAN iadesi": "Возврат за TRİNKLAN"
 });
+/* 1325 — transfer olan oyuncu 7 gün eski takımına dönemez */
+(function () {
+  var S = window.I18N && window.I18N.ru, P = window.I18N_PATTERNS && window.I18N_PATTERNS.ru; if (!S) return;
+  Object.assign(S, { "Transfer olan oyuncu 7 gün boyunca eski takımına dönemez.": "После трансфера игрок не может вернуться в прежнюю команду в течение 7 дней.", "Takıma Alınamaz": "Нельзя взять в команду" });
+  if (P) P.unshift(
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\.$/, "$1После трансфера игрок не может вернуться в прежнюю команду в течение 7 дней."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün (\d+) saat\.$/, "$1После трансфера игрок не может вернуться в прежнюю команду в течение 7 дней. Осталось: $2 д $3 ч."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün\.$/, "$1После трансфера игрок не может вернуться в прежнюю команду в течение 7 дней. Осталось: $2 д."],
+    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) saat\.$/, "$1После трансфера игрок не может вернуться в прежнюю команду в течение 7 дней. Осталось: $2 ч."]
+  );
+})();
