@@ -9746,3 +9746,13 @@ Object.assign(window.I18N.it, {
     [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) saat\.$/, "$1Un giocatore trasferito non può tornare nella sua ex squadra per 7 giorni. Tempo rimanente: $2 h."]
   );
 })();
+
+/* 1330 — Sezon Takvimi: "Championship · Grup 5. Maç" gibi kupa · tur satırları */
+(function () {
+  var S = window.I18N && window.I18N.it, P = window.I18N_PATTERNS && window.I18N_PATTERNS.it;
+  if (!S || !P) return;
+  Object.assign(S, {"CHM Finali": "Finale CHM", "CHM Finali 🏆": "Finale CHM 🏆", "ELI Finali": "Finale ELI", "ELI Finali 🏆": "Finale ELI 🏆", "CON Finali": "Finale CON", "CON Finali 🏆": "Finale CON 🏆", "EURO Son 16": "EURO Ottavi di finale", "takvim.ara": "PAUSA"});
+  P.unshift([/^(Championship|Elite Ligi|Elite League|Convergence|EURO National Cup|EURO Cup|National Cup|Federasyon) · ((?:Play-off(?: 2)?|Grup \d\. Maç|Son (?:32|16) - \d\. Maç|(?:Çeyrek|Yarı) Final - \d|(?:CHM|ELI|CON) Finali|Final|Kura Çekimi|Seçim Günü|Seçim Sonuçları))( ?(?:🎯|🏆|🎲|🗳️|🏛️))?$/, function (m) {
+    return (m[1] === 'Elite Ligi' ? 'Elite League' : S[m[1]] || m[1]) + ' · ' + (S[m[2]] || S[m[2] + (m[3] || '')] || m[2]) + (S[m[2]] ? (m[3] || '') : '');
+  }]);
+})();
