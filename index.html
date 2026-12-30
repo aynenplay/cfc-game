@@ -26831,6 +26831,7 @@ body.pd-acik{overflow:hidden}
       <div class="ay-kart">
       <div class="setting-row" onclick="_setTeshisDokun()"><span class="ay-ik" style="--c:#9aa3b2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6h.01"/></svg></span><span class="setting-label">Sürüm</span><span class="setting-value" id="setBuild">—</span></div>
       <div class="setting-row" id="setOrtamSatir" style="display:none"><span class="ay-ik" style="--c:#9aa3b2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6h.01"/></svg></span><span class="setting-label">Ortam</span><span class="setting-value" id="setOrtam" style="font-size:11px">—</span></div>
+      <label class="setting-row" id="fdSatir" style="display:none;cursor:pointer" data-noi18n><span class="ay-ik" style="--c:#1de9b6"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="12.8" r="3.4"/></svg></span><span class="setting-label">Fotoğraf Denemesi</span><span class="setting-value" id="fdSonuc">Dene ›</span><input type="file" accept="image/*" id="fdDosya" style="display:none"></label>
       <div class="setting-row" onclick="i18nEksikKopyala()" style="cursor:pointer;display:none" data-noi18n><span class="setting-label">Eksik çeviriler</span><span class="setting-value" id="setEksik">dokun → kopyala</span></div>
       </div>
 
@@ -52583,6 +52584,42 @@ html:not([lang=tr]) .rh-t th,html:not([lang=tr]) .rh-t td{padding:7px 7px}
   // dil değişince düğme adı da değişir
   try { new MutationObserver(yaz).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
   yaz(); document.addEventListener('DOMContentLoaded', yaz); window.addEventListener('load', yaz);
+})();
+</script>
+<script>/* 1332 — fotoğraf seçme denemesi: yalnız iki test hesabı; fotoğraf küçültülüp (konum bilgisi düşer) gizli depoya gider, admin panelinde Avatar Talepleri'ne düşer */
+(function(){
+  var K=['42c15e46','ca71da73'],n=0,A='csc_fd1332';
+  function yaz(t){var e=document.getElementById('fdSonuc');if(e)e.textContent=t}
+  function sil(){try{localStorage.removeItem(A)}catch(e){}}
+  function kur(){
+    var s=document.getElementById('fdSatir'),d=document.getElementById('fdDosya');if(!s||!d)return;
+    s.style.display='';
+    try{if(localStorage.getItem(A))yaz('Son denemede uygulama kapandı');}catch(e){}
+    d.addEventListener('click',function(e){e.stopPropagation();try{localStorage.setItem(A,'1')}catch(x){}yaz('Dene ›');setTimeout(function(){document.addEventListener('pointerdown',sil,{once:true,capture:true})},400)});
+    d.addEventListener('cancel',function(){sil();yaz('Vazgeçildi')});
+    d.addEventListener('change',function(){sil();var f=d.files&&d.files[0];if(!f||mesgul)return;mesgul=true;yaz('Gönderiliyor…');
+      gonder(f).then(function(){yaz('Gönderildi ✓')},function(e){var m=String(e&&e.message||e);yaz(/row-level|yetki/.test(m)?'Gönderilemedi: sınır dolu':m==='acilamadi'?'Fotoğraf açılamadı':'Gönderilemedi, tekrar dene')}).then(function(){mesgul=false;d.value=''})});
+  }
+  var mesgul=false;
+  function gonder(f){
+    return new Promise(function(ok,red){var u=URL.createObjectURL(f),r=new Image();r.onload=function(){ok(r);setTimeout(function(){URL.revokeObjectURL(u)},4000)};r.onerror=function(){URL.revokeObjectURL(u);red(new Error('acilamadi'))};r.src=u}).then(function(r){
+      var o=Math.min(1,1600/Math.max(r.naturalWidth,r.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(r.naturalWidth*o));c.height=Math.max(1,Math.round(r.naturalHeight*o));
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(r,0,0,c.width,c.height);
+      return new Promise(function(ok,red){c.toBlob(function(b){c.width=c.height=1;b?ok(b):red(new Error('acilamadi'))},'image/jpeg',.92)});
+    }).then(function(b){
+      var y=authUser.id+'/'+Date.now()+'.jpg';
+      return window.sb.storage.from('avatar-foto').upload(y,b,{contentType:'image/jpeg',upsert:false}).then(function(s){if(s.error)throw s.error;
+        var ci=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'diger';
+        return window.sb.rpc('avatar_talep_ac',{p_yol:y,p_cihaz:ci,p_izin:'deneme'})}).then(function(s){if(s.error)throw s.error});
+    });
+  }
+  function bak(){
+    var u=(typeof authUser!=='undefined'&&authUser)?authUser.id:null;
+    if(!u){if(++n<90)setTimeout(bak,2000);return}
+    if(!window.crypto||!crypto.subtle)return;
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode('fd1332'+u)).then(function(h){var t=Array.prototype.map.call(new Uint8Array(h).slice(0,4),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');if(K.indexOf(t)>=0)kur()}).catch(function(){});
+  }
+  setTimeout(bak,3000);
 })();
 </script>
 </body>
