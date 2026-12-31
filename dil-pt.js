@@ -9726,12 +9726,12 @@ Object.assign(window.I18N.pt, {
 /* 1325 — transfer olan oyuncu 7 gün eski takımına dönemez */
 (function () {
   var S = window.I18N && window.I18N.pt, P = window.I18N_PATTERNS && window.I18N_PATTERNS.pt; if (!S) return;
-  Object.assign(S, { "Transfer olan oyuncu 7 gün boyunca eski takımına dönemez.": "Um jogador transferido não pode voltar ao seu antigo time por 7 dias.", "Takıma Alınamaz": "Não pode ser contratado" });
+  Object.assign(S, { "Satılan ya da takımdan çıkarılan oyuncu 7 gün boyunca eski takımına dönemez.": "Um jogador vendido ou removido do time não pode voltar ao seu antigo time por 7 dias.", "Takıma Alınamaz": "Não pode ser contratado" });
   if (P) P.unshift(
-    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\.$/, "$1Um jogador transferido não pode voltar ao seu antigo time por 7 dias."],
-    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün (\d+) saat\.$/, "$1Um jogador transferido não pode voltar ao seu antigo time por 7 dias. Restante: $2 d $3 h."],
-    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün\.$/, "$1Um jogador transferido não pode voltar ao seu antigo time por 7 dias. Restante: $2 d."],
-    [/^((?:⛔|❌) )?Transfer olan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) saat\.$/, "$1Um jogador transferido não pode voltar ao seu antigo time por 7 dias. Restante: $2 h."]
+    [/^((?:⛔|❌) )?Satılan ya da takımdan çıkarılan oyuncu 7 gün boyunca eski takımına dönemez\.$/, "$1Um jogador vendido ou removido do time não pode voltar ao seu antigo time por 7 dias."],
+    [/^((?:⛔|❌) )?Satılan ya da takımdan çıkarılan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün (\d+) saat\.$/, "$1Um jogador vendido ou removido do time não pode voltar ao seu antigo time por 7 dias. Restante: $2 d $3 h."],
+    [/^((?:⛔|❌) )?Satılan ya da takımdan çıkarılan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) gün\.$/, "$1Um jogador vendido ou removido do time não pode voltar ao seu antigo time por 7 dias. Restante: $2 d."],
+    [/^((?:⛔|❌) )?Satılan ya da takımdan çıkarılan oyuncu 7 gün boyunca eski takımına dönemez\. Kalan: (\d+) saat\.$/, "$1Um jogador vendido ou removido do time não pode voltar ao seu antigo time por 7 dias. Restante: $2 h."]
   );
 })();
 
